@@ -227,7 +227,7 @@ function Overlap() {
   const first = study.high.periods[0].first - 1
   return (
     <figure className="overlap">
-      <h3>Different start groups share most of the same years.</h3>
+      <h3>One year apart, {h - 1} years in common</h3>
       <div className="strips" aria-hidden="true">
         {[0, 1].map((offset) => (
           <div key={offset}>
@@ -247,8 +247,8 @@ function Overlap() {
         ))}
       </div>
       <figcaption>
-        Move the forecast date from {first} to {first + 1}. The next {h} years still share {h - 1}{' '}
-        annual returns. The period boundary does not separate the evidence.
+        The forecasts issued in {first} and {first + 1} fall in different groups. Their {h}-year
+        plans still share {h - 1} years of returns.
       </figcaption>
       <details>
         <summary>See the years in the diagram</summary>
@@ -401,10 +401,10 @@ export default function Method() {
         <section>
           <h2>Count the years behind the questions</h2>
           <p>
-            The longest full comparison has {study.grid['C1-30'].q} origin groups. Country-year
-            pairs carry equal total weight within a comparison. The main contrasts then weight group
-            averages equally. The reference intervals describe variation, with no assurance of
-            independent groups.
+            The longest full comparison has {study.grid['C1-30'].q} groups of forecast years. Each
+            country–year pair has equal weight within its group, split across its eligible plans. We
+            then average the groups equally. The reference intervals describe variation. We cannot
+            assume that the groups are independent.
           </p>
           <Overlap />
           <p>

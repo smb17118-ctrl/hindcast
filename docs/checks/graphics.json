@@ -11,12 +11,12 @@
     "web/package-lock.json": "e1243e2e3cf463e276114ed34459a6a021a69b3dc9965d31058bcf1c82daec0f",
     "web/public/data/bands.json": "760504af07345422a4b74a5ac483f167ca6d0fa4dbb53770c710a51610ec1d9e",
     "web/public/data/returns.json": "9007b430c13ccbf838e59589d174b2e04815d10b4b3f52ef24272a419ac7782c",
-    "web/src/Calculator.tsx": "fde7a386b76a661d6cd19f211410574d46c22fcf4981536b165b0cc6e8210e7c",
+    "web/src/Calculator.tsx": "a47ae4650ec0df1cc8893bb875a8dc176b74277cef156e00e393f26107bcdcb8",
     "web/src/Charts.tsx": "2121034e7c851dc8de0e849f1535ec1cbf91d143ec43fe2d1c451276d5050ae1",
     "web/src/Evidence.tsx": "7d00afac1d348517392793c1056f007e497344342fe09387e02994d8688d1a33",
-    "web/src/Method.tsx": "ade141fca2f07918eb913fe364791af856327d916739ae5c7f68e94aa316c3ce",
+    "web/src/Method.tsx": "da3bd6b78cbffc9eb013f5589bc122b0037cc0b2cb3bbe3760a3bbc12f66b1b2",
     "web/src/Pages.tsx": "6855f06531039ba36902465c4700e43b420f38f519443646f6f2f15d89774240",
-    "web/src/Tables.tsx": "0f2a8f5da536c3ab2466f0c448102fe07387087786c4bfa33b49ca2b4a839265",
+    "web/src/Tables.tsx": "4ba1c480be09da3d78931d395d346fd125f07900df75d47e47efb17b077e21a7",
     "web/src/Wall.tsx": "a48025565d8704846940ba6f1b6a0cb0a84667a1b8124dd56c0e18acde0923ca",
     "web/src/Wide.tsx": "fb9e9ac2a230f20a00ad544ec18351ff5b74925a110a0d0e46ca527ac065f33f",
     "web/src/audit.ts": "0b79bd0d78f7df78a300e96a376004e9f07084a00ceae449210417376767c974",
@@ -41,7 +41,7 @@
       "width": 1800,
       "height": 1200,
       "bytes": 199605,
-      "sha256": "8299f332e4e64e44702798323e3adf5fbd9a9487dece76751622b1c2d4236a3f"
+      "sha256": "c0125ec75aacfb81df3352c4f991170cab1b567b77125dde8efd228b7d5f26a6"
     },
     "paper/figures/visual-abstract.png": {
       "width": 1800,

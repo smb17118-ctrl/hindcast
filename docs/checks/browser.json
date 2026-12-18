@@ -7,7 +7,7 @@
     "axe": true
   },
   "hash": "94c5fc3e123e852b7a2d2432305a3874994db997aaac4ef1610b1eecf61917d3",
-  "index": "6c18cb369dd2e42634c24da21ad54c1925d56cfbc1a17368f18b328aef2fea01",
+  "index": "2d232c9884609fee6b8fc585da9cec02f5880f65d5ba20d35894a9e95ed800d1",
   "contrast": {
     "pairs": 40,
     "text_min": 5.190147551447166,
@@ -111,6 +111,7 @@
     "checks": [
       "Replacing a formatted amount by click, Tab, fill, paste or touch updates the receipt",
       "Keyboard-only skip link, visible focus, plan switch and input edits",
+      "Accessible frequency and matching outcome for spending and saving",
       "Ratio scaling is disclosed until a monetary edit commits the visible amounts",
       "Ratio-only and explicit links restore forecasts, navigation retains local amounts",
       "Horizon mismatch, validation, currency and both modes",
@@ -126,14 +127,14 @@
     ],
     "requests": [
       "/hindcast/",
-      "/hindcast/assets/Evidence-BDjHD2BJ.js",
-      "/hindcast/assets/Method-H0mN5xuj.js",
-      "/hindcast/assets/Pages-Do9Ynlle.js",
-      "/hindcast/assets/Wall-Do3KYP8l.js",
-      "/hindcast/assets/d3-shape-CajS-Nrq.js",
+      "/hindcast/assets/Evidence-Dqe6nuaT.js",
+      "/hindcast/assets/Method-BHuvAfMi.js",
+      "/hindcast/assets/Pages-1Da4J7HZ.js",
+      "/hindcast/assets/Wall-DfVokxde.js",
+      "/hindcast/assets/d3-shape-D66_N8HO.js",
       "/hindcast/assets/fraunces-latin-wght-normal-rT_7SC_4.woff2",
       "/hindcast/assets/index-C49Q6Doc.css",
-      "/hindcast/assets/index-CRqL859u.js",
+      "/hindcast/assets/index-DrkEi35u.js",
       "/hindcast/assets/inter-latin-wght-normal-B-_oQOMI.woff2",
       "/hindcast/assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2",
       "/hindcast/assets/research-DGqJ97ON.css",
@@ -151,8 +152,8 @@
     "url": "http://127.0.0.1:4198/hindcast/",
     "version": "13.9.0",
     "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
-    "benchmark": 1580,
-    "fetchTime": "2026-12-18T18:57:56.179Z",
+    "benchmark": 1604,
+    "fetchTime": "2026-12-18T19:07:55.154Z",
     "formFactor": "mobile",
     "throttlingMethod": "simulate",
     "scores": {
@@ -169,7 +170,7 @@
       "first-contentful-paint": "0.8 s",
       "largest-contentful-paint": "0.8 s",
       "cumulative-layout-shift": "0",
-      "total-blocking-time": "40 ms",
+      "total-blocking-time": "50 ms",
       "speed-index": "0.8 s",
       "interactive": "2.4 s"
     },

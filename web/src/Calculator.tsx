@@ -384,7 +384,7 @@ function Answer({
       <div className="freq">
         <div aria-live="polite" aria-atomic="true">
           <h2 className="frequency">
-            <span className="sr">In approximately </span>
+            <span className="sr">Approximately </span>
             <span className="big">{n}</span> <span className="outof">of 100</span>
           </h2>
           <p className="freq-caption">

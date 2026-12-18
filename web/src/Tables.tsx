@@ -142,9 +142,9 @@ export function Scores({ data }: { data: Audit }) {
       <div className="eyebrow">Descriptive results</div>
       <h2>Look at the full set of methods.</h2>
       <p>
-        These scores pool country-year pairs directly. The verdict grid first averages within
-        groups, so differences here can be different. Lower Brier and log loss are better. Skill
-        measures the proportional reduction in Brier loss relative to resolved base rates.
+        These scores give each country–year pair equal weight. The verdict grid gives each group of
+        forecast years equal weight, so the results can differ. Lower Brier and log loss are better.
+        Skill measures the proportional reduction in Brier loss relative to resolved base rates.
       </p>
       <div className="choice-row">
         <label>
@@ -216,8 +216,9 @@ export function Scores({ data }: { data: Audit }) {
       <p>
         For the middle 80% range, the {study.high.h}-year adjusted coverage was{' '}
         {pct(long.adjusted.coverage)} on {count(long.adjusted.n)} resolved paths. Across starting
-        groups it ranged from {pctRange(long.adjusted.coverage_range)}. A wide interval can cover
-        more outcomes while saying less.
+        groups it ranged from {pct(long.adjusted.coverage_range[0])} to{' '}
+        {pct(long.adjusted.coverage_range[1])}. A wide interval can cover more outcomes while saying
+        less.
       </p>
       <p>
         Each country, year, horizon and stock mix counts once. The correction widens log endpoints
@@ -420,7 +421,7 @@ export function Sensitivity({ data }: { data: Audit }) {
       <p>
         Filling interior gaps changes the evaluated histories. Entirely absent series stay absent.
         The lower-tail fill uses only observations before a missing year. A separate check omits
-        equity returns and yields flagged as interpolated by the data provider.
+        stock returns and dividend yields flagged as interpolated by the data provider.
       </p>
       <p>
         A separate three-state regime model had pooled Brier loss {decimals(three.brier.HMM!, 5)}{' '}

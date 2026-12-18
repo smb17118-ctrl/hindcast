@@ -66,6 +66,13 @@ const done = async (page) => {
   await page.locator('.answer[aria-busy=false]').waitFor()
   await page.locator('.receipt').waitFor()
 }
+async function forecastAnnouncement(page, caption) {
+  const live = page.locator('.freq [aria-live=polite][aria-atomic=true]')
+  const number = await live.locator('.frequency .big').innerText()
+  assert.match(number, /^\d+$/)
+  assert.equal(await role(live, 'heading', 'Approximately ' + number + ' of 100').count(), 1)
+  assert((await live.ariaSnapshot()).includes('similar simulated histories ' + caption))
+}
 const noOverflow = async (page, id) => {
   const sizes = await page.evaluate(() => [innerWidth, document.documentElement.scrollWidth])
   assert.equal(sizes[0], sizes[1], id + ' root overflow ' + sizes)
@@ -178,7 +185,10 @@ async function replaceAmount() {
 try {
   await replaceAmount()
   const page = await visit(1440, 990)
+  await forecastAnnouncement(page, 'funded every withdrawal.')
   await keyboard(page)
+  await forecastAnnouncement(page, 'reached the goal.')
+  pass('Accessible frequency and matching outcome for spending and saving')
   assert((await page.locator('.saving').innerText()).includes('Covered'))
   assert((await page.locator('.track-panel').innerText()).includes('outside the test grid'))
   assert(!page.url().includes('6421') && !page.url().includes('271089'))
@@ -291,6 +301,17 @@ try {
   assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark')
   await role(page, 'link', 'Method').click()
   await settle(page, '/method')
+  const windows = await page
+    .locator('.overlap tbody tr')
+    .evaluateAll((rows) =>
+      rows.map((row) => Array.from(row.cells, (cell) => Number(cell.textContent))),
+    )
+  const [[a, startA, endA], [b, startB, endB]] = windows
+  assert.equal(b, a + 1)
+  assert.deepEqual([startA, endA, startB, endB], [a + 1, a + study.high.h, b + 1, b + study.high.h])
+  assert(study.high.periods.some((group) => group.first === b))
+  assert(study.high.periods.some((group) => group.last === a))
+  assert((await read('.overlap h3')).includes(endA - startB + 1 + ' years in common'))
   const year = await page.locator('.choose select').last().inputValue()
   await btn(page, 'Later tested year').click()
   assert(+(await page.locator('.choose select').last().inputValue()) > +year)
