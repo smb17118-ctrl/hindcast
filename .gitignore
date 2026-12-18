@@ -1,0 +1,27 @@
+# Local workspace
+.agent/
+HINDCAST_MASTER_PROMPT*.md
+HINDCAST_Review_KO*.md
+HINDCAST_Starter*.zip
+
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+
+# Generated environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+node_modules/
+web/dist/
+presentation/
+.cache/
+.coverage
+web/test-results/
+web/playwright-report/
+web/.lighthouseci/
+*.tsbuildinfo
+*.log

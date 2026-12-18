@@ -1,0 +1,31 @@
+[build-system]
+requires = ["uv_build>=0.9,<0.15"]
+build-backend = "uv_build"
+
+[project]
+name = "hindcast"
+version = "1.0.0"
+description = "A walk-forward audit of probabilities for long-horizon money plans"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "numpy==2.3.5", "pandas==2.3.3", "scipy==1.17.0",
+  "scikit-learn==1.7.2", "numba==0.63.1", "openpyxl==3.1.5",
+  "jinja2>=3.1.6", "threadpoolctl>=3.5",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.4", "ruff>=0.13"]
+publish = ["typst", "pymupdf", "fonttools[woff]", "pillow", "matplotlib>=3.10", "imageio-ffmpeg"]
+
+[project.scripts]
+hindcast = "hindcast.cli:main"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["error"]

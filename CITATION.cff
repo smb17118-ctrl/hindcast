@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite the software and acknowledge the original data authors separately."
+title: "Hindcast. Money forecasts that show their track record"
+authors:
+  - name: "smb17118-ctrl"
+repository-code: "https://github.com/smb17118-ctrl/hindcast"
+type: software
+license: MIT

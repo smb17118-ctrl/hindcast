@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Hindcast">
+  <rect x="8" y="8" width="12" height="48" rx="3" fill="#0E1B2A"/>
+  <polygon points="19,30 44,17 44,47 19,34" fill="#1D4ED8"/>
+  <rect x="44" y="8" width="12" height="48" rx="3" fill="#0E1B2A"/>
+  <circle cx="50" cy="27" r="5.6" fill="#F7F5F0"/>
+  <circle cx="50" cy="27" r="3.8" fill="#EA580C"/>
+</svg>
