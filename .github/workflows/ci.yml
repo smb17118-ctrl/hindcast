@@ -21,6 +21,11 @@ jobs:
       - run: npx playwright install --with-deps chromium
         working-directory: web
       - run: uv run hindcast verify --milestone 6
+      - name: Diagnose a failed browser launch
+        if: failure()
+        run: |
+          google-chrome --version
+          find /tmp -user "$(id -u)" -name chrome-err.log -exec tail -15 {} \; 2>/dev/null || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:

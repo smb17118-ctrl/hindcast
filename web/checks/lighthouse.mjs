@@ -1,14 +1,18 @@
 import lighthouse from 'lighthouse'
 import { launch } from 'chrome-launcher'
 import { chromium } from 'playwright'
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { executablePath, local, live } from './browser.mjs'
 const production = process.argv.includes('--live')
 const target = production ? live : local
 const dir = 'test-results/' + (production ? 'live-' : '') + 'lighthouse'
 mkdirSync(dir, { recursive: true })
+// Prefer the distribution's sandbox-enabled installation on Linux runners.
+const systemChrome = ['/usr/bin/google-chrome', '/usr/bin/google-chrome-stable'].find((path) =>
+  existsSync(path),
+)
 const chrome = await launch({
-  chromePath: executablePath || chromium.executablePath(),
+  chromePath: executablePath || systemChrome || chromium.executablePath(),
   chromeFlags: [
     '--headless=new',
     '--no-first-run',
