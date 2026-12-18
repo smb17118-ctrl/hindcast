@@ -444,11 +444,13 @@ function Receipt({
   r,
   lookup,
   updating,
+  belowFold,
 }: {
   p: Plan
   r: Outcome
   lookup: Lookup
   updating: boolean
+  belowFold: boolean
 }) {
   const [exact, include] = useState(false),
     [copied, setCopy] = useState('')
@@ -466,7 +468,11 @@ function Receipt({
     }
   }
   return (
-    <section id="receipt" tabIndex={-1} className="receipt-wrap">
+    <section
+      id="receipt"
+      tabIndex={-1}
+      className={belowFold ? 'receipt-wrap deferred-layout' : 'receipt-wrap'}
+    >
       <div className="receipt-notes">
         <div className="eyebrow">Your record</div>
         <h2>Take the evidence with you.</h2>
@@ -707,6 +713,7 @@ export default function Calculator({
             r={snapshot.r}
             lookup={snapshot.lookup}
             updating={snapshot.p !== p}
+            belowFold={!needData}
           />
         </>
       )}

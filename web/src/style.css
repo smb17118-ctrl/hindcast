@@ -688,6 +688,12 @@ pre {
   content-visibility: auto;
   contain-intrinsic-size: auto 1320px;
 }
+@media screen {
+  .deferred-layout:not(:focus-within) {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 1550px;
+  }
+}
 .pending-wall {
   min-height: 1040px;
   padding: 28px 0;

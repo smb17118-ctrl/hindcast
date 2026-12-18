@@ -270,6 +270,12 @@ try {
       await noOverflow(p, tag)
       await accessible(p, tag)
       if (route === '/') {
+        await btn(p, 'View receipt').click()
+        assert.equal(await p.evaluate(() => document.activeElement.id), 'receipt')
+        await p.locator('.receipt .verdict td').first().waitFor()
+        assert((await p.locator('.receipt').innerText()).includes(study.run.tag))
+        await noOverflow(p, tag + ' receipt')
+        await accessible(p, tag + ' receipt')
         if (width <= 800) {
           await btn(p, 'Edit plan').click()
           assert.equal(await p.evaluate(() => document.activeElement.id), 'inputs')

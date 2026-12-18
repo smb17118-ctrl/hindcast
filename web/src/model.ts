@@ -41,9 +41,10 @@ export type Ranges = { latest: number; adjusted: RangeStats; raw: RangeStats; av
 export type Lookup = { receipts: Band[]; ranges: Record<string, Ranges> }
 export const pct = (n: number, d = 1) => (100 * n).toFixed(d) + '%'
 export const sign = (n: number, d = 1) => (n > 0 ? '+' : '') + n.toFixed(d).replace(/^-/, '−')
-export const count = (n: number) => n.toLocaleString('en-US', { maximumFractionDigits: 2 })
-export const money = (n: number, c: string) =>
-  c + n.toLocaleString('en-US', { maximumFractionDigits: Math.abs(n) < 1000 ? 2 : 0 })
+const precise = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 })
+const whole = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 })
+export const count = (n: number) => precise.format(n)
+export const money = (n: number, c: string) => c + (Math.abs(n) < 1000 ? precise : whole).format(n)
 export const entered = (n: number, c: string) => c + count(n)
 export function numeric(raw: string) {
   const form = raw.trim()

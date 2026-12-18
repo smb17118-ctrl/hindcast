@@ -21,10 +21,16 @@ const chrome = await launch({
     '--disable-extensions',
     '--disable-sync',
     '--disable-default-apps',
+    '--disable-background-timer-throttling',
+    '--disable-renderer-backgrounding',
+    '--disable-backgrounding-occluded-windows',
   ],
 })
 const required = { performance: 90, accessibility: 95, 'best-practices': 95 }
 try {
+  // Measure a cold navigation after the browser itself has started, without
+  // touching any URL, fonts or assets from the target first.
+  await new Promise((ready) => setTimeout(ready, 3000))
   const result = await lighthouse(target, {
     port: chrome.port,
     logLevel: 'error',
@@ -35,6 +41,8 @@ try {
   if (!result || result.lhr.runtimeError)
     throw new Error(JSON.stringify(result?.lhr?.runtimeError || 'missing result'))
   const { lhr, report } = result
+  if (process.env.HINDCAST_TRACE === '1' && !production)
+    writeFileSync(dir + '/trace.json', JSON.stringify(result.artifacts.Trace))
   const scores = Object.fromEntries(
     Object.entries(lhr.categories).map(([key, c]) => [key, Math.round(c.score * 100)]),
   )
