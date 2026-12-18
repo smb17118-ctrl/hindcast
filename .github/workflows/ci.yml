@@ -20,7 +20,7 @@ jobs:
         working-directory: web
       - run: npx playwright install --with-deps chromium
         working-directory: web
-      - run: uv run hindcast verify --milestone 7
+      - run: uv run hindcast verify --milestone 8
         env:
           HINDCAST_TRACE: '1'
       - uses: actions/upload-artifact@v4

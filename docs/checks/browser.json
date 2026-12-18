@@ -7,7 +7,7 @@
     "axe": true
   },
   "hash": "94c5fc3e123e852b7a2d2432305a3874994db997aaac4ef1610b1eecf61917d3",
-  "index": "33efba287237215a21811412aea5d30ca7168f5f8446284f18ad2e62f76db528",
+  "index": "0e964aa5cd80a97d42dd21ac17ae5be2d0f0b4289e096ed106491ffc6e1c0f79",
   "contrast": {
     "pairs": 40,
     "text_min": 5.190147551447166,
@@ -109,6 +109,7 @@
   ],
   "e2e": {
     "checks": [
+      "Replacing a formatted amount by click, Tab, fill, paste or touch updates the receipt",
       "Keyboard-only skip link, visible focus, plan switch and input edits",
       "Ratio-only and explicit links restore forecasts, navigation retains local amounts",
       "Horizon mismatch, validation, currency and both modes",
@@ -124,13 +125,13 @@
     ],
     "requests": [
       "/hindcast/",
-      "/hindcast/assets/Evidence-BNEXWkNx.js",
-      "/hindcast/assets/Method-B2FqKMyY.js",
-      "/hindcast/assets/Pages-BJ5Gv7LB.js",
-      "/hindcast/assets/Wall-DAJLuHTZ.js",
+      "/hindcast/assets/Evidence-CaUIc1GL.js",
+      "/hindcast/assets/Method-D3nA5-a5.js",
+      "/hindcast/assets/Pages-D4qVQeL8.js",
+      "/hindcast/assets/Wall-CpkPqadn.js",
       "/hindcast/assets/d3-shape-DKRvH-9Y.js",
       "/hindcast/assets/fraunces-latin-wght-normal-rT_7SC_4.woff2",
-      "/hindcast/assets/index-CWijA5c8.js",
+      "/hindcast/assets/index-BZxFtW0L.js",
       "/hindcast/assets/index-D43BRU7A.css",
       "/hindcast/assets/inter-latin-wght-normal-B-_oQOMI.woff2",
       "/hindcast/assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2",
@@ -149,12 +150,12 @@
     "url": "http://127.0.0.1:4187/hindcast/",
     "version": "13.9.0",
     "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
-    "benchmark": 1409.5,
-    "fetchTime": "2026-12-18T06:00:43.772Z",
+    "benchmark": 2520.5,
+    "fetchTime": "2026-12-18T07:13:59.661Z",
     "formFactor": "mobile",
     "throttlingMethod": "simulate",
     "scores": {
-      "performance": 99,
+      "performance": 100,
       "accessibility": 100,
       "best-practices": 100
     },
@@ -167,9 +168,9 @@
       "first-contentful-paint": "0.8 s",
       "largest-contentful-paint": "0.8 s",
       "cumulative-layout-shift": "0",
-      "total-blocking-time": "120 ms",
+      "total-blocking-time": "0 ms",
       "speed-index": "0.8 s",
-      "interactive": "2.4 s"
+      "interactive": "1.6 s"
     },
     "notes": []
   },

@@ -193,7 +193,20 @@ def verify_project(milestone, private=False):
         )
         if private:
             checks["Local editions"] = render(check=True, private=True)
-    if milestone > 7:
+    if milestone >= 8:
+        from .release_text import audit
+
+        for category, errors in audit().items():
+            for message in errors:
+                print(f"{category} {message}")
+            checks[f"{category} publication audit"] = not errors
+        if private:
+            checks["Local package checks"] = (
+                subprocess.run(
+                    [sys.executable, ".agent/accept.py", "--milestone", str(milestone)]
+                ).returncode == 0
+            )
+    if milestone > 8:
         checks["milestone implemented"] = False
     for name, ok in checks.items():
         print("PASS" if ok else "FAIL", name)
