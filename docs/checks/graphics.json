@@ -8,7 +8,7 @@
     "results/claims.json": "60ad7341e74895b0dc9511ac6d5fd96192674d8cf1cf03f40dca5d14dbee4c0b",
     "web/checks/graphics.mjs": "cdecefd5836120718b3c75f51ac48a17de6b0a35c01976f58e166fe9f62b3d45",
     "web/index.html": "89a17da191299a52ef0a006a874de0e740c357ca9220ee351ca1eac5fdd594fe",
-    "web/package-lock.json": "4cf420a5e87b93e3fc399ec28089910751f4d09f32cfe5b4ea47e37c89998fb9",
+    "web/package-lock.json": "e1243e2e3cf463e276114ed34459a6a021a69b3dc9965d31058bcf1c82daec0f",
     "web/public/data/bands.json": "760504af07345422a4b74a5ac483f167ca6d0fa4dbb53770c710a51610ec1d9e",
     "web/public/data/returns.json": "9007b430c13ccbf838e59589d174b2e04815d10b4b3f52ef24272a419ac7782c",
     "web/src/Calculator.tsx": "c8e44a46bec92bb8c8a3cf97db272ec003a2fb277c5f263fb70a1fbdc5217409",
@@ -40,7 +40,7 @@
       "width": 1800,
       "height": 1200,
       "bytes": 199605,
-      "sha256": "8299f332e4e64e44702798323e3adf5fbd9a9487dece76751622b1c2d4236a3f"
+      "sha256": "c0125ec75aacfb81df3352c4f991170cab1b567b77125dde8efd228b7d5f26a6"
     },
     "paper/figures/visual-abstract.png": {
       "width": 1800,

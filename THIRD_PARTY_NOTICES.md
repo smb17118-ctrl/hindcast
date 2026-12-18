@@ -178,13 +178,13 @@ Names, versions and license identifiers follow the npm lockfile.
 |`@types/react`|19.3.4|MIT|Build or test|
 |`@types/react-dom`|19.3.0|MIT|Build or test|
 |`@vitejs/plugin-react`|5.2.0|MIT|Build or test|
-|`@vitest/expect`|4.0.18|MIT|Build or test|
-|`@vitest/mocker`|4.0.18|MIT|Build or test|
-|`@vitest/pretty-format`|4.0.18|MIT|Build or test|
-|`@vitest/runner`|4.0.18|MIT|Build or test|
-|`@vitest/snapshot`|4.0.18|MIT|Build or test|
-|`@vitest/spy`|4.0.18|MIT|Build or test|
-|`@vitest/utils`|4.0.18|MIT|Build or test|
+|`@vitest/expect`|4.1.12|MIT|Build or test|
+|`@vitest/mocker`|4.1.12|MIT|Build or test|
+|`@vitest/pretty-format`|4.1.12|MIT|Build or test|
+|`@vitest/runner`|4.1.12|MIT|Build or test|
+|`@vitest/snapshot`|4.1.12|MIT|Build or test|
+|`@vitest/spy`|4.1.12|MIT|Build or test|
+|`@vitest/utils`|4.1.12|MIT|Build or test|
 |`ansi-colors`|4.1.3|MIT|Build or test|
 |`ansi-regex`|5.0.1|MIT|Build or test|
 |`ansi-styles`|6.2.3|MIT|Build or test|
@@ -220,7 +220,7 @@ Names, versions and license identifiers follow the npm lockfile.
 |`electron-to-chromium`|1.5.512|ISC|Build or test|
 |`emoji-regex`|10.6.0|MIT|Build or test|
 |`enquirer`|2.4.1|MIT|Build or test|
-|`es-module-lexer`|1.7.0|MIT|Build or test|
+|`es-module-lexer`|2.3.2|MIT|Build or test|
 |`esbuild`|0.28.2|MIT|Build or test|
 |`escalade`|3.2.0|MIT|Build or test|
 |`escape-string-regexp`|4.0.0|MIT|Build or test|
@@ -276,7 +276,7 @@ Names, versions and license identifiers follow the npm lockfile.
 |`source-map-js`|1.3.0|BSD-3-Clause|Build or test|
 |`speedline-core`|1.5.0|MIT|Build or test|
 |`stackback`|0.0.2|MIT|Build or test|
-|`std-env`|3.10.0|MIT|Build or test|
+|`std-env`|4.3.0|MIT|Build or test|
 |`string-width`|8.3.0|MIT|Build or test|
 |`ansi-regex`|6.6.0|MIT|Build or test|
 |`strip-ansi`|7.2.0|MIT|Build or test|
@@ -297,7 +297,7 @@ Names, versions and license identifiers follow the npm lockfile.
 |`undici-types`|6.21.0|MIT|Build or test|
 |`update-browserslist-db`|1.4.0|MIT|Build or test|
 |`vite`|7.3.8|MIT|Build or test|
-|`vitest`|4.0.18|MIT|Build or test|
+|`vitest`|4.1.12|MIT|Build or test|
 |`webdriver-bidi-protocol`|1.0.2|Apache-2.0|Build or test|
 |`when-exit`|2.1.5|MIT|Build or test|
 |`why-is-node-running`|2.3.0|MIT|Build or test|
