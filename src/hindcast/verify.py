@@ -108,7 +108,22 @@ def verify_project(milestone, private=False):
         checks["tests"] = check.returncode == 0
     if milestone >= 2:
         checks["R1 design study"] = design_evidence()
-    if milestone > 2:
+    if milestone >= 3:
+        from .files import load
+        from .pipeline import VARIANTS
+        from .register import registration_ok
+
+        checks["Frozen protocol and hashes"] = registration_ok()
+        base = Path("results/blinded")
+        checks["Independent dry run"] = (
+            all(
+                load(base / f"{name}.json")["warning"].startswith("SCRAMBLED OUTCOMES, NOT RESULTS")
+                for name in ("comparisons", "detail", "hmm", "protocol", "robustness")
+            )
+            and load(base / "protocol.json")["data"]["dummy"] is True
+            and set(load(base / "robustness.json")["data"]) == set(VARIANTS)
+        )
+    if milestone > 3:
         checks["milestone implemented"] = False
     for name, ok in checks.items():
         print("PASS" if ok else "FAIL", name)
