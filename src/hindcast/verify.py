@@ -4,6 +4,8 @@ import shutil
 import subprocess
 import sys
 import urllib.request
+import xml.etree.ElementTree as ET
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -89,6 +91,21 @@ def design_evidence():
     )
 
 
+def unit_results(path):
+    """Parse the test runners' fresh local reports and reject silently skipped cases."""
+    root = ET.parse(path).getroot()
+    cases = root.findall(".//testcase")
+    incomplete = [
+        node
+        for node in cases
+        if any(child.tag in {"error", "failure", "skipped"} for child in node)
+    ]
+    if not cases or incomplete:
+        print("Incomplete test run", path, len(cases), len(incomplete))
+        return []
+    return [node.attrib["name"] for node in cases]
+
+
 def verify_project(milestone, private=False):
     required = [
         "uv.lock",
@@ -104,8 +121,9 @@ def verify_project(milestone, private=False):
         "lint": executable("ruff", "check", ".").returncode == 0,
     }
     if milestone >= 1:
-        check = subprocess.run([sys.executable, "-m", "pytest", "-q"])
-        checks["tests"] = check.returncode == 0
+        xml = ".cache/pytest.xml"
+        check = subprocess.run([sys.executable, "-m", "pytest", "-q", f"--junitxml={xml}"])
+        checks["tests"] = check.returncode == 0 and bool(unit_results(xml))
     if milestone >= 2:
         checks["R1 design study"] = design_evidence()
     if milestone >= 3:
@@ -142,9 +160,27 @@ def verify_project(milestone, private=False):
                 "web/public/data/returns.json",
             )
         )
-        checks["Web tests"] = (
-            subprocess.run([shutil.which("npm") or "npm", "test"], cwd="web").returncode == 0
+        web_tests = subprocess.run(
+            [
+                shutil.which("npm") or "npm",
+                "test",
+                "--",
+                "--reporter=default",
+                "--reporter=junit",
+                "--outputFile.junit=.cache/vitest.xml",
+            ],
+            cwd="web",
         )
+        cases = unit_results("web/.cache/vitest.xml") if web_tests.returncode == 0 else []
+        checks["Web tests"] = bool(cases)
+        vectors = load("web/tests/parity.json")
+        expected = [
+            f"Python parity > replays {len(v['data'])} annual return pairs"
+            for v in vectors["vectors"]
+        ] + [f"Python parity > {v['sampler']} {v['kind']} {v['years']}" for v in vectors["probs"]]
+        checks["P5 cross-language parity"] = bool(
+            vectors["vectors"] and vectors["probs"]
+        ) and Counter(expected) <= Counter(cases)
         checks["Production build"] = (
             subprocess.run([shutil.which("npm") or "npm", "run", "build"], cwd="web").returncode
             == 0
@@ -204,10 +240,13 @@ def verify_project(milestone, private=False):
             checks["Local package checks"] = (
                 subprocess.run(
                     [sys.executable, ".agent/accept.py", "--milestone", str(milestone)]
-                ).returncode == 0
+                ).returncode
+                == 0
             )
-    if milestone > 8:
-        checks["milestone implemented"] = False
+    if milestone == 9:
+        from .acceptance import assess
+
+        checks.update(assess(checks))
     for name, ok in checks.items():
         print("PASS" if ok else "FAIL", name)
     return all(checks.values())

@@ -1,0 +1,38 @@
+Clean checkout test · 2026-12-18T07:26:56+00:00
+The working tree, virtual environment and node_modules started empty.
+Existing package caches and installed toolchains were allowed.
+Selected output only. Absolute machine paths and package progress are omitted.
+
+$ git clone https://github.com/smb17118-ctrl/hindcast.git && cd hindcast
+PASS clone ad3a1e7e8a9da3cfaa6c026fdc4447221f2f25d9
+$ uv sync
+PASS exit 0 in 6.1 seconds
+$ uv run hindcast demo
+W-PRED · synthetic outcomes only · reduced simulation budget for speed
+99,738 overlapping questions. Weighted Brier, lower is better.
+TMC        0.209586
+USMC       0.236430
+WB         0.182279
+HMM        0.185379
+POOL       0.184223
+CLIM       0.209102
+PASS exit 0 in 64.1 seconds
+$ uv run hindcast reproduce --quick
+PASS comparisons.json
+PASS detail.json
+PASS forward.json
+PASS history.json
+PASS hmm.json
+PASS protocol.json
+PASS robustness.json
+PASS coverage.json
+PASS oracle.json
+PASS seeds\IID-00.json
+PASS seeds\PRED-01.json
+PASS quick reproduction | 288.4 s
+PASS exit 0 in 291.7 seconds
+$ cd web && npm ci && npm run dev
+PASS npm ci
+PASS development server, calculator, spending, saving and paper
+PASS no tracked changes or unignored files
+PASS clean checkout in 407.8 seconds

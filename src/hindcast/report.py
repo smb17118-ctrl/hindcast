@@ -171,7 +171,11 @@ def render(check=False, private=False):
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(data)
     if check:
+        from .acceptance import OUTPUT, current_document
+
         changed.extend(freshness(c))
+        if not current_document(c):
+            changed.append(str(OUTPUT))
     if private:
         extension = Path(".agent/kit.py")
         if not extension.is_file():

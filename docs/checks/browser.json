@@ -150,12 +150,12 @@
     "url": "http://127.0.0.1:4187/hindcast/",
     "version": "13.9.0",
     "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
-    "benchmark": 2520.5,
-    "fetchTime": "2026-12-18T07:13:59.661Z",
+    "benchmark": 1351.5,
+    "fetchTime": "2026-12-18T07:37:12.375Z",
     "formFactor": "mobile",
     "throttlingMethod": "simulate",
     "scores": {
-      "performance": 100,
+      "performance": 98,
       "accessibility": 100,
       "best-practices": 100
     },
@@ -168,9 +168,9 @@
       "first-contentful-paint": "0.8 s",
       "largest-contentful-paint": "0.8 s",
       "cumulative-layout-shift": "0",
-      "total-blocking-time": "0 ms",
-      "speed-index": "0.8 s",
-      "interactive": "1.6 s"
+      "total-blocking-time": "180 ms",
+      "speed-index": "1.0 s",
+      "interactive": "2.5 s"
     },
     "notes": []
   },

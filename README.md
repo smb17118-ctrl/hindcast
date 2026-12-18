@@ -10,7 +10,7 @@
 > 3. Read the [verdict grid](#evaluation-against-the-baselines) and [evidence](https://smb17118-ctrl.github.io/hindcast/#/evidence).  
 > 4. Check [the limits](#limitations-and-risks) before interpreting the numbers.
 
-[Paper (PDF)](paper/hindcast.pdf) · [One-page summary](paper/figures/visual-abstract.png) · [Plain-language method](docs/METHOD.md) · [Frozen protocol](PREREGISTRATION.md)
+[Paper (PDF)](paper/hindcast.pdf) · [Visual abstract](paper/figures/visual-abstract.png) · [Plain-language method](docs/METHOD.md) · [Frozen protocol](PREREGISTRATION.md) · [Verification](docs/ACCEPTANCE_REPORT.md)
 
 ## Does 90% really mean 90%?
 
@@ -51,7 +51,7 @@ uv run hindcast reproduce --quick
 
 The demo uses a synthetic world with a known signal and a smaller simulation budget. Quick reproduction reruns the historical study, all sensitivities and a two-seed simulation check in temporary directories. `uv run hindcast reproduce` includes the full synthetic study. Comparisons require identical verdicts and absolute numeric tolerances of 10⁻⁶ on the original platform and 10⁻⁴ elsewhere.
 
-For the optional local website, use Node 22.14 or later in the 22 series. Run the following from the project root and open the printed address ending in `/hindcast/`.
+For the optional local website, use Node 22.14 or later in the 22 series. Run the following from the project root and open the printed address ending in `/hindcast/`. See [the clean checkout log](docs/checks/quickstart.txt) for an example including both plan modes and the paper.
 
 ```sh
 cd web && npm ci && npm run dev
@@ -137,7 +137,11 @@ We used synthetic outcomes, then [independent dummy labels](results/blinded/READ
 
 ### Check or rebuild the published material
 
-Run `uv run hindcast report --check` from the project root to compare the study, source text, tables, graphics and publication hashes. For a full verification install the web dependencies in `web/` with `npm ci` and install Chromium using `npx playwright install chromium`. Then run `uv sync --locked --group publish` and `uv run hindcast verify` back at the root. This includes a production build and real browser checks. Testing the live site and remote registration needs network access. Research replays run offline with installed packages.
+Run `uv run hindcast report --check` from the project root to compare the study, source text, tables, graphics and publication hashes. For full verification, use a clone with all tags and history. In `web/`, run `npm ci` and `npx playwright install chromium`. Return to the root and run `uv sync --locked --group publish` followed by `uv run hindcast verify`.
+
+Verification runs a fresh quick replay and browser tests, checks the saved setup record and regenerates the [verification report](docs/ACCEPTANCE_REPORT.md). It needs network access to check the live site, links, remote registration and latest main workflow. Wait for that workflow to finish after a push. A local browser and research check can run independently with `uv run hindcast verify --milestone 8`. Reproduction works offline with installed packages.
+
+For a container replay, build with `docker build -t hindcast .` and run `docker run --network none --rm hindcast`. The [archived build](docs/checks/release.json) includes the recorded checks inside the isolated container.
 
 To regenerate, install the dependencies above, then run these commands from the root. The first command renders the text and chart sources. The next compiles the article and venture brief. The browser renders the images last.
 

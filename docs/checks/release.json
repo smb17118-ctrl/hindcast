@@ -1,0 +1,72 @@
+{
+  "attempt": 1,
+  "branch": "main",
+  "completed": "2026-12-18T07:33:08Z",
+  "conclusion": "success",
+  "event": "push",
+  "head": "ad3a1e7e8a9da3cfaa6c026fdc4447221f2f25d9",
+  "id": 50248150377,
+  "jobs": {
+    "container": {
+      "status": "success",
+      "steps": {
+        "Run docker build -t hindcast .": "success",
+        "Run docker run --network none --rm hindcast": "success"
+      },
+      "url": "https://github.com/smb17118-ctrl/hindcast/actions/runs/50248150377/job/154976704214"
+    },
+    "live": {
+      "status": "success",
+      "steps": {
+        "Check deployed routes": "success"
+      },
+      "url": "https://github.com/smb17118-ctrl/hindcast/actions/runs/50248150377/job/154978875768"
+    },
+    "pages": {
+      "status": "success",
+      "steps": {
+        "Deploy the tested site": "success"
+      },
+      "url": "https://github.com/smb17118-ctrl/hindcast/actions/runs/50248150377/job/154978661668"
+    },
+    "research": {
+      "status": "success",
+      "steps": {
+        "Run uv run hindcast reproduce --quick": "success",
+        "Run uv run hindcast verify --milestone 8": "success"
+      },
+      "url": "https://github.com/smb17118-ctrl/hindcast/actions/runs/50248150377/job/154976704045"
+    }
+  },
+  "replay": {
+    "container": [
+      "PASS comparisons.json",
+      "PASS detail.json",
+      "PASS forward.json",
+      "PASS history.json",
+      "PASS hmm.json",
+      "PASS protocol.json",
+      "PASS robustness.json",
+      "PASS coverage.json",
+      "PASS oracle.json",
+      "PASS seeds/IID-00.json",
+      "PASS seeds/PRED-01.json",
+      "PASS quick reproduction | 169.9 s"
+    ],
+    "research": [
+      "PASS comparisons.json",
+      "PASS detail.json",
+      "PASS forward.json",
+      "PASS history.json",
+      "PASS hmm.json",
+      "PASS protocol.json",
+      "PASS robustness.json",
+      "PASS coverage.json",
+      "PASS oracle.json",
+      "PASS seeds/IID-00.json",
+      "PASS seeds/PRED-01.json",
+      "PASS quick reproduction | 101.1 s"
+    ]
+  },
+  "url": "https://github.com/smb17118-ctrl/hindcast/actions/runs/50248150377"
+}
