@@ -1,0 +1,183 @@
+{
+  "eligible": {
+    "10": {
+      "countries": 16,
+      "families": 9,
+      "first": 1891,
+      "first_outcome": 1892,
+      "h": 10,
+      "last": 2010,
+      "last_outcome": 2020,
+      "non_us": 15,
+      "pairs": 1696,
+      "questions": 15264
+    },
+    "20": {
+      "countries": 16,
+      "families": 21,
+      "first": 1891,
+      "first_outcome": 1892,
+      "h": 20,
+      "last": 2000,
+      "last_outcome": 2020,
+      "non_us": 15,
+      "pairs": 1488,
+      "questions": 31248
+    },
+    "30": {
+      "countries": 16,
+      "families": 21,
+      "first": 1891,
+      "first_outcome": 1892,
+      "h": 30,
+      "last": 1990,
+      "last_outcome": 2020,
+      "non_us": 15,
+      "pairs": 1302,
+      "questions": 27342
+    }
+  },
+  "excluded": 506,
+  "excluded_countries": [
+    "CAN",
+    "IRL"
+  ],
+  "extremes": {
+    "bill_rate": {
+      "max_year": 1984,
+      "maximum": 0.21273300051689148,
+      "median": 0.03989103063941002,
+      "min_year": 2014,
+      "minimum": -0.019999999552965164,
+      "missing": 367,
+      "n": 2351
+    },
+    "bond_tr": {
+      "max_year": 2012,
+      "maximum": 0.8112969994544983,
+      "median": 0.04874558374285698,
+      "min_year": 1939,
+      "minimum": -0.3247416019439697,
+      "missing": 423,
+      "n": 2295
+    },
+    "cpi": {
+      "max_year": 2019,
+      "maximum": 226.82521497378832,
+      "median": 10.506789093836572,
+      "min_year": 1870,
+      "minimum": 1.1503618935597576e-11,
+      "missing": 52,
+      "n": 2666
+    },
+    "crisisJST": {
+      "max_year": 1893,
+      "maximum": 1.0,
+      "median": 0.0,
+      "min_year": 1870,
+      "minimum": 0.0,
+      "missing": 50,
+      "n": 2668
+    },
+    "eq_capgain_interp": {
+      "max_year": 1937,
+      "maximum": 1.0,
+      "median": 1.0,
+      "min_year": 1937,
+      "minimum": 1.0,
+      "missing": 2711,
+      "n": 7
+    },
+    "eq_dp": {
+      "max_year": 1931,
+      "maximum": 0.12711305916309357,
+      "median": 0.040665436536073685,
+      "min_year": 1946,
+      "minimum": 0.0,
+      "missing": 549,
+      "n": 2169
+    },
+    "eq_dp_interp": {
+      "max_year": 1937,
+      "maximum": 1.0,
+      "median": 1.0,
+      "min_year": 1937,
+      "minimum": 1.0,
+      "missing": 2712,
+      "n": 6
+    },
+    "eq_tr": {
+      "max_year": 1923,
+      "maximum": 2639074816.0,
+      "median": 0.0860000029206276,
+      "min_year": 1948,
+      "minimum": -0.8841469287872314,
+      "missing": 455,
+      "n": 2263
+    },
+    "eq_tr_interp": {
+      "max_year": 1937,
+      "maximum": 1.0,
+      "median": 1.0,
+      "min_year": 1937,
+      "minimum": 1.0,
+      "missing": 2711,
+      "n": 7
+    },
+    "ltrate": {
+      "max_year": 1876,
+      "maximum": 23.715415019762844,
+      "median": 4.609166666666667,
+      "min_year": 2020,
+      "minimum": -0.525,
+      "missing": 88,
+      "n": 2630
+    },
+    "real_bond": {
+      "max_year": 2012,
+      "maximum": 0.7623716435862276,
+      "median": 0.02582105910248067,
+      "min_year": 1923,
+      "minimum": -0.9999999989961738,
+      "missing": 432,
+      "n": 2286
+    },
+    "real_equity": {
+      "max_year": 1999,
+      "maximum": 1.6358294369449191,
+      "median": 0.062431587656261334,
+      "min_year": 1945,
+      "minimum": -0.9034720866582836,
+      "missing": 460,
+      "n": 2258
+    },
+    "stir": {
+      "max_year": 1984,
+      "maximum": 21.2733,
+      "median": 4.1224999995000005,
+      "min_year": 2014,
+      "minimum": -2.0,
+      "missing": 198,
+      "n": 2520
+    }
+  },
+  "first": 1870,
+  "flags": {
+    "eq_capgain_interp": 7,
+    "eq_dp_interp": 6,
+    "eq_tr_interp": 7
+  },
+  "investable": 2212,
+  "last": 2020,
+  "observations": 2718,
+  "questions": 73854,
+  "source_countries": 18,
+  "units": {
+    "bill_fraction": true,
+    "nominal_bond_fraction": true,
+    "nominal_equity_fraction": true,
+    "positive_gross": true,
+    "rates_percent": true,
+    "yield_fraction": true
+  }
+}

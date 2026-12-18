@@ -1,0 +1,2552 @@
+{
+  "AUS": {
+    "eras": [
+      {
+        "first": 1870,
+        "last": 1899,
+        "missing": 30
+      },
+      {
+        "first": 1900,
+        "last": 1929,
+        "missing": 0
+      },
+      {
+        "first": 1930,
+        "last": 1959,
+        "missing": 0
+      },
+      {
+        "first": 1960,
+        "last": 1989,
+        "missing": 0
+      },
+      {
+        "first": 1990,
+        "last": 2020,
+        "missing": 0
+      }
+    ],
+    "first": 1900,
+    "gaps": [
+      [
+        1870,
+        1899
+      ]
+    ],
+    "name": "Australia",
+    "series": {
+      "bill_rate": {
+        "max_year": 1989,
+        "maximum": 0.1679999977350235,
+        "median": 0.0430000014603138,
+        "min_year": 2020,
+        "minimum": 0.002567,
+        "missing": 3,
+        "n": 148
+      },
+      "bond_tr": {
+        "max_year": 1932,
+        "maximum": 0.33444881439208984,
+        "median": 0.042242784053087234,
+        "min_year": 1973,
+        "minimum": -0.12465823441743851,
+        "missing": 30,
+        "n": 121
+      },
+      "cpi": {
+        "max_year": 2020,
+        "maximum": 202.04601363295876,
+        "median": 5.375,
+        "min_year": 1898,
+        "minimum": 2.25,
+        "missing": 0,
+        "n": 151
+      },
+      "crisisJST": {
+        "max_year": 1893,
+        "maximum": 1.0,
+        "median": 0.0,
+        "min_year": 1870,
+        "minimum": 0.0,
+        "missing": 0,
+        "n": 151
+      },
+      "eq_capgain_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "eq_dp": {
+        "max_year": 1894,
+        "maximum": 0.07482992857694626,
+        "median": 0.048262547701597214,
+        "min_year": 1987,
+        "minimum": 0.0284414105117321,
+        "missing": 0,
+        "n": 151
+      },
+      "eq_dp_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "eq_tr": {
+        "max_year": 1983,
+        "maximum": 0.6370000243186951,
+        "median": 0.11423738300800323,
+        "min_year": 2008,
+        "minimum": -0.4038478434085846,
+        "missing": 0,
+        "n": 151
+      },
+      "eq_tr_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "ltrate": {
+        "max_year": 1982,
+        "maximum": 15.375,
+        "median": 4.72,
+        "min_year": 2020,
+        "minimum": 0.9208333,
+        "missing": 0,
+        "n": 151
+      },
+      "real_bond": {
+        "max_year": 1932,
+        "maximum": 0.39123363835069336,
+        "median": 0.01585670290023633,
+        "min_year": 1951,
+        "minimum": -0.2341971316616951,
+        "missing": 30,
+        "n": 121
+      },
+      "real_equity": {
+        "max_year": 1983,
+        "maximum": 0.48664707512684413,
+        "median": 0.08956613640653732,
+        "min_year": 2008,
+        "minimum": -0.42868751659989357,
+        "missing": 1,
+        "n": 150
+      },
+      "stir": {
+        "max_year": 1989,
+        "maximum": 16.8,
+        "median": 4.3,
+        "min_year": 2020,
+        "minimum": 0.32416666666666666,
+        "missing": 3,
+        "n": 148
+      }
+    },
+    "valid": 121
+  },
+  "BEL": {
+    "eras": [
+      {
+        "first": 1870,
+        "last": 1899,
+        "missing": 1
+      },
+      {
+        "first": 1900,
+        "last": 1929,
+        "missing": 6
+      },
+      {
+        "first": 1930,
+        "last": 1959,
+        "missing": 0
+      },
+      {
+        "first": 1960,
+        "last": 1989,
+        "missing": 0
+      },
+      {
+        "first": 1990,
+        "last": 2020,
+        "missing": 0
+      }
+    ],
+    "first": 1871,
+    "gaps": [
+      [
+        1870,
+        1870
+      ],
+      [
+        1914,
+        1919
+      ]
+    ],
+    "name": "Belgium",
+    "series": {
+      "bill_rate": {
+        "max_year": 1981,
+        "maximum": 0.1525000035762787,
+        "median": 0.031837739050388336,
+        "min_year": 2020,
+        "minimum": -0.004252000000000001,
+        "missing": 4,
+        "n": 147
+      },
+      "bond_tr": {
+        "max_year": 1926,
+        "maximum": 0.3197217285633087,
+        "median": 0.050690099596977234,
+        "min_year": 1923,
+        "minimum": -0.14293687045574188,
+        "missing": 6,
+        "n": 145
+      },
+      "cpi": {
+        "max_year": 2020,
+        "maximum": 176.8650000767982,
+        "median": 19.51494641849972,
+        "min_year": 1896,
+        "minimum": 0.5428652002256061,
+        "missing": 0,
+        "n": 151
+      },
+      "crisisJST": {
+        "max_year": 1870,
+        "maximum": 1.0,
+        "median": 0.0,
+        "min_year": 1871,
+        "minimum": 0.0,
+        "missing": 0,
+        "n": 151
+      },
+      "eq_capgain_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "eq_dp": {
+        "max_year": 1981,
+        "maximum": 0.08719450980424881,
+        "median": 0.03791622817516327,
+        "min_year": 1944,
+        "minimum": 0.003011305583640933,
+        "missing": 0,
+        "n": 151
+      },
+      "eq_dp_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "eq_tr": {
+        "max_year": 1940,
+        "maximum": 1.2579715251922607,
+        "median": 0.061406396329402924,
+        "min_year": 2008,
+        "minimum": -0.5605587363243103,
+        "missing": 0,
+        "n": 151
+      },
+      "eq_tr_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "ltrate": {
+        "max_year": 1981,
+        "maximum": 13.44,
+        "median": 4.359166666666665,
+        "min_year": 2020,
+        "minimum": -0.1483333,
+        "missing": 7,
+        "n": 144
+      },
+      "real_bond": {
+        "max_year": 1945,
+        "maximum": 0.281594882264399,
+        "median": 0.03213387889416364,
+        "min_year": 1941,
+        "minimum": -0.42933391208729355,
+        "missing": 7,
+        "n": 144
+      },
+      "real_equity": {
+        "max_year": 1919,
+        "maximum": 1.009743404253728,
+        "median": 0.040287386109636114,
+        "min_year": 2008,
+        "minimum": -0.5794355994253816,
+        "missing": 1,
+        "n": 150
+      },
+      "stir": {
+        "max_year": 1981,
+        "maximum": 15.25,
+        "median": 3.5000000000000004,
+        "min_year": 2017,
+        "minimum": -0.68,
+        "missing": 5,
+        "n": 146
+      }
+    },
+    "valid": 144
+  },
+  "CAN": {
+    "eras": [
+      {
+        "first": 1870,
+        "last": 1899,
+        "missing": 30
+      },
+      {
+        "first": 1900,
+        "last": 1929,
+        "missing": 30
+      },
+      {
+        "first": 1930,
+        "last": 1959,
+        "missing": 30
+      },
+      {
+        "first": 1960,
+        "last": 1989,
+        "missing": 30
+      },
+      {
+        "first": 1990,
+        "last": 2020,
+        "missing": 31
+      }
+    ],
+    "first": null,
+    "gaps": [
+      [
+        1870,
+        2020
+      ]
+    ],
+    "name": "Canada",
+    "series": {
+      "bill_rate": {
+        "missing": 151,
+        "n": 0
+      },
+      "bond_tr": {
+        "missing": 151,
+        "n": 0
+      },
+      "cpi": {
+        "max_year": 2020,
+        "maximum": 174.81410251110478,
+        "median": 12.74227,
+        "min_year": 1895,
+        "minimum": 5.285346,
+        "missing": 0,
+        "n": 151
+      },
+      "crisisJST": {
+        "max_year": 1907,
+        "maximum": 1.0,
+        "median": 0.0,
+        "min_year": 1870,
+        "minimum": 0.0,
+        "missing": 0,
+        "n": 151
+      },
+      "eq_capgain_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "eq_dp": {
+        "missing": 151,
+        "n": 0
+      },
+      "eq_dp_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "eq_tr": {
+        "missing": 151,
+        "n": 0
+      },
+      "eq_tr_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "ltrate": {
+        "max_year": 1981,
+        "maximum": 15.2191666666667,
+        "median": 4.288258,
+        "min_year": 2020,
+        "minimum": 1.075833333,
+        "missing": 0,
+        "n": 151
+      },
+      "real_bond": {
+        "missing": 151,
+        "n": 0
+      },
+      "real_equity": {
+        "missing": 151,
+        "n": 0
+      },
+      "stir": {
+        "max_year": 1981,
+        "maximum": 17.72,
+        "median": 3.25833333333333,
+        "min_year": 2009,
+        "minimum": 0.35,
+        "missing": 64,
+        "n": 87
+      }
+    },
+    "valid": 0
+  },
+  "CHE": {
+    "eras": [
+      {
+        "first": 1870,
+        "last": 1899,
+        "missing": 30
+      },
+      {
+        "first": 1900,
+        "last": 1929,
+        "missing": 1
+      },
+      {
+        "first": 1930,
+        "last": 1959,
+        "missing": 0
+      },
+      {
+        "first": 1960,
+        "last": 1989,
+        "missing": 0
+      },
+      {
+        "first": 1990,
+        "last": 2020,
+        "missing": 0
+      }
+    ],
+    "first": 1900,
+    "gaps": [
+      [
+        1870,
+        1899
+      ],
+      [
+        1915,
+        1915
+      ]
+    ],
+    "name": "Switzerland",
+    "series": {
+      "bill_rate": {
+        "max_year": 1989,
+        "maximum": 0.09687499701976776,
+        "median": 0.03400000184774399,
+        "min_year": 2014,
+        "minimum": -0.019999999552965164,
+        "missing": 0,
+        "n": 151
+      },
+      "bond_tr": {
+        "max_year": 1922,
+        "maximum": 0.21727648377418518,
+        "median": 0.03546772710978985,
+        "min_year": 1989,
+        "minimum": -0.0806799978017807,
+        "missing": 31,
+        "n": 120
+      },
+      "cpi": {
+        "max_year": 2011,
+        "maximum": 132.43718858944325,
+        "median": 27.31875,
+        "min_year": 1886,
+        "minimum": 9.257564,
+        "missing": 0,
+        "n": 151
+      },
+      "crisisJST": {
+        "max_year": 1870,
+        "maximum": 1.0,
+        "median": 0.0,
+        "min_year": 1871,
+        "minimum": 0.0,
+        "missing": 0,
+        "n": 151
+      },
+      "eq_capgain_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "eq_dp": {
+        "max_year": 1921,
+        "maximum": 0.10712450742721558,
+        "median": 0.029764968901872635,
+        "min_year": 1994,
+        "minimum": 0.007582998834550381,
+        "missing": 64,
+        "n": 87
+      },
+      "eq_dp_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "eq_tr": {
+        "max_year": 1985,
+        "maximum": 0.6135658025741577,
+        "median": 0.07650520652532578,
+        "min_year": 2008,
+        "minimum": -0.3404650092124939,
+        "missing": 30,
+        "n": 121
+      },
+      "eq_tr_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "ltrate": {
+        "max_year": 1974,
+        "maximum": 7.149999999,
+        "median": 3.65,
+        "min_year": 2020,
+        "minimum": -0.525,
+        "missing": 10,
+        "n": 141
+      },
+      "real_bond": {
+        "max_year": 1922,
+        "maximum": 0.48448332985713205,
+        "median": 0.015493402228585418,
+        "min_year": 1917,
+        "minimum": -0.20574423955412102,
+        "missing": 31,
+        "n": 120
+      },
+      "real_equity": {
+        "max_year": 1985,
+        "maximum": 0.5598677889729591,
+        "median": 0.0604174257809027,
+        "min_year": 1974,
+        "minimum": -0.39087197777335236,
+        "missing": 30,
+        "n": 121
+      },
+      "stir": {
+        "max_year": 1989,
+        "maximum": 9.6875,
+        "median": 2.93416666666667,
+        "min_year": 2014,
+        "minimum": -2.0,
+        "missing": 0,
+        "n": 151
+      }
+    },
+    "valid": 120
+  },
+  "DEU": {
+    "eras": [
+      {
+        "first": 1870,
+        "last": 1899,
+        "missing": 1
+      },
+      {
+        "first": 1900,
+        "last": 1929,
+        "missing": 0
+      },
+      {
+        "first": 1930,
+        "last": 1959,
+        "missing": 5
+      },
+      {
+        "first": 1960,
+        "last": 1989,
+        "missing": 0
+      },
+      {
+        "first": 1990,
+        "last": 2020,
+        "missing": 0
+      }
+    ],
+    "first": 1871,
+    "gaps": [
+      [
+        1870,
+        1870
+      ],
+      [
+        1944,
+        1948
+      ]
+    ],
+    "name": "Germany",
+    "series": {
+      "bill_rate": {
+        "max_year": 1981,
+        "maximum": 0.11263000220060349,
+        "median": 0.03629999980330467,
+        "min_year": 2020,
+        "minimum": -0.004252000000000001,
+        "missing": 6,
+        "n": 145
+      },
+      "bond_tr": {
+        "max_year": 1921,
+        "maximum": 0.43171799182891846,
+        "median": 0.04915647953748703,
+        "min_year": 1931,
+        "minimum": -0.12421856820583344,
+        "missing": 5,
+        "n": 146
+      },
+      "cpi": {
+        "max_year": 2020,
+        "maximum": 168.78903611894825,
+        "median": 23.82541852429542,
+        "min_year": 1870,
+        "minimum": 1.1503618935597576e-11,
+        "missing": 0,
+        "n": 151
+      },
+      "crisisJST": {
+        "max_year": 1873,
+        "maximum": 1.0,
+        "median": 0.0,
+        "min_year": 1870,
+        "minimum": 0.0,
+        "missing": 0,
+        "n": 151
+      },
+      "eq_capgain_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "eq_dp": {
+        "max_year": 1931,
+        "maximum": 0.12711305916309357,
+        "median": 0.03500000014901161,
+        "min_year": 1946,
+        "minimum": 0.0,
+        "missing": 0,
+        "n": 151
+      },
+      "eq_dp_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "eq_tr": {
+        "max_year": 1923,
+        "maximum": 2639074816.0,
+        "median": 0.08897232264280319,
+        "min_year": 1948,
+        "minimum": -0.8841469287872314,
+        "missing": 0,
+        "n": 151
+      },
+      "eq_tr_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "ltrate": {
+        "max_year": 1974,
+        "maximum": 10.382666666666667,
+        "median": 4.64,
+        "min_year": 2020,
+        "minimum": -0.511024,
+        "missing": 6,
+        "n": 145
+      },
+      "real_bond": {
+        "max_year": 1932,
+        "maximum": 0.3982053993184591,
+        "median": 0.03137974787213138,
+        "min_year": 1923,
+        "minimum": -0.9999999989961738,
+        "missing": 6,
+        "n": 145
+      },
+      "real_equity": {
+        "max_year": 1923,
+        "maximum": 1.4965311181146776,
+        "median": 0.07096156002486209,
+        "min_year": 1948,
+        "minimum": -0.8995940049850125,
+        "missing": 1,
+        "n": 150
+      },
+      "stir": {
+        "max_year": 1981,
+        "maximum": 11.263,
+        "median": 3.63,
+        "min_year": 2020,
+        "minimum": -0.460833333333333,
+        "missing": 6,
+        "n": 145
+      }
+    },
+    "valid": 145
+  },
+  "DNK": {
+    "eras": [
+      {
+        "first": 1870,
+        "last": 1899,
+        "missing": 3
+      },
+      {
+        "first": 1900,
+        "last": 1929,
+        "missing": 1
+      },
+      {
+        "first": 1930,
+        "last": 1959,
+        "missing": 0
+      },
+      {
+        "first": 1960,
+        "last": 1989,
+        "missing": 0
+      },
+      {
+        "first": 1990,
+        "last": 2020,
+        "missing": 0
+      }
+    ],
+    "first": 1873,
+    "gaps": [
+      [
+        1870,
+        1872
+      ],
+      [
+        1915,
+        1915
+      ]
+    ],
+    "name": "Denmark",
+    "series": {
+      "bill_rate": {
+        "max_year": 1980,
+        "maximum": 0.16927500069141388,
+        "median": 0.049662498757243156,
+        "min_year": 2019,
+        "minimum": -0.0055000000000000005,
+        "missing": 5,
+        "n": 146
+      },
+      "bond_tr": {
+        "max_year": 1983,
+        "maximum": 0.6857261061668396,
+        "median": 0.04542008228600025,
+        "min_year": 1919,
+        "minimum": -0.13732394576072693,
+        "missing": 1,
+        "n": 150
+      },
+      "cpi": {
+        "max_year": 2020,
+        "maximum": 161.81585671762764,
+        "median": 7.863751,
+        "min_year": 1896,
+        "minimum": 2.109956,
+        "missing": 0,
+        "n": 151
+      },
+      "crisisJST": {
+        "max_year": 1877,
+        "maximum": 1.0,
+        "median": 0.0,
+        "min_year": 1870,
+        "minimum": 0.0,
+        "missing": 0,
+        "n": 151
+      },
+      "eq_capgain_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "eq_dp": {
+        "max_year": 1920,
+        "maximum": 0.11453566700220108,
+        "median": 0.05067099258303642,
+        "min_year": 1994,
+        "minimum": 0.010199999436736107,
+        "missing": 2,
+        "n": 149
+      },
+      "eq_dp_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "eq_tr": {
+        "max_year": 1983,
+        "maximum": 0.8164311051368713,
+        "median": 0.07999760657548904,
+        "min_year": 2008,
+        "minimum": -0.4795536398887634,
+        "missing": 3,
+        "n": 148
+      },
+      "eq_tr_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "ltrate": {
+        "max_year": 1982,
+        "maximum": 20.385,
+        "median": 4.5,
+        "min_year": 2020,
+        "minimum": -0.358333333,
+        "missing": 0,
+        "n": 151
+      },
+      "real_bond": {
+        "max_year": 1983,
+        "maximum": 0.57679704239248,
+        "median": 0.030405582807962128,
+        "min_year": 1919,
+        "minimum": -0.2725194417578559,
+        "missing": 2,
+        "n": 149
+      },
+      "real_equity": {
+        "max_year": 1983,
+        "maximum": 0.6990560826054222,
+        "median": 0.06791061845757973,
+        "min_year": 2008,
+        "minimum": -0.4978233293549206,
+        "missing": 3,
+        "n": 148
+      },
+      "stir": {
+        "max_year": 1980,
+        "maximum": 16.9275,
+        "median": 4.9662500000000005,
+        "min_year": 2019,
+        "minimum": -0.550208333333333,
+        "missing": 5,
+        "n": 146
+      }
+    },
+    "valid": 147
+  },
+  "ESP": {
+    "eras": [
+      {
+        "first": 1870,
+        "last": 1899,
+        "missing": 30
+      },
+      {
+        "first": 1900,
+        "last": 1929,
+        "missing": 0
+      },
+      {
+        "first": 1930,
+        "last": 1959,
+        "missing": 4
+      },
+      {
+        "first": 1960,
+        "last": 1989,
+        "missing": 0
+      },
+      {
+        "first": 1990,
+        "last": 2020,
+        "missing": 0
+      }
+    ],
+    "first": 1900,
+    "gaps": [
+      [
+        1870,
+        1899
+      ],
+      [
+        1937,
+        1940
+      ]
+    ],
+    "name": "Spain",
+    "series": {
+      "bill_rate": {
+        "max_year": 1978,
+        "maximum": 0.2077208310365677,
+        "median": 0.03999999910593033,
+        "min_year": 2019,
+        "minimum": -0.0036,
+        "missing": 4,
+        "n": 147
+      },
+      "bond_tr": {
+        "max_year": 1993,
+        "maximum": 0.429264098405838,
+        "median": 0.05576278641819954,
+        "min_year": 1994,
+        "minimum": -0.12512464821338654,
+        "missing": 34,
+        "n": 117
+      },
+      "cpi": {
+        "max_year": 2019,
+        "maximum": 213.5849643815506,
+        "median": 1.8298915796402755,
+        "min_year": 1894,
+        "minimum": 0.2568748309073702,
+        "missing": 0,
+        "n": 151
+      },
+      "crisisJST": {
+        "max_year": 1883,
+        "maximum": 1.0,
+        "median": 0.0,
+        "min_year": 1870,
+        "minimum": 0.0,
+        "missing": 0,
+        "n": 151
+      },
+      "eq_capgain_interp": {
+        "max_year": 1937,
+        "maximum": 1.0,
+        "median": 1.0,
+        "min_year": 1937,
+        "minimum": 1.0,
+        "missing": 147,
+        "n": 4
+      },
+      "eq_dp": {
+        "max_year": 1983,
+        "maximum": 0.11144134402275085,
+        "median": 0.03919541835784912,
+        "min_year": 1937,
+        "minimum": 0.0,
+        "missing": 29,
+        "n": 122
+      },
+      "eq_dp_interp": {
+        "max_year": 1937,
+        "maximum": 1.0,
+        "median": 1.0,
+        "min_year": 1937,
+        "minimum": 1.0,
+        "missing": 147,
+        "n": 4
+      },
+      "eq_tr": {
+        "max_year": 1986,
+        "maximum": 1.1325998306274414,
+        "median": 0.08781150728464127,
+        "min_year": 2008,
+        "minimum": -0.3694705069065094,
+        "missing": 30,
+        "n": 121
+      },
+      "eq_tr_interp": {
+        "max_year": 1937,
+        "maximum": 1.0,
+        "median": 1.0,
+        "min_year": 1937,
+        "minimum": 1.0,
+        "missing": 147,
+        "n": 4
+      },
+      "ltrate": {
+        "max_year": 1876,
+        "maximum": 23.715415019762844,
+        "median": 4.764767960553738,
+        "min_year": 2020,
+        "minimum": 0.375,
+        "missing": 3,
+        "n": 148
+      },
+      "real_bond": {
+        "max_year": 1993,
+        "maximum": 0.36681949351289167,
+        "median": 0.017488615230772275,
+        "min_year": 1977,
+        "minimum": -0.2760972140139394,
+        "missing": 34,
+        "n": 117
+      },
+      "real_equity": {
+        "max_year": 1986,
+        "maximum": 0.9601850443746038,
+        "median": 0.021365111203057507,
+        "min_year": 1977,
+        "minimum": -0.42796701564158557,
+        "missing": 30,
+        "n": 121
+      },
+      "stir": {
+        "max_year": 1978,
+        "maximum": 20.7720833333333,
+        "median": 4.5,
+        "min_year": 2020,
+        "minimum": -0.364166666666667,
+        "missing": 0,
+        "n": 151
+      }
+    },
+    "valid": 117
+  },
+  "FIN": {
+    "eras": [
+      {
+        "first": 1870,
+        "last": 1899,
+        "missing": 26
+      },
+      {
+        "first": 1900,
+        "last": 1929,
+        "missing": 0
+      },
+      {
+        "first": 1930,
+        "last": 1959,
+        "missing": 0
+      },
+      {
+        "first": 1960,
+        "last": 1989,
+        "missing": 0
+      },
+      {
+        "first": 1990,
+        "last": 2020,
+        "missing": 0
+      }
+    ],
+    "first": 1896,
+    "gaps": [
+      [
+        1870,
+        1895
+      ]
+    ],
+    "name": "Finland",
+    "series": {
+      "bill_rate": {
+        "max_year": 1984,
+        "maximum": 0.165024995803833,
+        "median": 0.042617835104465485,
+        "min_year": 2020,
+        "minimum": -0.004252000000000001,
+        "missing": 0,
+        "n": 151
+      },
+      "bond_tr": {
+        "max_year": 1922,
+        "maximum": 0.5263692140579224,
+        "median": 0.06836121529340744,
+        "min_year": 1917,
+        "minimum": -0.2045539915561676,
+        "missing": 0,
+        "n": 151
+      },
+      "cpi": {
+        "max_year": 2020,
+        "maximum": 162.23269377177093,
+        "median": 2.1294,
+        "min_year": 1887,
+        "minimum": 0.0462,
+        "missing": 0,
+        "n": 151
+      },
+      "crisisJST": {
+        "max_year": 1877,
+        "maximum": 1.0,
+        "median": 0.0,
+        "min_year": 1870,
+        "minimum": 0.0,
+        "missing": 0,
+        "n": 151
+      },
+      "eq_capgain_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "eq_dp": {
+        "max_year": 1924,
+        "maximum": 0.09636326879262924,
+        "median": 0.047462254762649536,
+        "min_year": 1994,
+        "minimum": 0.008387499488890171,
+        "missing": 42,
+        "n": 109
+      },
+      "eq_dp_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "eq_tr": {
+        "max_year": 1999,
+        "maximum": 1.6703780889511108,
+        "median": 0.09067989140748978,
+        "min_year": 2008,
+        "minimum": -0.5130674242973328,
+        "missing": 26,
+        "n": 125
+      },
+      "eq_tr_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "ltrate": {
+        "max_year": 1961,
+        "maximum": 20.9,
+        "median": 5.624246776202098,
+        "min_year": 2020,
+        "minimum": -0.05987222052891588,
+        "missing": 9,
+        "n": 142
+      },
+      "real_bond": {
+        "max_year": 1922,
+        "maximum": 0.5661355044456715,
+        "median": 0.03242768400972995,
+        "min_year": 1918,
+        "minimum": -0.6066550264580275,
+        "missing": 1,
+        "n": 150
+      },
+      "real_equity": {
+        "max_year": 1999,
+        "maximum": 1.6358294369449191,
+        "median": 0.055490054190158844,
+        "min_year": 1918,
+        "minimum": -0.6076194234506442,
+        "missing": 26,
+        "n": 125
+      },
+      "stir": {
+        "max_year": 1984,
+        "maximum": 16.5025,
+        "median": 5.0,
+        "min_year": 2020,
+        "minimum": -0.42515,
+        "missing": 0,
+        "n": 151
+      }
+    },
+    "valid": 125
+  },
+  "FRA": {
+    "eras": [
+      {
+        "first": 1870,
+        "last": 1899,
+        "missing": 1
+      },
+      {
+        "first": 1900,
+        "last": 1929,
+        "missing": 0
+      },
+      {
+        "first": 1930,
+        "last": 1959,
+        "missing": 0
+      },
+      {
+        "first": 1960,
+        "last": 1989,
+        "missing": 0
+      },
+      {
+        "first": 1990,
+        "last": 2020,
+        "missing": 0
+      }
+    ],
+    "first": 1871,
+    "gaps": [
+      [
+        1870,
+        1870
+      ]
+    ],
+    "name": "France",
+    "series": {
+      "bill_rate": {
+        "max_year": 1981,
+        "maximum": 0.15299999713897705,
+        "median": 0.030799999833106995,
+        "min_year": 2020,
+        "minimum": -0.004963,
+        "missing": 7,
+        "n": 144
+      },
+      "bond_tr": {
+        "max_year": 1993,
+        "maximum": 0.3382056951522827,
+        "median": 0.042499203234910965,
+        "min_year": 1870,
+        "minimum": -0.21380528807640076,
+        "missing": 0,
+        "n": 151
+      },
+      "cpi": {
+        "max_year": 2020,
+        "maximum": 155.3249867137966,
+        "median": 1.8434149622967397,
+        "min_year": 1897,
+        "minimum": 0.060500799087960216,
+        "missing": 0,
+        "n": 151
+      },
+      "crisisJST": {
+        "max_year": 1882,
+        "maximum": 1.0,
+        "median": 0.0,
+        "min_year": 1870,
+        "minimum": 0.0,
+        "missing": 0,
+        "n": 151
+      },
+      "eq_capgain_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "eq_dp": {
+        "max_year": 1982,
+        "maximum": 0.07679015398025513,
+        "median": 0.0371667854487896,
+        "min_year": 1945,
+        "minimum": 0.004765915684401989,
+        "missing": 0,
+        "n": 151
+      },
+      "eq_dp_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "eq_tr": {
+        "max_year": 1954,
+        "maximum": 1.1585566997528076,
+        "median": 0.052489448338747025,
+        "min_year": 2008,
+        "minimum": -0.40892547369003296,
+        "missing": 0,
+        "n": 151
+      },
+      "eq_tr_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "ltrate": {
+        "max_year": 1981,
+        "maximum": 15.844999999999999,
+        "median": 4.48,
+        "min_year": 2020,
+        "minimum": -0.1452667,
+        "missing": 0,
+        "n": 151
+      },
+      "real_bond": {
+        "max_year": 2014,
+        "maximum": 0.31714183640093885,
+        "median": 0.02506172422013253,
+        "min_year": 1947,
+        "minimum": -0.47203388763280907,
+        "missing": 1,
+        "n": 150
+      },
+      "real_equity": {
+        "max_year": 1954,
+        "maximum": 1.1585566997528076,
+        "median": 0.033544501058134224,
+        "min_year": 1945,
+        "minimum": -0.46065583317631487,
+        "missing": 1,
+        "n": 150
+      },
+      "stir": {
+        "max_year": 1981,
+        "maximum": 15.3,
+        "median": 3.08,
+        "min_year": 2017,
+        "minimum": -0.6357326768545074,
+        "missing": 7,
+        "n": 144
+      }
+    },
+    "valid": 150
+  },
+  "GBR": {
+    "eras": [
+      {
+        "first": 1870,
+        "last": 1899,
+        "missing": 1
+      },
+      {
+        "first": 1900,
+        "last": 1929,
+        "missing": 0
+      },
+      {
+        "first": 1930,
+        "last": 1959,
+        "missing": 0
+      },
+      {
+        "first": 1960,
+        "last": 1989,
+        "missing": 0
+      },
+      {
+        "first": 1990,
+        "last": 2020,
+        "missing": 0
+      }
+    ],
+    "first": 1871,
+    "gaps": [
+      [
+        1870,
+        1870
+      ]
+    ],
+    "name": "UK",
+    "series": {
+      "bill_rate": {
+        "max_year": 1980,
+        "maximum": 0.15119999647140503,
+        "median": 0.0340999998152256,
+        "min_year": 2020,
+        "minimum": 0.000394,
+        "missing": 0,
+        "n": 151
+      },
+      "bond_tr": {
+        "max_year": 1982,
+        "maximum": 0.5352219939231873,
+        "median": 0.036947548389434814,
+        "min_year": 1916,
+        "minimum": -0.20298629999160767,
+        "missing": 0,
+        "n": 151
+      },
+      "cpi": {
+        "max_year": 2020,
+        "maximum": 194.84798290898817,
+        "median": 6.090944544451118,
+        "min_year": 1896,
+        "minimum": 1.9848917963399701,
+        "missing": 0,
+        "n": 151
+      },
+      "crisisJST": {
+        "max_year": 1890,
+        "maximum": 1.0,
+        "median": 0.0,
+        "min_year": 1870,
+        "minimum": 0.0,
+        "missing": 0,
+        "n": 151
+      },
+      "eq_capgain_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "eq_dp": {
+        "max_year": 1974,
+        "maximum": 0.11699999868869781,
+        "median": 0.04036134108901024,
+        "min_year": 1919,
+        "minimum": 0.019999999552965164,
+        "missing": 1,
+        "n": 150
+      },
+      "eq_dp_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "eq_tr": {
+        "max_year": 1975,
+        "maximum": 1.4960688352584839,
+        "median": 0.08767957612872124,
+        "min_year": 1974,
+        "minimum": -0.5019515156745911,
+        "missing": 1,
+        "n": 150
+      },
+      "eq_tr_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "ltrate": {
+        "max_year": 1974,
+        "maximum": 15.173333333333332,
+        "median": 3.82,
+        "min_year": 2020,
+        "minimum": 0.7393,
+        "missing": 0,
+        "n": 151
+      },
+      "real_bond": {
+        "max_year": 1932,
+        "maximum": 0.4406383894307413,
+        "median": 0.01873250374738822,
+        "min_year": 1916,
+        "minimum": -0.3251365791630888,
+        "missing": 1,
+        "n": 150
+      },
+      "real_equity": {
+        "max_year": 1975,
+        "maximum": 1.0342776659584465,
+        "median": 0.06451986582536906,
+        "min_year": 1974,
+        "minimum": -0.5696518080613707,
+        "missing": 1,
+        "n": 150
+      },
+      "stir": {
+        "max_year": 1980,
+        "maximum": 15.12,
+        "median": 3.41,
+        "min_year": 2019,
+        "minimum": 0.0,
+        "missing": 0,
+        "n": 151
+      }
+    },
+    "valid": 150
+  },
+  "IRL": {
+    "eras": [
+      {
+        "first": 1870,
+        "last": 1899,
+        "missing": 30
+      },
+      {
+        "first": 1900,
+        "last": 1929,
+        "missing": 30
+      },
+      {
+        "first": 1930,
+        "last": 1959,
+        "missing": 30
+      },
+      {
+        "first": 1960,
+        "last": 1989,
+        "missing": 30
+      },
+      {
+        "first": 1990,
+        "last": 2020,
+        "missing": 31
+      }
+    ],
+    "first": null,
+    "gaps": [
+      [
+        1870,
+        2020
+      ]
+    ],
+    "name": "Ireland",
+    "series": {
+      "bill_rate": {
+        "missing": 151,
+        "n": 0
+      },
+      "bond_tr": {
+        "missing": 151,
+        "n": 0
+      },
+      "cpi": {
+        "max_year": 2019,
+        "maximum": 174.36999943444306,
+        "median": 14.420504405522061,
+        "min_year": 1933,
+        "minimum": 2.6932543787678807,
+        "missing": 52,
+        "n": 99
+      },
+      "crisisJST": {
+        "max_year": 2008,
+        "maximum": 1.0,
+        "median": 0.0,
+        "min_year": 1920,
+        "minimum": 0.0,
+        "missing": 50,
+        "n": 101
+      },
+      "eq_capgain_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "eq_dp": {
+        "missing": 151,
+        "n": 0
+      },
+      "eq_dp_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "eq_tr": {
+        "missing": 151,
+        "n": 0
+      },
+      "eq_tr_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "ltrate": {
+        "max_year": 1981,
+        "maximum": 17.54469,
+        "median": 5.155502571420243,
+        "min_year": 2020,
+        "minimum": -0.06083333,
+        "missing": 52,
+        "n": 99
+      },
+      "real_bond": {
+        "missing": 151,
+        "n": 0
+      },
+      "real_equity": {
+        "missing": 151,
+        "n": 0
+      },
+      "stir": {
+        "max_year": 1979,
+        "maximum": 16.5,
+        "median": 4.16,
+        "min_year": 2020,
+        "minimum": -0.42515,
+        "missing": 50,
+        "n": 101
+      }
+    },
+    "valid": 0
+  },
+  "ITA": {
+    "eras": [
+      {
+        "first": 1870,
+        "last": 1899,
+        "missing": 1
+      },
+      {
+        "first": 1900,
+        "last": 1929,
+        "missing": 0
+      },
+      {
+        "first": 1930,
+        "last": 1959,
+        "missing": 0
+      },
+      {
+        "first": 1960,
+        "last": 1989,
+        "missing": 0
+      },
+      {
+        "first": 1990,
+        "last": 2020,
+        "missing": 0
+      }
+    ],
+    "first": 1871,
+    "gaps": [
+      [
+        1870,
+        1870
+      ]
+    ],
+    "name": "Italy",
+    "series": {
+      "bill_rate": {
+        "max_year": 1981,
+        "maximum": 0.19702500104904175,
+        "median": 0.04859999939799309,
+        "min_year": 2017,
+        "minimum": -0.0034000000000000002,
+        "missing": 20,
+        "n": 131
+      },
+      "bond_tr": {
+        "max_year": 1934,
+        "maximum": 0.4242621660232544,
+        "median": 0.05971667170524597,
+        "min_year": 1943,
+        "minimum": -0.25339365005493164,
+        "missing": 0,
+        "n": 151
+      },
+      "cpi": {
+        "max_year": 2019,
+        "maximum": 200.0849643024003,
+        "median": 2.676817,
+        "min_year": 1870,
+        "minimum": 0.0216246,
+        "missing": 0,
+        "n": 151
+      },
+      "crisisJST": {
+        "max_year": 1873,
+        "maximum": 1.0,
+        "median": 0.0,
+        "min_year": 1870,
+        "minimum": 0.0,
+        "missing": 0,
+        "n": 151
+      },
+      "eq_capgain_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "eq_dp": {
+        "max_year": 1870,
+        "maximum": 0.07391303777694702,
+        "median": 0.04232840612530708,
+        "min_year": 1946,
+        "minimum": 0.003818493103608489,
+        "missing": 0,
+        "n": 151
+      },
+      "eq_dp_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "eq_tr": {
+        "max_year": 1946,
+        "maximum": 1.6019675731658936,
+        "median": 0.08346632122993469,
+        "min_year": 2008,
+        "minimum": -0.468401163816452,
+        "missing": 0,
+        "n": 151
+      },
+      "eq_tr_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "ltrate": {
+        "max_year": 1982,
+        "maximum": 20.215,
+        "median": 5.75,
+        "min_year": 2020,
+        "minimum": 1.167916667,
+        "missing": 0,
+        "n": 151
+      },
+      "real_bond": {
+        "max_year": 1934,
+        "maximum": 0.501774401391716,
+        "median": 0.03611069166069625,
+        "min_year": 1944,
+        "minimum": -0.7008150245376388,
+        "missing": 1,
+        "n": 150
+      },
+      "real_equity": {
+        "max_year": 1946,
+        "maximum": 1.2047048218679164,
+        "median": 0.035428690615758596,
+        "min_year": 1945,
+        "minimum": -0.7288679930335644,
+        "missing": 1,
+        "n": 150
+      },
+      "stir": {
+        "max_year": 1981,
+        "maximum": 19.7025,
+        "median": 4.86,
+        "min_year": 2017,
+        "minimum": -0.3358333333,
+        "missing": 20,
+        "n": 131
+      }
+    },
+    "valid": 150
+  },
+  "JPN": {
+    "eras": [
+      {
+        "first": 1870,
+        "last": 1899,
+        "missing": 16
+      },
+      {
+        "first": 1900,
+        "last": 1929,
+        "missing": 0
+      },
+      {
+        "first": 1930,
+        "last": 1959,
+        "missing": 2
+      },
+      {
+        "first": 1960,
+        "last": 1989,
+        "missing": 0
+      },
+      {
+        "first": 1990,
+        "last": 2020,
+        "missing": 0
+      }
+    ],
+    "first": 1886,
+    "gaps": [
+      [
+        1870,
+        1885
+      ],
+      [
+        1946,
+        1947
+      ]
+    ],
+    "name": "Japan",
+    "series": {
+      "bill_rate": {
+        "max_year": 1974,
+        "maximum": 0.12539100646972656,
+        "median": 0.04343999922275543,
+        "min_year": 2019,
+        "minimum": -0.00068,
+        "missing": 6,
+        "n": 145
+      },
+      "bond_tr": {
+        "max_year": 1883,
+        "maximum": 0.3138205409049988,
+        "median": 0.056640854105353355,
+        "min_year": 1894,
+        "minimum": -0.06503638625144958,
+        "missing": 11,
+        "n": 140
+      },
+      "cpi": {
+        "max_year": 2019,
+        "maximum": 111.60708508234462,
+        "median": 1.4217613281403143,
+        "min_year": 1872,
+        "minimum": 0.011103459874427199,
+        "missing": 0,
+        "n": 151
+      },
+      "crisisJST": {
+        "max_year": 1871,
+        "maximum": 1.0,
+        "median": 0.0,
+        "min_year": 1870,
+        "minimum": 0.0,
+        "missing": 0,
+        "n": 151
+      },
+      "eq_capgain_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "eq_dp": {
+        "max_year": 1951,
+        "maximum": 0.10554278641939163,
+        "median": 0.0413299985229969,
+        "min_year": 1989,
+        "minimum": 0.004480126313865185,
+        "missing": 18,
+        "n": 133
+      },
+      "eq_dp_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "eq_tr": {
+        "max_year": 1949,
+        "maximum": 1.1306854486465454,
+        "median": 0.10224128514528275,
+        "min_year": 1897,
+        "minimum": -0.3439725637435913,
+        "missing": 18,
+        "n": 133
+      },
+      "eq_tr_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "ltrate": {
+        "max_year": 1961,
+        "maximum": 14.82,
+        "median": 5.68505,
+        "min_year": 2019,
+        "minimum": -0.1104167,
+        "missing": 0,
+        "n": 151
+      },
+      "real_bond": {
+        "max_year": 1883,
+        "maximum": 0.5290882382271946,
+        "median": 0.02504573831072532,
+        "min_year": 1945,
+        "minimum": -0.903536555020095,
+        "missing": 11,
+        "n": 140
+      },
+      "real_equity": {
+        "max_year": 1886,
+        "maximum": 1.2057392898595554,
+        "median": 0.06477939363103835,
+        "min_year": 1945,
+        "minimum": -0.9034720866582836,
+        "missing": 18,
+        "n": 133
+      },
+      "stir": {
+        "max_year": 1974,
+        "maximum": 12.5391,
+        "median": 7.195375,
+        "min_year": 2018,
+        "minimum": -0.060416667,
+        "missing": 27,
+        "n": 124
+      }
+    },
+    "valid": 133
+  },
+  "NLD": {
+    "eras": [
+      {
+        "first": 1870,
+        "last": 1899,
+        "missing": 30
+      },
+      {
+        "first": 1900,
+        "last": 1929,
+        "missing": 0
+      },
+      {
+        "first": 1930,
+        "last": 1959,
+        "missing": 0
+      },
+      {
+        "first": 1960,
+        "last": 1989,
+        "missing": 0
+      },
+      {
+        "first": 1990,
+        "last": 2020,
+        "missing": 0
+      }
+    ],
+    "first": 1900,
+    "gaps": [
+      [
+        1870,
+        1899
+      ]
+    ],
+    "name": "Netherlands",
+    "series": {
+      "bill_rate": {
+        "max_year": 1981,
+        "maximum": 0.11011666804552078,
+        "median": 0.030113309621810913,
+        "min_year": 2020,
+        "minimum": -0.004252000000000001,
+        "missing": 0,
+        "n": 151
+      },
+      "bond_tr": {
+        "max_year": 1982,
+        "maximum": 0.36074990034103394,
+        "median": 0.04506802558898926,
+        "min_year": 1939,
+        "minimum": -0.18498408794403076,
+        "missing": 0,
+        "n": 151
+      },
+      "cpi": {
+        "max_year": 2020,
+        "maximum": 181.42432557055935,
+        "median": 13.93512,
+        "min_year": 1895,
+        "minimum": 5.380884,
+        "missing": 0,
+        "n": 151
+      },
+      "crisisJST": {
+        "max_year": 1921,
+        "maximum": 1.0,
+        "median": 0.0,
+        "min_year": 1870,
+        "minimum": 0.0,
+        "missing": 0,
+        "n": 151
+      },
+      "eq_capgain_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "eq_dp": {
+        "max_year": 1981,
+        "maximum": 0.10072524100542068,
+        "median": 0.042306236922740936,
+        "min_year": 2020,
+        "minimum": 0.014476323500275612,
+        "missing": 62,
+        "n": 89
+      },
+      "eq_dp_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "eq_tr": {
+        "max_year": 1940,
+        "maximum": 1.3007243871688843,
+        "median": 0.09192100167274475,
+        "min_year": 2008,
+        "minimum": -0.49461978673934937,
+        "missing": 30,
+        "n": 121
+      },
+      "eq_tr_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "ltrate": {
+        "max_year": 1981,
+        "maximum": 11.5525,
+        "median": 3.86,
+        "min_year": 2020,
+        "minimum": -0.3766667,
+        "missing": 1,
+        "n": 150
+      },
+      "real_bond": {
+        "max_year": 1932,
+        "maximum": 0.33564263915539616,
+        "median": 0.018235357787130257,
+        "min_year": 1939,
+        "minimum": -0.19207114430337047,
+        "missing": 1,
+        "n": 150
+      },
+      "real_equity": {
+        "max_year": 1940,
+        "maximum": 1.0044190824875003,
+        "median": 0.07631597014675351,
+        "min_year": 2008,
+        "minimum": -0.5055645901266526,
+        "missing": 30,
+        "n": 121
+      },
+      "stir": {
+        "max_year": 1981,
+        "maximum": 11.0116666661667,
+        "median": 3.0,
+        "min_year": 2020,
+        "minimum": -0.42515,
+        "missing": 0,
+        "n": 151
+      }
+    },
+    "valid": 121
+  },
+  "NOR": {
+    "eras": [
+      {
+        "first": 1870,
+        "last": 1899,
+        "missing": 11
+      },
+      {
+        "first": 1900,
+        "last": 1929,
+        "missing": 0
+      },
+      {
+        "first": 1930,
+        "last": 1959,
+        "missing": 0
+      },
+      {
+        "first": 1960,
+        "last": 1989,
+        "missing": 0
+      },
+      {
+        "first": 1990,
+        "last": 2020,
+        "missing": 0
+      }
+    ],
+    "first": 1881,
+    "gaps": [
+      [
+        1870,
+        1880
+      ]
+    ],
+    "name": "Norway",
+    "series": {
+      "bill_rate": {
+        "max_year": 1988,
+        "maximum": 0.11140000075101852,
+        "median": 0.03500000014901161,
+        "min_year": 2020,
+        "minimum": 0.006,
+        "missing": 0,
+        "n": 151
+      },
+      "bond_tr": {
+        "max_year": 1993,
+        "maximum": 0.3273673355579376,
+        "median": 0.04345668852329254,
+        "min_year": 1939,
+        "minimum": -0.12682533264160156,
+        "missing": 0,
+        "n": 151
+      },
+      "cpi": {
+        "max_year": 2020,
+        "maximum": 187.7377141644864,
+        "median": 8.430570006201124,
+        "min_year": 1894,
+        "minimum": 2.2935440423960283,
+        "missing": 0,
+        "n": 151
+      },
+      "crisisJST": {
+        "max_year": 1899,
+        "maximum": 1.0,
+        "median": 0.0,
+        "min_year": 1870,
+        "minimum": 0.0,
+        "missing": 0,
+        "n": 151
+      },
+      "eq_capgain_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "eq_dp": {
+        "max_year": 1920,
+        "maximum": 0.11979524791240692,
+        "median": 0.03917643800377846,
+        "min_year": 2011,
+        "minimum": 0.010370115749537945,
+        "missing": 10,
+        "n": 141
+      },
+      "eq_dp_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "eq_tr": {
+        "max_year": 1983,
+        "maximum": 0.9280383586883545,
+        "median": 0.06939293071627617,
+        "min_year": 2008,
+        "minimum": -0.540614902973175,
+        "missing": 11,
+        "n": 140
+      },
+      "eq_tr_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "ltrate": {
+        "max_year": 1987,
+        "maximum": 13.56,
+        "median": 4.59,
+        "min_year": 2020,
+        "minimum": 0.55583333,
+        "missing": 0,
+        "n": 151
+      },
+      "real_bond": {
+        "max_year": 1922,
+        "maximum": 0.34447872930975776,
+        "median": 0.020220762489776778,
+        "min_year": 1918,
+        "minimum": -0.2662358924613022,
+        "missing": 1,
+        "n": 150
+      },
+      "real_equity": {
+        "max_year": 1983,
+        "maximum": 0.7784519077594902,
+        "median": 0.0489496810768657,
+        "min_year": 2008,
+        "minimum": -0.5572881432227941,
+        "missing": 11,
+        "n": 140
+      },
+      "stir": {
+        "max_year": 1982,
+        "maximum": 14.54,
+        "median": 4.644166666666667,
+        "min_year": 2020,
+        "minimum": 0.3411458333333332,
+        "missing": 1,
+        "n": 150
+      }
+    },
+    "valid": 140
+  },
+  "PRT": {
+    "eras": [
+      {
+        "first": 1870,
+        "last": 1899,
+        "missing": 1
+      },
+      {
+        "first": 1900,
+        "last": 1929,
+        "missing": 0
+      },
+      {
+        "first": 1930,
+        "last": 1959,
+        "missing": 0
+      },
+      {
+        "first": 1960,
+        "last": 1989,
+        "missing": 0
+      },
+      {
+        "first": 1990,
+        "last": 2020,
+        "missing": 0
+      }
+    ],
+    "first": 1871,
+    "gaps": [
+      [
+        1870,
+        1870
+      ]
+    ],
+    "name": "Portugal",
+    "series": {
+      "bill_rate": {
+        "max_year": 1984,
+        "maximum": 0.21273300051689148,
+        "median": 0.05000000074505806,
+        "min_year": 2020,
+        "minimum": -0.004252000000000001,
+        "missing": 10,
+        "n": 141
+      },
+      "bond_tr": {
+        "max_year": 2012,
+        "maximum": 0.8112969994544983,
+        "median": 0.07150562107563019,
+        "min_year": 2011,
+        "minimum": -0.3133552074432373,
+        "missing": 1,
+        "n": 150
+      },
+      "cpi": {
+        "max_year": 2019,
+        "maximum": 226.82521497378832,
+        "median": 2.0158116906346146,
+        "min_year": 1885,
+        "minimum": 0.04173523169015767,
+        "missing": 0,
+        "n": 151
+      },
+      "crisisJST": {
+        "max_year": 1890,
+        "maximum": 1.0,
+        "median": 0.0,
+        "min_year": 1870,
+        "minimum": 0.0,
+        "missing": 0,
+        "n": 151
+      },
+      "eq_capgain_interp": {
+        "max_year": 1975,
+        "maximum": 1.0,
+        "median": 1.0,
+        "min_year": 1975,
+        "minimum": 1.0,
+        "missing": 148,
+        "n": 3
+      },
+      "eq_dp": {
+        "max_year": 1891,
+        "maximum": 0.07216741889715195,
+        "median": 0.03536871261894703,
+        "min_year": 1975,
+        "minimum": 0.0,
+        "missing": 17,
+        "n": 134
+      },
+      "eq_dp_interp": {
+        "max_year": 1975,
+        "maximum": 1.0,
+        "median": 1.0,
+        "min_year": 1975,
+        "minimum": 1.0,
+        "missing": 149,
+        "n": 2
+      },
+      "eq_tr": {
+        "max_year": 1985,
+        "maximum": 1.368821382522583,
+        "median": 0.07508158311247826,
+        "min_year": 2008,
+        "minimum": -0.4971774220466614,
+        "missing": 1,
+        "n": 150
+      },
+      "eq_tr_interp": {
+        "max_year": 1975,
+        "maximum": 1.0,
+        "median": 1.0,
+        "min_year": 1975,
+        "minimum": 1.0,
+        "missing": 148,
+        "n": 3
+      },
+      "ltrate": {
+        "max_year": 1984,
+        "maximum": 21.5025,
+        "median": 5.27833,
+        "min_year": 2020,
+        "minimum": 0.4166667,
+        "missing": 0,
+        "n": 151
+      },
+      "real_bond": {
+        "max_year": 2012,
+        "maximum": 0.7623716435862276,
+        "median": 0.030274005071604826,
+        "min_year": 1918,
+        "minimum": -0.4037150659760518,
+        "missing": 1,
+        "n": 150
+      },
+      "real_equity": {
+        "max_year": 1985,
+        "maximum": 0.9806113879241469,
+        "median": 0.04326966597458792,
+        "min_year": 1977,
+        "minimum": -0.5794611413274771,
+        "missing": 1,
+        "n": 150
+      },
+      "stir": {
+        "max_year": 1984,
+        "maximum": 21.2733,
+        "median": 5.0,
+        "min_year": 2020,
+        "minimum": -0.42515,
+        "missing": 10,
+        "n": 141
+      }
+    },
+    "valid": 150
+  },
+  "SWE": {
+    "eras": [
+      {
+        "first": 1870,
+        "last": 1899,
+        "missing": 1
+      },
+      {
+        "first": 1900,
+        "last": 1929,
+        "missing": 0
+      },
+      {
+        "first": 1930,
+        "last": 1959,
+        "missing": 0
+      },
+      {
+        "first": 1960,
+        "last": 1989,
+        "missing": 0
+      },
+      {
+        "first": 1990,
+        "last": 2020,
+        "missing": 0
+      }
+    ],
+    "first": 1871,
+    "gaps": [
+      [
+        1870,
+        1870
+      ]
+    ],
+    "name": "Sweden",
+    "series": {
+      "bill_rate": {
+        "max_year": 1985,
+        "maximum": 0.11999999731779099,
+        "median": 0.04100000113248825,
+        "min_year": 2017,
+        "minimum": -0.00695,
+        "missing": 0,
+        "n": 151
+      },
+      "bond_tr": {
+        "max_year": 1993,
+        "maximum": 0.29628098011016846,
+        "median": 0.0449482686817646,
+        "min_year": 1939,
+        "minimum": -0.3247416019439697,
+        "missing": 1,
+        "n": 150
+      },
+      "cpi": {
+        "max_year": 2020,
+        "maximum": 161.66007905138352,
+        "median": 7.938076416337283,
+        "min_year": 1887,
+        "minimum": 2.4077733860342536,
+        "missing": 0,
+        "n": 151
+      },
+      "crisisJST": {
+        "max_year": 1878,
+        "maximum": 1.0,
+        "median": 0.0,
+        "min_year": 1870,
+        "minimum": 0.0,
+        "missing": 0,
+        "n": 151
+      },
+      "eq_capgain_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "eq_dp": {
+        "max_year": 1920,
+        "maximum": 0.0737999975681305,
+        "median": 0.039650000631809235,
+        "min_year": 2020,
+        "minimum": 0.013653360307216644,
+        "missing": 1,
+        "n": 150
+      },
+      "eq_dp_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "eq_tr": {
+        "max_year": 1999,
+        "maximum": 0.6975719332695007,
+        "median": 0.10112536326050758,
+        "min_year": 2008,
+        "minimum": -0.3926890194416046,
+        "missing": 1,
+        "n": 150
+      },
+      "eq_tr_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "ltrate": {
+        "max_year": 1981,
+        "maximum": 13.487499999999999,
+        "median": 4.2825,
+        "min_year": 2020,
+        "minimum": -0.03833333,
+        "missing": 0,
+        "n": 151
+      },
+      "real_bond": {
+        "max_year": 1921,
+        "maximum": 0.5426696006259226,
+        "median": 0.016085396394494467,
+        "min_year": 1939,
+        "minimum": -0.34460214306326475,
+        "missing": 1,
+        "n": 150
+      },
+      "real_equity": {
+        "max_year": 1999,
+        "maximum": 0.6894711128032092,
+        "median": 0.08182621184472383,
+        "min_year": 1918,
+        "minimum": -0.4547203052093379,
+        "missing": 1,
+        "n": 150
+      },
+      "stir": {
+        "max_year": 1985,
+        "maximum": 14.4925,
+        "median": 4.541666666666667,
+        "min_year": 2017,
+        "minimum": -0.695,
+        "missing": 0,
+        "n": 151
+      }
+    },
+    "valid": 150
+  },
+  "USA": {
+    "eras": [
+      {
+        "first": 1870,
+        "last": 1899,
+        "missing": 2
+      },
+      {
+        "first": 1900,
+        "last": 1929,
+        "missing": 0
+      },
+      {
+        "first": 1930,
+        "last": 1959,
+        "missing": 0
+      },
+      {
+        "first": 1960,
+        "last": 1989,
+        "missing": 0
+      },
+      {
+        "first": 1990,
+        "last": 2020,
+        "missing": 0
+      }
+    ],
+    "first": 1872,
+    "gaps": [
+      [
+        1870,
+        1871
+      ]
+    ],
+    "name": "USA",
+    "series": {
+      "bill_rate": {
+        "max_year": 1981,
+        "maximum": 0.15910829603672028,
+        "median": 0.03999999910593033,
+        "min_year": 2014,
+        "minimum": 0.0008999999845400453,
+        "missing": 0,
+        "n": 151
+      },
+      "bond_tr": {
+        "max_year": 1982,
+        "maximum": 0.3634151220321655,
+        "median": 0.035046691074967384,
+        "min_year": 2009,
+        "minimum": -0.15220610797405243,
+        "missing": 1,
+        "n": 150
+      },
+      "cpi": {
+        "max_year": 2020,
+        "maximum": 192.62253663466396,
+        "median": 15.789942281509713,
+        "min_year": 1897,
+        "minimum": 6.7362322994809904,
+        "missing": 0,
+        "n": 151
+      },
+      "crisisJST": {
+        "max_year": 1873,
+        "maximum": 1.0,
+        "median": 0.0,
+        "min_year": 1870,
+        "minimum": 0.0,
+        "missing": 0,
+        "n": 151
+      },
+      "eq_capgain_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "eq_dp": {
+        "max_year": 1917,
+        "maximum": 0.10147058218717575,
+        "median": 0.04292248375713825,
+        "min_year": 1999,
+        "minimum": 0.011682111769914627,
+        "missing": 1,
+        "n": 150
+      },
+      "eq_dp_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "eq_tr": {
+        "max_year": 1933,
+        "maximum": 0.5263929963111877,
+        "median": 0.12535415589809418,
+        "min_year": 1931,
+        "minimum": -0.40296581387519836,
+        "missing": 2,
+        "n": 149
+      },
+      "eq_tr_interp": {
+        "missing": 151,
+        "n": 0
+      },
+      "ltrate": {
+        "max_year": 1981,
+        "maximum": 13.9108,
+        "median": 3.853333333333333,
+        "min_year": 2020,
+        "minimum": 0.8941666,
+        "missing": 0,
+        "n": 151
+      },
+      "real_bond": {
+        "max_year": 1932,
+        "maximum": 0.30215522668657524,
+        "median": 0.030540262640065152,
+        "min_year": 1920,
+        "minimum": -0.16194234303198762,
+        "missing": 1,
+        "n": 150
+      },
+      "real_equity": {
+        "max_year": 1933,
+        "maximum": 0.6085833884202516,
+        "median": 0.09804543533840704,
+        "min_year": 2008,
+        "minimum": -0.41020352469943877,
+        "missing": 2,
+        "n": 149
+      },
+      "stir": {
+        "max_year": 1981,
+        "maximum": 16.39,
+        "median": 3.43,
+        "min_year": 2014,
+        "minimum": 0.09,
+        "missing": 0,
+        "n": 151
+      }
+    },
+    "valid": 149
+  }
+}

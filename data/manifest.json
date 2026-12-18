@@ -1,0 +1,16 @@
+{
+  "title": "Jordà–Schularick–Taylor Macrohistory Database",
+  "release": 6,
+  "consulted": "2026-12-18",
+  "source": "https://www.macrohistory.net/database/",
+  "url": "https://www.macrohistory.net/app/download/9834512569/JSTdatasetR6.xlsx?t=1763503850",
+  "sha256": "c1bb91fe56ea50d4f27af5c0fc897d481e89ae38ce41eaecab62134c9354981d",
+  "cross_check": {
+    "format": "Stata",
+    "url": "https://www.macrohistory.net/app/download/9834512469/JSTdatasetR6.dta?t=1763503850",
+    "sha256": "b0ebb74a8d1b5b1bc9033fc46a6dcc578736afff8ce1e1086b7840f2649e79b3",
+    "scope": "availability and candidate counts only"
+  },
+  "license": "CC BY-NC-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+}

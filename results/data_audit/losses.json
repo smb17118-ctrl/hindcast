@@ -1,0 +1,2702 @@
+[
+  {
+    "candidates": 90,
+    "country": "AUS",
+    "eligible": 0,
+    "first": 1870,
+    "h": 10,
+    "insufficient_history": 9,
+    "last": 1899,
+    "missing_window": 81
+  },
+  {
+    "candidates": 270,
+    "country": "AUS",
+    "eligible": 99,
+    "first": 1900,
+    "h": 10,
+    "insufficient_history": 171,
+    "last": 1929,
+    "missing_window": 0
+  },
+  {
+    "candidates": 270,
+    "country": "AUS",
+    "eligible": 270,
+    "first": 1930,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 0
+  },
+  {
+    "candidates": 270,
+    "country": "AUS",
+    "eligible": 270,
+    "first": 1960,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 189,
+    "country": "AUS",
+    "eligible": 189,
+    "first": 1990,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 90,
+    "country": "BEL",
+    "eligible": 81,
+    "first": 1870,
+    "h": 10,
+    "insufficient_history": 9,
+    "last": 1899,
+    "missing_window": 0
+  },
+  {
+    "candidates": 270,
+    "country": "BEL",
+    "eligible": 135,
+    "first": 1900,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1929,
+    "missing_window": 135
+  },
+  {
+    "candidates": 270,
+    "country": "BEL",
+    "eligible": 270,
+    "first": 1930,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 0
+  },
+  {
+    "candidates": 270,
+    "country": "BEL",
+    "eligible": 270,
+    "first": 1960,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 189,
+    "country": "BEL",
+    "eligible": 189,
+    "first": 1990,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 90,
+    "country": "CAN",
+    "eligible": 0,
+    "first": 1870,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1899,
+    "missing_window": 90
+  },
+  {
+    "candidates": 270,
+    "country": "CAN",
+    "eligible": 0,
+    "first": 1900,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1929,
+    "missing_window": 270
+  },
+  {
+    "candidates": 270,
+    "country": "CAN",
+    "eligible": 0,
+    "first": 1930,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 270
+  },
+  {
+    "candidates": 270,
+    "country": "CAN",
+    "eligible": 0,
+    "first": 1960,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 270
+  },
+  {
+    "candidates": 189,
+    "country": "CAN",
+    "eligible": 0,
+    "first": 1990,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 189
+  },
+  {
+    "candidates": 90,
+    "country": "CHE",
+    "eligible": 0,
+    "first": 1870,
+    "h": 10,
+    "insufficient_history": 9,
+    "last": 1899,
+    "missing_window": 81
+  },
+  {
+    "candidates": 270,
+    "country": "CHE",
+    "eligible": 90,
+    "first": 1900,
+    "h": 10,
+    "insufficient_history": 90,
+    "last": 1929,
+    "missing_window": 90
+  },
+  {
+    "candidates": 270,
+    "country": "CHE",
+    "eligible": 270,
+    "first": 1930,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 0
+  },
+  {
+    "candidates": 270,
+    "country": "CHE",
+    "eligible": 270,
+    "first": 1960,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 189,
+    "country": "CHE",
+    "eligible": 189,
+    "first": 1990,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 90,
+    "country": "DEU",
+    "eligible": 81,
+    "first": 1870,
+    "h": 10,
+    "insufficient_history": 9,
+    "last": 1899,
+    "missing_window": 0
+  },
+  {
+    "candidates": 270,
+    "country": "DEU",
+    "eligible": 270,
+    "first": 1900,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1929,
+    "missing_window": 0
+  },
+  {
+    "candidates": 270,
+    "country": "DEU",
+    "eligible": 144,
+    "first": 1930,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 126
+  },
+  {
+    "candidates": 270,
+    "country": "DEU",
+    "eligible": 270,
+    "first": 1960,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 189,
+    "country": "DEU",
+    "eligible": 189,
+    "first": 1990,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 90,
+    "country": "DNK",
+    "eligible": 72,
+    "first": 1870,
+    "h": 10,
+    "insufficient_history": 18,
+    "last": 1899,
+    "missing_window": 0
+  },
+  {
+    "candidates": 270,
+    "country": "DNK",
+    "eligible": 180,
+    "first": 1900,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1929,
+    "missing_window": 90
+  },
+  {
+    "candidates": 270,
+    "country": "DNK",
+    "eligible": 270,
+    "first": 1930,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 0
+  },
+  {
+    "candidates": 270,
+    "country": "DNK",
+    "eligible": 270,
+    "first": 1960,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 189,
+    "country": "DNK",
+    "eligible": 189,
+    "first": 1990,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 90,
+    "country": "ESP",
+    "eligible": 0,
+    "first": 1870,
+    "h": 10,
+    "insufficient_history": 9,
+    "last": 1899,
+    "missing_window": 81
+  },
+  {
+    "candidates": 270,
+    "country": "ESP",
+    "eligible": 72,
+    "first": 1900,
+    "h": 10,
+    "insufficient_history": 171,
+    "last": 1929,
+    "missing_window": 27
+  },
+  {
+    "candidates": 270,
+    "country": "ESP",
+    "eligible": 180,
+    "first": 1930,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 90
+  },
+  {
+    "candidates": 270,
+    "country": "ESP",
+    "eligible": 270,
+    "first": 1960,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 189,
+    "country": "ESP",
+    "eligible": 189,
+    "first": 1990,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 90,
+    "country": "FIN",
+    "eligible": 0,
+    "first": 1870,
+    "h": 10,
+    "insufficient_history": 45,
+    "last": 1899,
+    "missing_window": 45
+  },
+  {
+    "candidates": 270,
+    "country": "FIN",
+    "eligible": 135,
+    "first": 1900,
+    "h": 10,
+    "insufficient_history": 135,
+    "last": 1929,
+    "missing_window": 0
+  },
+  {
+    "candidates": 270,
+    "country": "FIN",
+    "eligible": 270,
+    "first": 1930,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 0
+  },
+  {
+    "candidates": 270,
+    "country": "FIN",
+    "eligible": 270,
+    "first": 1960,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 189,
+    "country": "FIN",
+    "eligible": 189,
+    "first": 1990,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 90,
+    "country": "FRA",
+    "eligible": 81,
+    "first": 1870,
+    "h": 10,
+    "insufficient_history": 9,
+    "last": 1899,
+    "missing_window": 0
+  },
+  {
+    "candidates": 270,
+    "country": "FRA",
+    "eligible": 270,
+    "first": 1900,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1929,
+    "missing_window": 0
+  },
+  {
+    "candidates": 270,
+    "country": "FRA",
+    "eligible": 270,
+    "first": 1930,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 0
+  },
+  {
+    "candidates": 270,
+    "country": "FRA",
+    "eligible": 270,
+    "first": 1960,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 189,
+    "country": "FRA",
+    "eligible": 189,
+    "first": 1990,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 90,
+    "country": "GBR",
+    "eligible": 81,
+    "first": 1870,
+    "h": 10,
+    "insufficient_history": 9,
+    "last": 1899,
+    "missing_window": 0
+  },
+  {
+    "candidates": 270,
+    "country": "GBR",
+    "eligible": 270,
+    "first": 1900,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1929,
+    "missing_window": 0
+  },
+  {
+    "candidates": 270,
+    "country": "GBR",
+    "eligible": 270,
+    "first": 1930,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 0
+  },
+  {
+    "candidates": 270,
+    "country": "GBR",
+    "eligible": 270,
+    "first": 1960,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 189,
+    "country": "GBR",
+    "eligible": 189,
+    "first": 1990,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 90,
+    "country": "IRL",
+    "eligible": 0,
+    "first": 1870,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1899,
+    "missing_window": 90
+  },
+  {
+    "candidates": 270,
+    "country": "IRL",
+    "eligible": 0,
+    "first": 1900,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1929,
+    "missing_window": 270
+  },
+  {
+    "candidates": 270,
+    "country": "IRL",
+    "eligible": 0,
+    "first": 1930,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 270
+  },
+  {
+    "candidates": 270,
+    "country": "IRL",
+    "eligible": 0,
+    "first": 1960,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 270
+  },
+  {
+    "candidates": 189,
+    "country": "IRL",
+    "eligible": 0,
+    "first": 1990,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 189
+  },
+  {
+    "candidates": 90,
+    "country": "ITA",
+    "eligible": 81,
+    "first": 1870,
+    "h": 10,
+    "insufficient_history": 9,
+    "last": 1899,
+    "missing_window": 0
+  },
+  {
+    "candidates": 270,
+    "country": "ITA",
+    "eligible": 270,
+    "first": 1900,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1929,
+    "missing_window": 0
+  },
+  {
+    "candidates": 270,
+    "country": "ITA",
+    "eligible": 270,
+    "first": 1930,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 0
+  },
+  {
+    "candidates": 270,
+    "country": "ITA",
+    "eligible": 270,
+    "first": 1960,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 189,
+    "country": "ITA",
+    "eligible": 189,
+    "first": 1990,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 90,
+    "country": "JPN",
+    "eligible": 0,
+    "first": 1870,
+    "h": 10,
+    "insufficient_history": 90,
+    "last": 1899,
+    "missing_window": 0
+  },
+  {
+    "candidates": 270,
+    "country": "JPN",
+    "eligible": 225,
+    "first": 1900,
+    "h": 10,
+    "insufficient_history": 45,
+    "last": 1929,
+    "missing_window": 0
+  },
+  {
+    "candidates": 270,
+    "country": "JPN",
+    "eligible": 171,
+    "first": 1930,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 99
+  },
+  {
+    "candidates": 270,
+    "country": "JPN",
+    "eligible": 270,
+    "first": 1960,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 189,
+    "country": "JPN",
+    "eligible": 189,
+    "first": 1990,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 90,
+    "country": "NLD",
+    "eligible": 0,
+    "first": 1870,
+    "h": 10,
+    "insufficient_history": 9,
+    "last": 1899,
+    "missing_window": 81
+  },
+  {
+    "candidates": 270,
+    "country": "NLD",
+    "eligible": 99,
+    "first": 1900,
+    "h": 10,
+    "insufficient_history": 171,
+    "last": 1929,
+    "missing_window": 0
+  },
+  {
+    "candidates": 270,
+    "country": "NLD",
+    "eligible": 270,
+    "first": 1930,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 0
+  },
+  {
+    "candidates": 270,
+    "country": "NLD",
+    "eligible": 270,
+    "first": 1960,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 189,
+    "country": "NLD",
+    "eligible": 189,
+    "first": 1990,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 90,
+    "country": "NOR",
+    "eligible": 0,
+    "first": 1870,
+    "h": 10,
+    "insufficient_history": 90,
+    "last": 1899,
+    "missing_window": 0
+  },
+  {
+    "candidates": 270,
+    "country": "NOR",
+    "eligible": 270,
+    "first": 1900,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1929,
+    "missing_window": 0
+  },
+  {
+    "candidates": 270,
+    "country": "NOR",
+    "eligible": 270,
+    "first": 1930,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 0
+  },
+  {
+    "candidates": 270,
+    "country": "NOR",
+    "eligible": 270,
+    "first": 1960,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 189,
+    "country": "NOR",
+    "eligible": 189,
+    "first": 1990,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 90,
+    "country": "PRT",
+    "eligible": 81,
+    "first": 1870,
+    "h": 10,
+    "insufficient_history": 9,
+    "last": 1899,
+    "missing_window": 0
+  },
+  {
+    "candidates": 270,
+    "country": "PRT",
+    "eligible": 270,
+    "first": 1900,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1929,
+    "missing_window": 0
+  },
+  {
+    "candidates": 270,
+    "country": "PRT",
+    "eligible": 270,
+    "first": 1930,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 0
+  },
+  {
+    "candidates": 270,
+    "country": "PRT",
+    "eligible": 270,
+    "first": 1960,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 189,
+    "country": "PRT",
+    "eligible": 189,
+    "first": 1990,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 90,
+    "country": "SWE",
+    "eligible": 81,
+    "first": 1870,
+    "h": 10,
+    "insufficient_history": 9,
+    "last": 1899,
+    "missing_window": 0
+  },
+  {
+    "candidates": 270,
+    "country": "SWE",
+    "eligible": 270,
+    "first": 1900,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1929,
+    "missing_window": 0
+  },
+  {
+    "candidates": 270,
+    "country": "SWE",
+    "eligible": 270,
+    "first": 1930,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 0
+  },
+  {
+    "candidates": 270,
+    "country": "SWE",
+    "eligible": 270,
+    "first": 1960,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 189,
+    "country": "SWE",
+    "eligible": 189,
+    "first": 1990,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 90,
+    "country": "USA",
+    "eligible": 81,
+    "first": 1870,
+    "h": 10,
+    "insufficient_history": 9,
+    "last": 1899,
+    "missing_window": 0
+  },
+  {
+    "candidates": 270,
+    "country": "USA",
+    "eligible": 270,
+    "first": 1900,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1929,
+    "missing_window": 0
+  },
+  {
+    "candidates": 270,
+    "country": "USA",
+    "eligible": 270,
+    "first": 1930,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 0
+  },
+  {
+    "candidates": 270,
+    "country": "USA",
+    "eligible": 270,
+    "first": 1960,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 189,
+    "country": "USA",
+    "eligible": 189,
+    "first": 1990,
+    "h": 10,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 210,
+    "country": "AUS",
+    "eligible": 0,
+    "first": 1870,
+    "h": 20,
+    "insufficient_history": 21,
+    "last": 1899,
+    "missing_window": 189
+  },
+  {
+    "candidates": 630,
+    "country": "AUS",
+    "eligible": 231,
+    "first": 1900,
+    "h": 20,
+    "insufficient_history": 399,
+    "last": 1929,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "AUS",
+    "eligible": 630,
+    "first": 1930,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "AUS",
+    "eligible": 630,
+    "first": 1960,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 231,
+    "country": "AUS",
+    "eligible": 231,
+    "first": 1990,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 210,
+    "country": "BEL",
+    "eligible": 63,
+    "first": 1870,
+    "h": 20,
+    "insufficient_history": 21,
+    "last": 1899,
+    "missing_window": 126
+  },
+  {
+    "candidates": 630,
+    "country": "BEL",
+    "eligible": 231,
+    "first": 1900,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1929,
+    "missing_window": 399
+  },
+  {
+    "candidates": 630,
+    "country": "BEL",
+    "eligible": 630,
+    "first": 1930,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "BEL",
+    "eligible": 630,
+    "first": 1960,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 231,
+    "country": "BEL",
+    "eligible": 231,
+    "first": 1990,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 210,
+    "country": "CAN",
+    "eligible": 0,
+    "first": 1870,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1899,
+    "missing_window": 210
+  },
+  {
+    "candidates": 630,
+    "country": "CAN",
+    "eligible": 0,
+    "first": 1900,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1929,
+    "missing_window": 630
+  },
+  {
+    "candidates": 630,
+    "country": "CAN",
+    "eligible": 0,
+    "first": 1930,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 630
+  },
+  {
+    "candidates": 630,
+    "country": "CAN",
+    "eligible": 0,
+    "first": 1960,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 630
+  },
+  {
+    "candidates": 231,
+    "country": "CAN",
+    "eligible": 0,
+    "first": 1990,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 231
+  },
+  {
+    "candidates": 210,
+    "country": "CHE",
+    "eligible": 0,
+    "first": 1870,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1899,
+    "missing_window": 210
+  },
+  {
+    "candidates": 630,
+    "country": "CHE",
+    "eligible": 210,
+    "first": 1900,
+    "h": 20,
+    "insufficient_history": 105,
+    "last": 1929,
+    "missing_window": 315
+  },
+  {
+    "candidates": 630,
+    "country": "CHE",
+    "eligible": 630,
+    "first": 1930,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "CHE",
+    "eligible": 630,
+    "first": 1960,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 231,
+    "country": "CHE",
+    "eligible": 231,
+    "first": 1990,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 210,
+    "country": "DEU",
+    "eligible": 189,
+    "first": 1870,
+    "h": 20,
+    "insufficient_history": 21,
+    "last": 1899,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "DEU",
+    "eligible": 504,
+    "first": 1900,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1929,
+    "missing_window": 126
+  },
+  {
+    "candidates": 630,
+    "country": "DEU",
+    "eligible": 252,
+    "first": 1930,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 378
+  },
+  {
+    "candidates": 630,
+    "country": "DEU",
+    "eligible": 630,
+    "first": 1960,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 231,
+    "country": "DEU",
+    "eligible": 231,
+    "first": 1990,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 210,
+    "country": "DNK",
+    "eligible": 63,
+    "first": 1870,
+    "h": 20,
+    "insufficient_history": 42,
+    "last": 1899,
+    "missing_window": 105
+  },
+  {
+    "candidates": 630,
+    "country": "DNK",
+    "eligible": 315,
+    "first": 1900,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1929,
+    "missing_window": 315
+  },
+  {
+    "candidates": 630,
+    "country": "DNK",
+    "eligible": 630,
+    "first": 1930,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "DNK",
+    "eligible": 630,
+    "first": 1960,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 231,
+    "country": "DNK",
+    "eligible": 231,
+    "first": 1990,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 210,
+    "country": "ESP",
+    "eligible": 0,
+    "first": 1870,
+    "h": 20,
+    "insufficient_history": 21,
+    "last": 1899,
+    "missing_window": 189
+  },
+  {
+    "candidates": 630,
+    "country": "ESP",
+    "eligible": 0,
+    "first": 1900,
+    "h": 20,
+    "insufficient_history": 357,
+    "last": 1929,
+    "missing_window": 273
+  },
+  {
+    "candidates": 630,
+    "country": "ESP",
+    "eligible": 420,
+    "first": 1930,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 210
+  },
+  {
+    "candidates": 630,
+    "country": "ESP",
+    "eligible": 630,
+    "first": 1960,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 231,
+    "country": "ESP",
+    "eligible": 231,
+    "first": 1990,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 210,
+    "country": "FIN",
+    "eligible": 0,
+    "first": 1870,
+    "h": 20,
+    "insufficient_history": 105,
+    "last": 1899,
+    "missing_window": 105
+  },
+  {
+    "candidates": 630,
+    "country": "FIN",
+    "eligible": 315,
+    "first": 1900,
+    "h": 20,
+    "insufficient_history": 315,
+    "last": 1929,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "FIN",
+    "eligible": 630,
+    "first": 1930,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "FIN",
+    "eligible": 630,
+    "first": 1960,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 231,
+    "country": "FIN",
+    "eligible": 231,
+    "first": 1990,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 210,
+    "country": "FRA",
+    "eligible": 189,
+    "first": 1870,
+    "h": 20,
+    "insufficient_history": 21,
+    "last": 1899,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "FRA",
+    "eligible": 630,
+    "first": 1900,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1929,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "FRA",
+    "eligible": 630,
+    "first": 1930,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "FRA",
+    "eligible": 630,
+    "first": 1960,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 231,
+    "country": "FRA",
+    "eligible": 231,
+    "first": 1990,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 210,
+    "country": "GBR",
+    "eligible": 189,
+    "first": 1870,
+    "h": 20,
+    "insufficient_history": 21,
+    "last": 1899,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "GBR",
+    "eligible": 630,
+    "first": 1900,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1929,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "GBR",
+    "eligible": 630,
+    "first": 1930,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "GBR",
+    "eligible": 630,
+    "first": 1960,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 231,
+    "country": "GBR",
+    "eligible": 231,
+    "first": 1990,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 210,
+    "country": "IRL",
+    "eligible": 0,
+    "first": 1870,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1899,
+    "missing_window": 210
+  },
+  {
+    "candidates": 630,
+    "country": "IRL",
+    "eligible": 0,
+    "first": 1900,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1929,
+    "missing_window": 630
+  },
+  {
+    "candidates": 630,
+    "country": "IRL",
+    "eligible": 0,
+    "first": 1930,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 630
+  },
+  {
+    "candidates": 630,
+    "country": "IRL",
+    "eligible": 0,
+    "first": 1960,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 630
+  },
+  {
+    "candidates": 231,
+    "country": "IRL",
+    "eligible": 0,
+    "first": 1990,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 231
+  },
+  {
+    "candidates": 210,
+    "country": "ITA",
+    "eligible": 189,
+    "first": 1870,
+    "h": 20,
+    "insufficient_history": 21,
+    "last": 1899,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "ITA",
+    "eligible": 630,
+    "first": 1900,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1929,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "ITA",
+    "eligible": 630,
+    "first": 1930,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "ITA",
+    "eligible": 630,
+    "first": 1960,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 231,
+    "country": "ITA",
+    "eligible": 231,
+    "first": 1990,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 210,
+    "country": "JPN",
+    "eligible": 0,
+    "first": 1870,
+    "h": 20,
+    "insufficient_history": 210,
+    "last": 1899,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "JPN",
+    "eligible": 441,
+    "first": 1900,
+    "h": 20,
+    "insufficient_history": 105,
+    "last": 1929,
+    "missing_window": 84
+  },
+  {
+    "candidates": 630,
+    "country": "JPN",
+    "eligible": 273,
+    "first": 1930,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 357
+  },
+  {
+    "candidates": 630,
+    "country": "JPN",
+    "eligible": 630,
+    "first": 1960,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 231,
+    "country": "JPN",
+    "eligible": 231,
+    "first": 1990,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 210,
+    "country": "NLD",
+    "eligible": 0,
+    "first": 1870,
+    "h": 20,
+    "insufficient_history": 21,
+    "last": 1899,
+    "missing_window": 189
+  },
+  {
+    "candidates": 630,
+    "country": "NLD",
+    "eligible": 231,
+    "first": 1900,
+    "h": 20,
+    "insufficient_history": 399,
+    "last": 1929,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "NLD",
+    "eligible": 630,
+    "first": 1930,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "NLD",
+    "eligible": 630,
+    "first": 1960,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 231,
+    "country": "NLD",
+    "eligible": 231,
+    "first": 1990,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 210,
+    "country": "NOR",
+    "eligible": 0,
+    "first": 1870,
+    "h": 20,
+    "insufficient_history": 210,
+    "last": 1899,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "NOR",
+    "eligible": 630,
+    "first": 1900,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1929,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "NOR",
+    "eligible": 630,
+    "first": 1930,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "NOR",
+    "eligible": 630,
+    "first": 1960,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 231,
+    "country": "NOR",
+    "eligible": 231,
+    "first": 1990,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 210,
+    "country": "PRT",
+    "eligible": 189,
+    "first": 1870,
+    "h": 20,
+    "insufficient_history": 21,
+    "last": 1899,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "PRT",
+    "eligible": 630,
+    "first": 1900,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1929,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "PRT",
+    "eligible": 630,
+    "first": 1930,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "PRT",
+    "eligible": 630,
+    "first": 1960,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 231,
+    "country": "PRT",
+    "eligible": 231,
+    "first": 1990,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 210,
+    "country": "SWE",
+    "eligible": 189,
+    "first": 1870,
+    "h": 20,
+    "insufficient_history": 21,
+    "last": 1899,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "SWE",
+    "eligible": 630,
+    "first": 1900,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1929,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "SWE",
+    "eligible": 630,
+    "first": 1930,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "SWE",
+    "eligible": 630,
+    "first": 1960,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 231,
+    "country": "SWE",
+    "eligible": 231,
+    "first": 1990,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 210,
+    "country": "USA",
+    "eligible": 189,
+    "first": 1870,
+    "h": 20,
+    "insufficient_history": 21,
+    "last": 1899,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "USA",
+    "eligible": 630,
+    "first": 1900,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1929,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "USA",
+    "eligible": 630,
+    "first": 1930,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "USA",
+    "eligible": 630,
+    "first": 1960,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 231,
+    "country": "USA",
+    "eligible": 231,
+    "first": 1990,
+    "h": 20,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 210,
+    "country": "AUS",
+    "eligible": 0,
+    "first": 1870,
+    "h": 30,
+    "insufficient_history": 21,
+    "last": 1899,
+    "missing_window": 189
+  },
+  {
+    "candidates": 630,
+    "country": "AUS",
+    "eligible": 231,
+    "first": 1900,
+    "h": 30,
+    "insufficient_history": 399,
+    "last": 1929,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "AUS",
+    "eligible": 630,
+    "first": 1930,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "AUS",
+    "eligible": 630,
+    "first": 1960,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 21,
+    "country": "AUS",
+    "eligible": 21,
+    "first": 1990,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 210,
+    "country": "BEL",
+    "eligible": 0,
+    "first": 1870,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1899,
+    "missing_window": 210
+  },
+  {
+    "candidates": 630,
+    "country": "BEL",
+    "eligible": 231,
+    "first": 1900,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1929,
+    "missing_window": 399
+  },
+  {
+    "candidates": 630,
+    "country": "BEL",
+    "eligible": 630,
+    "first": 1930,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "BEL",
+    "eligible": 630,
+    "first": 1960,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 21,
+    "country": "BEL",
+    "eligible": 21,
+    "first": 1990,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 210,
+    "country": "CAN",
+    "eligible": 0,
+    "first": 1870,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1899,
+    "missing_window": 210
+  },
+  {
+    "candidates": 630,
+    "country": "CAN",
+    "eligible": 0,
+    "first": 1900,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1929,
+    "missing_window": 630
+  },
+  {
+    "candidates": 630,
+    "country": "CAN",
+    "eligible": 0,
+    "first": 1930,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 630
+  },
+  {
+    "candidates": 630,
+    "country": "CAN",
+    "eligible": 0,
+    "first": 1960,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 630
+  },
+  {
+    "candidates": 21,
+    "country": "CAN",
+    "eligible": 0,
+    "first": 1990,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 21
+  },
+  {
+    "candidates": 210,
+    "country": "CHE",
+    "eligible": 0,
+    "first": 1870,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1899,
+    "missing_window": 210
+  },
+  {
+    "candidates": 630,
+    "country": "CHE",
+    "eligible": 210,
+    "first": 1900,
+    "h": 30,
+    "insufficient_history": 105,
+    "last": 1929,
+    "missing_window": 315
+  },
+  {
+    "candidates": 630,
+    "country": "CHE",
+    "eligible": 630,
+    "first": 1930,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "CHE",
+    "eligible": 630,
+    "first": 1960,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 21,
+    "country": "CHE",
+    "eligible": 21,
+    "first": 1990,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 210,
+    "country": "DEU",
+    "eligible": 189,
+    "first": 1870,
+    "h": 30,
+    "insufficient_history": 21,
+    "last": 1899,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "DEU",
+    "eligible": 294,
+    "first": 1900,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1929,
+    "missing_window": 336
+  },
+  {
+    "candidates": 630,
+    "country": "DEU",
+    "eligible": 252,
+    "first": 1930,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 378
+  },
+  {
+    "candidates": 630,
+    "country": "DEU",
+    "eligible": 630,
+    "first": 1960,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 21,
+    "country": "DEU",
+    "eligible": 21,
+    "first": 1990,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 210,
+    "country": "DNK",
+    "eligible": 0,
+    "first": 1870,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1899,
+    "missing_window": 210
+  },
+  {
+    "candidates": 630,
+    "country": "DNK",
+    "eligible": 315,
+    "first": 1900,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1929,
+    "missing_window": 315
+  },
+  {
+    "candidates": 630,
+    "country": "DNK",
+    "eligible": 630,
+    "first": 1930,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "DNK",
+    "eligible": 630,
+    "first": 1960,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 21,
+    "country": "DNK",
+    "eligible": 21,
+    "first": 1990,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 210,
+    "country": "ESP",
+    "eligible": 0,
+    "first": 1870,
+    "h": 30,
+    "insufficient_history": 21,
+    "last": 1899,
+    "missing_window": 189
+  },
+  {
+    "candidates": 630,
+    "country": "ESP",
+    "eligible": 0,
+    "first": 1900,
+    "h": 30,
+    "insufficient_history": 147,
+    "last": 1929,
+    "missing_window": 483
+  },
+  {
+    "candidates": 630,
+    "country": "ESP",
+    "eligible": 420,
+    "first": 1930,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 210
+  },
+  {
+    "candidates": 630,
+    "country": "ESP",
+    "eligible": 630,
+    "first": 1960,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 21,
+    "country": "ESP",
+    "eligible": 21,
+    "first": 1990,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 210,
+    "country": "FIN",
+    "eligible": 0,
+    "first": 1870,
+    "h": 30,
+    "insufficient_history": 105,
+    "last": 1899,
+    "missing_window": 105
+  },
+  {
+    "candidates": 630,
+    "country": "FIN",
+    "eligible": 315,
+    "first": 1900,
+    "h": 30,
+    "insufficient_history": 315,
+    "last": 1929,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "FIN",
+    "eligible": 630,
+    "first": 1930,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "FIN",
+    "eligible": 630,
+    "first": 1960,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 21,
+    "country": "FIN",
+    "eligible": 21,
+    "first": 1990,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 210,
+    "country": "FRA",
+    "eligible": 189,
+    "first": 1870,
+    "h": 30,
+    "insufficient_history": 21,
+    "last": 1899,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "FRA",
+    "eligible": 630,
+    "first": 1900,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1929,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "FRA",
+    "eligible": 630,
+    "first": 1930,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "FRA",
+    "eligible": 630,
+    "first": 1960,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 21,
+    "country": "FRA",
+    "eligible": 21,
+    "first": 1990,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 210,
+    "country": "GBR",
+    "eligible": 189,
+    "first": 1870,
+    "h": 30,
+    "insufficient_history": 21,
+    "last": 1899,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "GBR",
+    "eligible": 630,
+    "first": 1900,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1929,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "GBR",
+    "eligible": 630,
+    "first": 1930,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "GBR",
+    "eligible": 630,
+    "first": 1960,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 21,
+    "country": "GBR",
+    "eligible": 21,
+    "first": 1990,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 210,
+    "country": "IRL",
+    "eligible": 0,
+    "first": 1870,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1899,
+    "missing_window": 210
+  },
+  {
+    "candidates": 630,
+    "country": "IRL",
+    "eligible": 0,
+    "first": 1900,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1929,
+    "missing_window": 630
+  },
+  {
+    "candidates": 630,
+    "country": "IRL",
+    "eligible": 0,
+    "first": 1930,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 630
+  },
+  {
+    "candidates": 630,
+    "country": "IRL",
+    "eligible": 0,
+    "first": 1960,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 630
+  },
+  {
+    "candidates": 21,
+    "country": "IRL",
+    "eligible": 0,
+    "first": 1990,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 21
+  },
+  {
+    "candidates": 210,
+    "country": "ITA",
+    "eligible": 189,
+    "first": 1870,
+    "h": 30,
+    "insufficient_history": 21,
+    "last": 1899,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "ITA",
+    "eligible": 630,
+    "first": 1900,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1929,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "ITA",
+    "eligible": 630,
+    "first": 1930,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "ITA",
+    "eligible": 630,
+    "first": 1960,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 21,
+    "country": "ITA",
+    "eligible": 21,
+    "first": 1990,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 210,
+    "country": "JPN",
+    "eligible": 0,
+    "first": 1870,
+    "h": 30,
+    "insufficient_history": 210,
+    "last": 1899,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "JPN",
+    "eligible": 231,
+    "first": 1900,
+    "h": 30,
+    "insufficient_history": 105,
+    "last": 1929,
+    "missing_window": 294
+  },
+  {
+    "candidates": 630,
+    "country": "JPN",
+    "eligible": 273,
+    "first": 1930,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 357
+  },
+  {
+    "candidates": 630,
+    "country": "JPN",
+    "eligible": 630,
+    "first": 1960,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 21,
+    "country": "JPN",
+    "eligible": 21,
+    "first": 1990,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 210,
+    "country": "NLD",
+    "eligible": 0,
+    "first": 1870,
+    "h": 30,
+    "insufficient_history": 21,
+    "last": 1899,
+    "missing_window": 189
+  },
+  {
+    "candidates": 630,
+    "country": "NLD",
+    "eligible": 231,
+    "first": 1900,
+    "h": 30,
+    "insufficient_history": 399,
+    "last": 1929,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "NLD",
+    "eligible": 630,
+    "first": 1930,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "NLD",
+    "eligible": 630,
+    "first": 1960,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 21,
+    "country": "NLD",
+    "eligible": 21,
+    "first": 1990,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 210,
+    "country": "NOR",
+    "eligible": 0,
+    "first": 1870,
+    "h": 30,
+    "insufficient_history": 210,
+    "last": 1899,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "NOR",
+    "eligible": 630,
+    "first": 1900,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1929,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "NOR",
+    "eligible": 630,
+    "first": 1930,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "NOR",
+    "eligible": 630,
+    "first": 1960,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 21,
+    "country": "NOR",
+    "eligible": 21,
+    "first": 1990,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 210,
+    "country": "PRT",
+    "eligible": 189,
+    "first": 1870,
+    "h": 30,
+    "insufficient_history": 21,
+    "last": 1899,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "PRT",
+    "eligible": 630,
+    "first": 1900,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1929,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "PRT",
+    "eligible": 630,
+    "first": 1930,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "PRT",
+    "eligible": 630,
+    "first": 1960,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 21,
+    "country": "PRT",
+    "eligible": 21,
+    "first": 1990,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 210,
+    "country": "SWE",
+    "eligible": 189,
+    "first": 1870,
+    "h": 30,
+    "insufficient_history": 21,
+    "last": 1899,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "SWE",
+    "eligible": 630,
+    "first": 1900,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1929,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "SWE",
+    "eligible": 630,
+    "first": 1930,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "SWE",
+    "eligible": 630,
+    "first": 1960,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 21,
+    "country": "SWE",
+    "eligible": 21,
+    "first": 1990,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  },
+  {
+    "candidates": 210,
+    "country": "USA",
+    "eligible": 189,
+    "first": 1870,
+    "h": 30,
+    "insufficient_history": 21,
+    "last": 1899,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "USA",
+    "eligible": 630,
+    "first": 1900,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1929,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "USA",
+    "eligible": 630,
+    "first": 1930,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1959,
+    "missing_window": 0
+  },
+  {
+    "candidates": 630,
+    "country": "USA",
+    "eligible": 630,
+    "first": 1960,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 1989,
+    "missing_window": 0
+  },
+  {
+    "candidates": 21,
+    "country": "USA",
+    "eligible": 21,
+    "first": 1990,
+    "h": 30,
+    "insufficient_history": 0,
+    "last": 2020,
+    "missing_window": 0
+  }
+]

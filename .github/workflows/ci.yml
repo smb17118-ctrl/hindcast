@@ -12,3 +12,16 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --locked
       - run: uv run hindcast verify --milestone 2
+      - name: Compare independent dummy-label runs on two platforms
+        run: |
+          uv run python - <<'PY'
+          from pathlib import Path
+          from hindcast.files import load
+          from hindcast.pipeline import run
+          from hindcast.reproduce import check_dir
+          d=load("results/design_study/summary.json")
+          root=Path(".cache/blinded")
+          run(root,d["k"],d["level"],"dummy")
+          if not check_dir(Path("results/blinded"), root, 1e-4):
+              raise SystemExit(1)
+          PY
