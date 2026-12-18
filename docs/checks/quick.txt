@@ -1,0 +1,28 @@
+Frozen commit 9839bf39a915c2a82b996b595034791fadb97b41 | absolute tolerance 1e-06 | exact verdicts
+states3 complete (32.1 s)
+fee0 complete (40.9 s)
+fee1 complete (42.1 s)
+paths8000 complete (78.5 s)
+block3 complete (46.4 s)
+primary complete (96.5 s)
+paths2000 complete (23.9 s)
+block10 complete (43.9 s)
+fill_zero complete (44.5 s)
+fill_tail complete (42.7 s)
+unflagged complete (43.3 s)
+PASS comparisons.json
+PASS detail.json
+PASS forward.json
+PASS history.json
+PASS hmm.json
+PASS protocol.json
+PASS robustness.json
+Oracle ready, 4 workers. Synthetic outcomes only.
+S2/S3 1  IID-00  67.4 s
+S2/S3 2  PRED-01  68.1 s
+Study finished in 68.7 s
+PASS coverage.json
+PASS oracle.json
+PASS seeds\IID-00.json
+PASS seeds\PRED-01.json
+PASS quick reproduction | 231.3 s

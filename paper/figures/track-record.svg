@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 528" role="img" aria-labelledby="title desc">
+<title id="title">The same high forecasts met different histories</title>
+<desc id="desc">Opening years run from oldest to newest. Circles show the weighted observed frequency. Diamonds show the mean quoted probability.</desc>
+<rect width="1080" height="528" fill="#F7F5F0" rx="12"/>
+<g fill="#0E1B2A" font-family="Inter,Arial,sans-serif" font-size="20">
+<text x="42" y="54" font-family="Fraunces,Georgia,serif" font-weight="600" font-size="36">A high forecast meant different things across eras.</text>
+<text x="42" y="91" fill="#4A5868">Domestic Monte Carlo · 30 years · quoted 90% or higher · both plan types</text>
+<text x="42" y="149" font-size="17" font-weight="600">Origin years</text>
+<text x="207" y="149" font-size="17" font-weight="600">Questions</text>
+<text x="351" y="149" font-size="17" font-weight="600">Observed frequency</text>
+<text x="890" y="149" font-size="17" font-weight="600">Mean quote</text>
+<text x="42" y="206">1891–1900</text>
+<text x="208" y="206">1,133</text>
+<path stroke="#B4BDC6" stroke-width="2" d="M350 199h504"/>
+<path stroke="#1D4ED8" stroke-width="7" d="M350 199H548.21"/>
+<circle cx="548.21" cy="199" r="8" fill="#1D4ED8"/>
+<rect x="456.21" y="184" width="78" height="30" rx="4" fill="#F7F5F0"/>
+<text x="527.21" y="206" text-anchor="end" fill="#1D4ED8" font-family="JetBrains Mono,monospace">39.3%</text>
+<path fill="#0E1B2A" d="M844.62 190l9 9 -9 9 -9 -9z"/>
+<text x="890" y="206" font-family="JetBrains Mono,monospace">98.1%</text>
+<text x="42" y="271">1901–1930</text>
+<text x="208" y="271">2,572</text>
+<path stroke="#B4BDC6" stroke-width="2" d="M350 264h504"/>
+<path stroke="#1D4ED8" stroke-width="7" d="M350 264H658.73"/>
+<circle cx="658.73" cy="264" r="8" fill="#1D4ED8"/>
+<rect x="566.73" y="249" width="78" height="30" rx="4" fill="#F7F5F0"/>
+<text x="637.73" y="271" text-anchor="end" fill="#1D4ED8" font-family="JetBrains Mono,monospace">61.3%</text>
+<path fill="#0E1B2A" d="M838.61 255l9 9 -9 9 -9 -9z"/>
+<text x="890" y="271" font-family="JetBrains Mono,monospace">96.9%</text>
+<text x="42" y="336">1931–1960</text>
+<text x="208" y="336">1,799</text>
+<path stroke="#B4BDC6" stroke-width="2" d="M350 329h504"/>
+<path stroke="#1D4ED8" stroke-width="7" d="M350 329H769.36"/>
+<circle cx="769.36" cy="329" r="8" fill="#1D4ED8"/>
+<rect x="677.36" y="314" width="78" height="30" rx="4" fill="#F7F5F0"/>
+<text x="748.36" y="336" text-anchor="end" fill="#1D4ED8" font-family="JetBrains Mono,monospace">83.2%</text>
+<path fill="#0E1B2A" d="M826.46 320l9 9 -9 9 -9 -9z"/>
+<text x="890" y="336" font-family="JetBrains Mono,monospace">94.5%</text>
+<text x="42" y="401">1961–1990</text>
+<text x="208" y="401">1,509</text>
+<path stroke="#B4BDC6" stroke-width="2" d="M350 394h504"/>
+<path stroke="#1D4ED8" stroke-width="7" d="M350 394H829.75"/>
+<circle cx="829.75" cy="394" r="8" fill="#1D4ED8"/>
+<rect x="737.75" y="379" width="78" height="30" rx="4" fill="#F7F5F0"/>
+<text x="808.75" y="401" text-anchor="end" fill="#1D4ED8" font-family="JetBrains Mono,monospace">95.2%</text>
+<path fill="#0E1B2A" d="M826.33 385l9 9 -9 9 -9 -9z"/>
+<text x="890" y="401" font-family="JetBrains Mono,monospace">94.5%</text>
+<text x="42" y="463" fill="#4A5868" font-size="17">Each horizontal scale runs from 0 to 100%. Circles show outcomes. Diamonds show forecasts.</text>
+<text x="42" y="496" fill="#4A5868" font-size="16">Overlapping histories · JST R6 · CC BY-NC-SA 4.0 · educational use · results 94c5fc3e123e</text>
+</g></svg>

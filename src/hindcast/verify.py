@@ -123,7 +123,13 @@ def verify_project(milestone, private=False):
             and load(base / "protocol.json")["data"]["dummy"] is True
             and set(load(base / "robustness.json")["data"]) == set(VARIANTS)
         )
-    if milestone > 3:
+    if milestone >= 4:
+        from .guard import replay_check
+        from .report import render
+
+        checks["R3 first-run record"] = replay_check()["unblindings"] == 1
+        checks["R6 report freshness"] = render(check=True)
+    if milestone > 4:
         checks["milestone implemented"] = False
     for name, ok in checks.items():
         print("PASS" if ok else "FAIL", name)

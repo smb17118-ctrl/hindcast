@@ -1,0 +1,118 @@
+<img src="brand/lockup.svg" width="280" alt="Hindcast">
+
+**Money forecasts that show their track record.** Hindcast replays long-term plans and puts the history of similar forecasts beside an estimate.
+
+[![Verify]({{ c.repo }}/actions/workflows/ci.yml/badge.svg)]({{ c.repo }}/actions/workflows/ci.yml) [![Code MIT](https://img.shields.io/badge/code-MIT-0E1B2A)](LICENSE) [![Data CC BY-NC-SA](https://img.shields.io/badge/data-CC_BY--NC--SA_4.0-1D4ED8)](data/LICENSE-DATA.md)
+
+> **For reviewers · five minutes**  
+> 1. [Inspect the historical comparison](#evaluation-against-the-baselines).  
+> 2. After setup, run `uv run hindcast demo` and `uv run hindcast reproduce --quick`.  
+> 3. Read the [registered tests](PREREGISTRATION.md) and [full results](results/confirmatory).  
+> 4. Check [the limits](#limitations-and-risks) before interpreting the numbers.
+
+## Does 90% really mean 90%?
+
+Among **{{ "{:,}".format(high.n) }}** domestic Monte Carlo forecasts of at least 90% for {{ high.h }}-year plans, the weighted mean forecast was **{{ "%.1f%%"|format(100*high.forecast) }}**. The observed frequency was **{{ "%.1f%%"|format(100*high.observed) }}**. The gap was {{ "%+.1f"|format(high.gap_pp) }} percentage points. The frequency ranged from {{ "%.1f%%"|format(100*high.range[0]) }} to {{ "%.1f%%"|format(100*high.range[1]) }} across {{ high.q }} groups of starting years. Plans share histories. The count overstates how much independent evidence we have.
+
+![Mean forecasts and observed frequencies by group of starting years](paper/figures/track-record.svg)
+
+<details>
+<summary>Read the plotted values</summary>
+
+|Starts|Questions|Mean forecast|Observed|Gap in points|
+|---|---:|---:|---:|---:|
+{% for p in high.periods | reverse %}
+|{{ p.first }}–{{ p.last }}|{{ p.n }}|{{ "%.1f%%"|format(p.forecast*100) }}|{{ "%.1f%%"|format(p.observed*100) }}|{{ "%+.1f"|format(p.gap_pp) }}|
+{% endfor %}
+
+</details>
+
+**The learned correction did not establish an advantage.** {{ grid["C3-20"].sentence }} At the {{ a.last }} endpoint, both gates were closed. The deployed rule therefore uses the world bootstrap. All of the forecasts here come from reconstructed methods. We did not collect historical quotations from commercial products.
+
+## Quickstart
+
+Use [uv](https://docs.astral.sh/uv/) and Git. The lock targets Python 3.12. No account, API key or fresh market data is required. The full source workbook is included. Allow time for initial compilation and simulation.
+
+```sh
+git clone {{ c.repo }}.git && cd hindcast
+uv sync
+uv run hindcast demo
+uv run hindcast reproduce --quick
+```
+
+The demo uses a synthetic world with a known signal and a smaller simulation budget. Quick reproduction reruns the historical study, all sensitivities and a two-seed simulation check in temporary directories. `uv run hindcast reproduce` includes the full synthetic study. Comparisons require identical verdicts and absolute numeric tolerances of 10⁻⁶ on the original platform and 10⁻⁴ elsewhere.
+
+## What it is for
+
+A saver can ask how much of a quoted probability is backed by history. A teacher can compare different years of retirement. A planning-tool builder can benchmark a model against simple alternatives. The exercise covers two fixed rules, drawing on savings or contributing toward a target in today’s purchasing power.
+
+## Data and samples
+
+The [JST Macrohistory Database, release 6]({{ a and c.pre.source.source }}) spans **{{ a.source_countries }} economies, {{ a.first }}–{{ a.last }}**. Only **{{ a.eligible["30"].countries }}** have both required return series. Canada and Ireland are absent from scoring. [Coverage](results/data_audit/) includes missing years, flagged interpolations, unit checks and exclusions.
+
+|Horizon|Origin years|Countries|Country-year pairs|Questions|
+|---|---|---:|---:|---:|
+{% for h,r in a.eligible.items() %}
+|{{ h }} years|{{ r.first }}–{{ r.last }}|{{ r.countries }}|{{ r.pairs }}|{{ "{:,}".format(r.questions) }}|
+{% endfor %}
+
+The [four generated worlds](src/hindcast/worlds.py) cover independent returns, shared shocks, disasters and a weak predictive feature. They are runnable examples and tests with no personal financial inputs.
+
+## Method
+
+At the end of a year, fit each algorithm with the data through that year. Draw paths or estimate a rate, issue a probability and wait for the full plan to end before including its outcome in any training or model selection. Test every method on the same eligible windows. Within each analysis set give each country and origin equal total weight.
+
+The domestic simulator fits a bell curve to local log returns. The US version exports US parameters. The world bootstrap replays short sequences across markets. A hidden Markov model learns regimes, a small ridge fit adjusts probabilities using yields, inflation and past returns, and a gate checks that adjustment against earlier results. Gradient boosting, pooled Gaussian draws and recalibration provide additional comparisons. See the [exact protocol](PREREGISTRATION.md).
+
+## Evaluation against the baselines
+
+Brier loss is the squared difference between a probability and a zero-or-one outcome. Lower is better. Each cell gives the historical direction and the mean difference in Brier loss, first minus second. Positive favors the second. **C1 at 20 years** is the focal comparison.
+
+|Test|Scope|10 years|20 years|30 years|
+|---|---|---:|---:|---:|
+{% for k,desc,scope in [('C1','Domestic Monte Carlo − world bootstrap','All'),('C2','US Monte Carlo − world bootstrap','Outside US'),('C3','World bootstrap − Hindcast','After warm-up'),('C4','Base rate − Hindcast','After warm-up')] %}
+|{{ k }} · {{ desc }}|{{ scope }}|{% for h in ['10','20','30'] %}{{ grid[k~'-'~h].verdict }} ({{ '%+.4f'|format(grid[k~'-'~h].mean) }})|{% endfor %}{{ '\n' -}}
+{% endfor %}
+
+For the focal comparison the difference was {{ "%+.5f"|format(c.focal.mean) }} across {{ c.focal.q }} groups, with a {{ "%.0f%%"|format(100*c.focal.level) }} reference interval [{{ "%+.5f"|format(c.focal.interval[0]) }}, {{ "%+.5f"|format(c.focal.interval[1]) }}]. In a shared-shock simulation, this interval recipe covered the oracle calibration target in {{ "%.1f%%"|format(100*d.S1.GLOBAL["gap-20"].t95) }} of {{ d.S1.GLOBAL["gap-20"].worlds }} worlds. The simulation does not certify coverage for C1. The focal difference spanned {{ "%+.5f"|format(c.sensitivity.min) }} to {{ "%+.5f"|format(c.sensitivity.max) }} in {{ c.sensitivity.n }} sensitivity runs.
+
+Supported requires both a positive interval and positive differences at every offset of non-overlapping starts. Contradicted reverses both signs. Otherwise the comparison is inconclusive, or not testable with fewer than three groups. These are historical direction checks. Shared shocks, overlapping years and multiple comparisons preclude a simple significance claim. [All groups and offsets](results/confirmatory/comparisons.json) · [Alternatives](results/confirmatory/robustness.json).
+
+> **Backtest disclosure**  
+> Origins {{ a.eligible['10'].first }}–{{ a.eligible['10'].last }}, outcomes {{ a.eligible['10'].first_outcome }}–{{ a.last }}. Compare base rates, domestic and US Monte Carlo, pooled history and learned methods. Domestic stocks and government bonds, opening cash flows, annual rebalancing, 0.2% annual asset fee, no taxes, trading costs or slippage. No filling of primary return gaps. [Prefix tests](tests/test_causality.py) remove and perturb future rows and labels. They cannot undo later revisions to the source.
+
+## Limitations and risks
+
+- The sample selects economies that are rich today. Gaps around wars and closures can flatter history. There is no global portfolio, other asset class, monthly spending, tax model, changing fee or flexible plan.
+- Outcomes overlap even across calendar groups. The longest horizon leaves {{ grid['C1-30'].q }} groups in C1 and {{ grid['C3-30'].q }} after warm-up in C3. Calibration varies across eras. Some simulated intervals undercovered. No past frequency establishes a future one.
+- Excess confidence can prompt overspending. The receipt shows variation and warns about thin evidence. Low estimates could discourage saving. Historical paths show where the rule broke. A seller might misuse the number as advice. The interface names costs, omissions and limits and makes no allocation recommendation.
+- Verify fees, taxes, spending flexibility, other income, holdings and time horizon independently. The revised dataset ends in {{ a.last }} and permits non-commercial use only.
+
+**Educational tool. Not advice, not a recommendation, not a promise.**
+
+## How the analysis was blinded
+
+We used synthetic outcomes, then [independent dummy labels](results/blinded/README.md) for a full dry run with actual input patterns. The [annotated registration]({{ c.repo }}/tree/{{ c.run.tag }}) preceded historical scoring. The [first-run manifest](results/run_manifest.json) fixes the data, lockfile and original outputs. [Changes since registration](DEVIATIONS.md) are public. The blind is procedural. AI systems have general knowledge of market history.
+
+|Review question|Evidence|
+|---|---|
+|How does the pipeline work?|[Simulation](src/hindcast/forecasters.py), [learning](src/hindcast/learn.py), [inference](src/hindcast/inference.py)|
+|Can the evidence be checked?|[Synthetic results](results/design_study/summary.json), [tests](tests/), [claims](results/claims.json)|
+|What could go wrong?|[Stress tests](results/confirmatory/robustness.json), [historical limits](#limitations-and-risks)|
+|Can I run it?|[Quickstart](#quickstart), [automated checks]({{ c.repo }}/actions)|
+
+## Repository map
+
+- `src/hindcast/` and `tests/` contain the experiment and checks.
+- `data/`, `results/` and `registry/` contain inputs, outputs and [future resolution dates](registry/).
+- `templates/`, `paper/` and `brand/` contain the source text, checked references, figures and visual identity.
+
+## Attribution, licenses and citation
+
+Jordà, Schularick and Taylor (2017), *Macrofinancial History and the New Business Cycle Facts*. Jordà, Knoll, Kuvshinov, Schularick and Taylor (2019), *The Rate of Return on Everything, 1870–2015*. See [full attribution](data/LICENSE-DATA.md) and [sources checked](paper/references_checked.md). Credit earlier withdrawal research and Tharp and Fitzpatrick’s Brier-score study of planning probabilities.
+
+Original code [MIT](LICENSE). Data and derivatives CC BY-NC-SA 4.0. Original writing and figures CC BY 4.0 subject to data rights. Logo reserved. Cite via [CITATION.cff](CITATION.cff), including the [registration commit]({{ c.repo }}/commit/{{ c.run.freeze_commit }}) and dataset release.
+
+**AI assistance.** Supplied design materials were AI-assisted. OpenAI Codex implemented the study, tests, product and drafts with substantial AI assistance. No language model generates the estimates. The project does not claim independent human replication.
+
+Results fingerprint · `{{ c.hash }}`

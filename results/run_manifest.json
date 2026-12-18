@@ -1,0 +1,24 @@
+{
+  "data_sha256": "c1bb91fe56ea50d4f27af5c0fc897d481e89ae38ce41eaecab62134c9354981d",
+  "finished": "2026-12-18T03:25:15.340713+00:00",
+  "freeze_commit": "9839bf39a915c2a82b996b595034791fadb97b41",
+  "inventory_sha256": "e7da0069f67b921a85ca36b0ffceb3b300170578b5640969bf8d182fe160d87d",
+  "lock_sha256": "099eda1a3e050408d5686db1c540a2d60c0319f433dd7b5aa28d68fc75e8ac79",
+  "machine": "AMD64",
+  "outputs": {
+    "comparisons.json": "14c838461de8512a68ace292c1e9bf26e793a4041ffa2404cfb6abeaccc25501",
+    "detail.json": "441719b50b3f275ad6ff6121243708a70194db878f9f3a249adb9ac17f6e1629",
+    "forward.json": "3718f624adc82c3b6ad11323de628d8e0e2e6e203c652be9c3bb65b37d1486d3",
+    "history.json": "f960d2e603d97349ac272874590606ca35e6109e11cac19f4a5ed13a03a6aa21",
+    "hmm.json": "f7245ca577e68b08ff72e574c1da075c95ea1f65a4d5299c1229ff8bdd50beec",
+    "protocol.json": "8c69119209aa845cdcde4cfad7dca83981c6894cdf6bae46487884675f80fd3e",
+    "robustness.json": "786a3bbd5d182e8fc642a86044fa30dc9593521e95dc2cde716d4ab7aab21759"
+  },
+  "python": "3.12.16",
+  "seed": 20261217,
+  "started": "2026-12-18T03:22:15.947751+00:00",
+  "system": "Windows",
+  "tag": "prereg-v1",
+  "tag_object": "660543385dbdc3d4d948e2ca92be7e1491996c60",
+  "unblindings": 1
+}
