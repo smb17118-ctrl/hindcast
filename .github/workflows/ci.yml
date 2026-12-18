@@ -11,4 +11,4 @@ jobs:
           fetch-depth: 0
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --locked
-      - run: uv run hindcast verify --milestone 0
+      - run: uv run hindcast verify --milestone 1

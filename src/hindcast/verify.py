@@ -78,7 +78,10 @@ def verify_project(milestone, private=False):
         "Python 3.12": sys.version_info[:2] == (3, 12),
         "lint": executable("ruff", "check", ".").returncode == 0,
     }
-    if milestone > 0:
+    if milestone >= 1:
+        check = subprocess.run([sys.executable, "-m", "pytest", "-q"])
+        checks["tests"] = check.returncode == 0
+    if milestone > 1:
         checks["milestone implemented"] = False
     for name, ok in checks.items():
         print("PASS" if ok else "FAIL", name)
