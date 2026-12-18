@@ -24,8 +24,9 @@ const clean = async (page) => {
   assert.deepEqual(await page.context().cookies(), [])
   assert.equal(await page.locator('meta[http-equiv="Content-Security-Policy"]').count(), 1)
 }
-async function visit(width, height, theme = 'light', scale = 1) {
+async function visit(width, height, theme = 'light', scale = 1, touch = false) {
   const ctx = await browser.newContext({
+    hasTouch: touch,
     colorScheme: theme,
     viewport: { width, height },
     deviceScaleFactor: scale,
@@ -135,7 +136,47 @@ async function keyboard(page) {
   assert.equal(await page.evaluate(() => document.activeElement.id), 'receipt')
   pass('Keyboard-only skip link, visible focus, plan switch and input edits')
 }
+
+async function replaceAmount() {
+  for (const touch of [false, true]) {
+    const page = await visit(touch ? 390 : 1280, 844, 'light', 1, touch)
+    const field = page.locator('#plan-target')
+    for (const how of touch ? ['tap'] : ['click', 'tab', 'fill', 'paste']) {
+      await btn(page, 'Reset').click()
+      await done(page)
+      assert.equal(await field.inputValue(), '40,000')
+      if (how === 'fill') await field.fill('30000')
+      else {
+        if (how === 'tab') {
+          await page.locator('#plan-amount').focus()
+          await page.keyboard.press('Tab')
+        } else if (how === 'tap') await field.tap()
+        else await field.click()
+        assert(
+          await field.evaluate(
+            (el) =>
+              el === document.activeElement &&
+              el.selectionStart === 0 &&
+              el.selectionEnd === el.value.length,
+          ),
+          how,
+        )
+        if (how === 'paste') await page.keyboard.insertText('30,000')
+        else await page.keyboard.type('30000')
+      }
+      await field.blur()
+      assert.equal(await field.inputValue(), '30,000', how)
+      await done(page)
+      const text = await page.locator('.receipt').innerText()
+      assert(text.includes('$30,000 spent yearly'), how)
+    }
+    await clean(page)
+    await page.context().close()
+  }
+  pass('Replacing a formatted amount by click, Tab, fill, paste or touch updates the receipt')
+}
 try {
+  await replaceAmount()
   const page = await visit(1440, 990)
   await keyboard(page)
   assert((await page.locator('.saving').innerText()).includes('Covered'))

@@ -58,6 +58,7 @@ const earlyType: Plugin = {
   transformIndexHtml(_html, ctx) {
     return Object.keys(ctx.bundle ?? {})
       .filter((path) => path.endsWith('.woff2'))
+      .sort()
       .map((file) => ({
         tag: 'link',
         injectTo: 'head-prepend' as const,

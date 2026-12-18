@@ -11,7 +11,7 @@
     "web/package-lock.json": "4cf420a5e87b93e3fc399ec28089910751f4d09f32cfe5b4ea47e37c89998fb9",
     "web/public/data/bands.json": "760504af07345422a4b74a5ac483f167ca6d0fa4dbb53770c710a51610ec1d9e",
     "web/public/data/returns.json": "9007b430c13ccbf838e59589d174b2e04815d10b4b3f52ef24272a419ac7782c",
-    "web/src/Calculator.tsx": "afcd87607b1880ed66bd36ab7c85457fc4f5dadbcb118439389aa4dfd6034086",
+    "web/src/Calculator.tsx": "c8e44a46bec92bb8c8a3cf97db272ec003a2fb277c5f263fb70a1fbdc5217409",
     "web/src/Charts.tsx": "da4d21a9c70deab29471a33aefa6abc8ff2749bdb5dec38e1d163f47867c14f5",
     "web/src/Evidence.tsx": "7d00afac1d348517392793c1056f007e497344342fe09387e02994d8688d1a33",
     "web/src/Method.tsx": "2825198cfd57cb83beb34343fa46125dcb448a557d58989ffa053c93d95a3cbe",
@@ -27,7 +27,7 @@
     "web/src/research.css": "1b049a95a2305a4e78fc1c58d1a9ab6550e30420cbe4e8360dd6ed6b7156caa4",
     "web/src/sim.worker.ts": "3791b2cddbb69fd56291823fe81e66be52e5b0a297ad8de7ab687932a18b4a40",
     "web/src/style.css": "6cdeeaf7065d5bef719a81347ca0846c88d996c10e91cae2ce167705929520c5",
-    "web/vite.config.ts": "d0a92779538d02e2d53af3ce8303c7f3b58a546d96c89b0d702fb47ed1f2da44"
+    "web/vite.config.ts": "7621e8aac67019e7f81d4e858767180b8720ca5ede4b8fe2d82951363d7130b0"
   },
   "outputs": {
     "docs/calculator.png": {

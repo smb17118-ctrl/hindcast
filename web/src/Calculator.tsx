@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { Grid, Icon, Loading, Notice, useResource } from './common'
 import {
   count,
@@ -78,13 +79,14 @@ function Inputs({ p, change, scaled }: { p: Plan; change: Update; scaled: boolea
             aria-invalid={!!bad[key]}
             aria-describedby={id + '-hint'}
             onFocus={(e) => {
-              if (!bad[key])
-                setDraft((d) => ({
-                  ...d,
-                  [key]: String(
-                    key === 'amount' || key === 'target' ? Number(p[key].toFixed(2)) : p[key],
-                  ),
-                }))
+              // Commit the ungrouped text before selecting. An asynchronous value
+              // change collapses the selection, appending the next entry to the old one.
+              if (!bad[key]) {
+                const plain = String(
+                  key === 'amount' || key === 'target' ? Number(p[key].toFixed(2)) : p[key],
+                )
+                flushSync(() => setDraft((drafts) => ({ ...drafts, [key]: plain })))
+              }
               e.currentTarget.select()
             }}
             onChange={(e) => edit(e.target.value)}
