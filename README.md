@@ -2,12 +2,12 @@
 
 **Money forecasts that show their track record.** Hindcast replays long-term plans and puts the history of similar forecasts beside an estimate.
 
-[![Verify](https://github.com/smb17118-ctrl/hindcast/actions/workflows/ci.yml/badge.svg)](https://github.com/smb17118-ctrl/hindcast/actions/workflows/ci.yml) [![Code MIT](https://img.shields.io/badge/code-MIT-0E1B2A)](LICENSE) [![Data CC BY-NC-SA](https://img.shields.io/badge/data-CC_BY--NC--SA_4.0-1D4ED8)](data/LICENSE-DATA.md)
+[![Verify](https://github.com/smb17118-ctrl/hindcast/actions/workflows/ci.yml/badge.svg)](https://github.com/smb17118-ctrl/hindcast/actions/workflows/ci.yml) [![Code MIT](https://img.shields.io/badge/code-MIT-0E1B2A)](LICENSE) [![Data CC BY-NC-SA](https://img.shields.io/badge/data-CC_BY--NC--SA_4.0-1D4ED8)](data/LICENSE-DATA.md) [![Live calculator](https://img.shields.io/badge/Open-calculator-1D4ED8)](https://smb17118-ctrl.github.io/hindcast/)
 
 > **For reviewers · five minutes**  
-> 1. [Inspect the historical comparison](#evaluation-against-the-baselines).  
+> 1. [Open the calculator](https://smb17118-ctrl.github.io/hindcast/) and read the receipt.  
 > 2. After setup, run `uv run hindcast demo` and `uv run hindcast reproduce --quick`.  
-> 3. Read the [registered tests](PREREGISTRATION.md) and [full results](results/confirmatory).  
+> 3. Read the [verdict grid](#evaluation-against-the-baselines) and [evidence](https://smb17118-ctrl.github.io/hindcast/#/evidence).  
 > 4. Check [the limits](#limitations-and-risks) before interpreting the numbers.
 
 ## Does 90% really mean 90%?
@@ -28,7 +28,9 @@ Among **7,013** domestic Monte Carlo forecasts of at least 90% for 30-year plans
 
 </details>
 
-**The learned correction did not establish an advantage.** We could not establish a consistent advantage between world bootstrap and Hindcast. At the 2020 endpoint, both gates were closed. The deployed rule therefore uses the world bootstrap. All of the forecasts here come from reconstructed methods. We did not collect historical quotations from commercial products.
+**What happened to the learned correction?** We could not establish a consistent advantage between world bootstrap and Hindcast. At the 2020 endpoint, both gates were closed. The deployed rule therefore uses the world bootstrap. All forecasts come from reconstructed methods. We did not collect historical quotations from commercial products.
+
+**Educational tool. Not advice, not a recommendation, not a promise.**
 
 ## Quickstart
 
@@ -43,9 +45,17 @@ uv run hindcast reproduce --quick
 
 The demo uses a synthetic world with a known signal and a smaller simulation budget. Quick reproduction reruns the historical study, all sensitivities and a two-seed simulation check in temporary directories. `uv run hindcast reproduce` includes the full synthetic study. Comparisons require identical verdicts and absolute numeric tolerances of 10⁻⁶ on the original platform and 10⁻⁴ elsewhere.
 
+For the optional local website, use Node 22.14 or later in the 22 series. Run the following from the project root and open the printed address ending in `/hindcast/`.
+
+```sh
+cd web && npm ci && npm run dev
+```
+
 ## What it is for
 
 A saver can ask how much of a quoted probability is backed by history. A teacher can compare different years of retirement. A planning-tool builder can benchmark a model against simple alternatives. The exercise covers two fixed rules, drawing on savings or contributing toward a target in today’s purchasing power.
+
+The calculator runs locally in the browser. Its links use a ratio by default. A receipt compares the same method, plan type, horizon and ten-point probability band across many plan settings. It withholds a rate when fewer than 100 usable forecasts or fewer than two origin groups remain. The top band additionally requires 30 forecasts per retained group. There is no transfer to untested horizons. The historical wall separately replays the precise rule on every complete window, including years too early for model fitting.
 
 ## Data and samples
 
@@ -108,6 +118,7 @@ We used synthetic outcomes, then [independent dummy labels](results/blinded/READ
 - `src/hindcast/` and `tests/` contain the experiment and checks.
 - `data/`, `results/` and `registry/` contain inputs, outputs and [future resolution dates](registry/).
 - `templates/`, `paper/` and `brand/` contain the source text, checked references, figures and visual identity.
+- `web/` contains the calculator, seed-controlled simulation worker, static assets and browser checks. `docs/` holds rerun evidence.
 
 ## Attribution, licenses and citation
 

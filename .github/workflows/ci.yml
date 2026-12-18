@@ -24,7 +24,7 @@ jobs:
       - run: node checks/preview.mjs smoke
         working-directory: web
       - uses: actions/upload-pages-artifact@v3
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         with:
           path: web/dist
       - run: uv run hindcast reproduce --quick
@@ -38,7 +38,7 @@ jobs:
       - run: docker run --network none --rm hindcast
   pages:
     needs: [research, container]
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     permissions:
       pages: write
       id-token: write
