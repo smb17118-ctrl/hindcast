@@ -1,7 +1,7 @@
 // Run against one built site. Retain individual evidence even if a later check fails.
 import { mkdirSync, writeFileSync, readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
-const tests = ['smoke', 'e2e', 'contrast', 'axe', 'lighthouse']
+const tests = ['lighthouse', 'smoke', 'e2e', 'contrast', 'axe']
 const records = {}
 mkdirSync('test-results', { recursive: true })
 for (const test of tests) {

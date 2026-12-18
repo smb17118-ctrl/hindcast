@@ -713,7 +713,7 @@ export default function Calculator({
             r={snapshot.r}
             lookup={snapshot.lookup}
             updating={snapshot.p !== p}
-            belowFold={!needData}
+            belowFold={!needData && !source}
           />
         </>
       )}
