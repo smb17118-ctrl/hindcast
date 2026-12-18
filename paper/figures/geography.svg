@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 582" role="img" aria-labelledby="name description">
+<title id="name">Domestic probability errors vary across countries and eras.</title>
+<desc id="description">Cell values are Brier losses. Darker warm tones indicate larger error. Dashes mark missing records.</desc>
+<rect width="560" height="582" rx="12" fill="#F7F5F0"/>
+<text x="17.00" y="30.00" font-family="Fraunces" text-anchor="start" fill="#0E1B2A" font-size="23" font-weight="600">Domestic Brier loss by forecast year</text>
+<text x="136.00" y="66.00" font-family="JetBrains Mono" text-anchor="middle" fill="#4A5868" font-size="16" font-weight="400">1891-1900</text>
+<text x="253.00" y="66.00" font-family="JetBrains Mono" text-anchor="middle" fill="#4A5868" font-size="16" font-weight="400">1901-1930</text>
+<text x="370.00" y="66.00" font-family="JetBrains Mono" text-anchor="middle" fill="#4A5868" font-size="16" font-weight="400">1931-1960</text>
+<text x="487.00" y="66.00" font-family="JetBrains Mono" text-anchor="middle" fill="#4A5868" font-size="16" font-weight="400">1961-1990</text>
+<text x="19.00" y="97.00" font-family="JetBrains Mono" text-anchor="start" fill="#0E1B2A" font-size="17" font-weight="400">AUS</text>
+<rect x="80.00" y="77.00" width="112.00" height="28.00" fill="#E7E2D6" fill-opacity="1.000"/>
+<text x="136.00" y="97.00" font-family="Inter" text-anchor="middle" fill="#4A5868" font-size="17" font-weight="400">-</text>
+<rect x="197.00" y="77.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.204"/>
+<text x="253.00" y="97.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.204</text>
+<rect x="314.00" y="77.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.255"/>
+<text x="370.00" y="97.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.255</text>
+<rect x="431.00" y="77.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.177"/>
+<text x="487.00" y="97.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.177</text>
+<text x="19.00" y="128.00" font-family="JetBrains Mono" text-anchor="start" fill="#0E1B2A" font-size="17" font-weight="400">BEL</text>
+<rect x="80.00" y="108.00" width="112.00" height="28.00" fill="#E7E2D6" fill-opacity="1.000"/>
+<text x="136.00" y="128.00" font-family="Inter" text-anchor="middle" fill="#4A5868" font-size="17" font-weight="400">-</text>
+<rect x="197.00" y="108.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.322"/>
+<text x="253.00" y="128.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.322</text>
+<rect x="314.00" y="108.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.205"/>
+<text x="370.00" y="128.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.205</text>
+<rect x="431.00" y="108.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.211"/>
+<text x="487.00" y="128.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.211</text>
+<text x="19.00" y="159.00" font-family="JetBrains Mono" text-anchor="start" fill="#0E1B2A" font-size="17" font-weight="400">CHE</text>
+<rect x="80.00" y="139.00" width="112.00" height="28.00" fill="#E7E2D6" fill-opacity="1.000"/>
+<text x="136.00" y="159.00" font-family="Inter" text-anchor="middle" fill="#4A5868" font-size="17" font-weight="400">-</text>
+<rect x="197.00" y="139.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.306"/>
+<text x="253.00" y="159.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.306</text>
+<rect x="314.00" y="139.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.143"/>
+<text x="370.00" y="159.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.143</text>
+<rect x="431.00" y="139.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.180"/>
+<text x="487.00" y="159.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.180</text>
+<text x="19.00" y="190.00" font-family="JetBrains Mono" text-anchor="start" fill="#0E1B2A" font-size="17" font-weight="400">DEU</text>
+<rect x="80.00" y="170.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.754"/>
+<text x="136.00" y="190.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.754</text>
+<rect x="197.00" y="170.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.760"/>
+<text x="253.00" y="190.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.760</text>
+<rect x="314.00" y="170.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.110"/>
+<text x="370.00" y="190.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.110</text>
+<rect x="431.00" y="170.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.090"/>
+<text x="487.00" y="190.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.090</text>
+<text x="19.00" y="221.00" font-family="JetBrains Mono" text-anchor="start" fill="#0E1B2A" font-size="17" font-weight="400">DNK</text>
+<rect x="80.00" y="201.00" width="112.00" height="28.00" fill="#E7E2D6" fill-opacity="1.000"/>
+<text x="136.00" y="221.00" font-family="Inter" text-anchor="middle" fill="#4A5868" font-size="17" font-weight="400">-</text>
+<rect x="197.00" y="201.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.179"/>
+<text x="253.00" y="221.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.179</text>
+<rect x="314.00" y="201.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.184"/>
+<text x="370.00" y="221.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.184</text>
+<rect x="431.00" y="201.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.131"/>
+<text x="487.00" y="221.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.131</text>
+<text x="19.00" y="252.00" font-family="JetBrains Mono" text-anchor="start" fill="#0E1B2A" font-size="17" font-weight="400">ESP</text>
+<rect x="80.00" y="232.00" width="112.00" height="28.00" fill="#E7E2D6" fill-opacity="1.000"/>
+<text x="136.00" y="252.00" font-family="Inter" text-anchor="middle" fill="#4A5868" font-size="17" font-weight="400">-</text>
+<rect x="197.00" y="232.00" width="112.00" height="28.00" fill="#E7E2D6" fill-opacity="1.000"/>
+<text x="253.00" y="252.00" font-family="Inter" text-anchor="middle" fill="#4A5868" font-size="17" font-weight="400">-</text>
+<rect x="314.00" y="232.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.238"/>
+<text x="370.00" y="252.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.238</text>
+<rect x="431.00" y="232.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.349"/>
+<text x="487.00" y="252.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.349</text>
+<text x="19.00" y="283.00" font-family="JetBrains Mono" text-anchor="start" fill="#0E1B2A" font-size="17" font-weight="400">FIN</text>
+<rect x="80.00" y="263.00" width="112.00" height="28.00" fill="#E7E2D6" fill-opacity="1.000"/>
+<text x="136.00" y="283.00" font-family="Inter" text-anchor="middle" fill="#4A5868" font-size="17" font-weight="400">-</text>
+<rect x="197.00" y="263.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.401"/>
+<text x="253.00" y="283.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.401</text>
+<rect x="314.00" y="263.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.300"/>
+<text x="370.00" y="283.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.300</text>
+<rect x="431.00" y="263.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.303"/>
+<text x="487.00" y="283.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.303</text>
+<text x="19.00" y="314.00" font-family="JetBrains Mono" text-anchor="start" fill="#0E1B2A" font-size="17" font-weight="400">FRA</text>
+<rect x="80.00" y="294.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.845"/>
+<text x="136.00" y="314.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.845</text>
+<rect x="197.00" y="294.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.566"/>
+<text x="253.00" y="314.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.566</text>
+<rect x="314.00" y="294.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.208"/>
+<text x="370.00" y="314.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.208</text>
+<rect x="431.00" y="294.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.475"/>
+<text x="487.00" y="314.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.475</text>
+<text x="19.00" y="345.00" font-family="JetBrains Mono" text-anchor="start" fill="#0E1B2A" font-size="17" font-weight="400">GBR</text>
+<rect x="80.00" y="325.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.569"/>
+<text x="136.00" y="345.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.569</text>
+<rect x="197.00" y="325.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.296"/>
+<text x="253.00" y="345.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.296</text>
+<rect x="314.00" y="325.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.181"/>
+<text x="370.00" y="345.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.181</text>
+<rect x="431.00" y="325.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.188"/>
+<text x="487.00" y="345.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.188</text>
+<text x="19.00" y="376.00" font-family="JetBrains Mono" text-anchor="start" fill="#0E1B2A" font-size="17" font-weight="400">ITA</text>
+<rect x="80.00" y="356.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.578"/>
+<text x="136.00" y="376.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.578</text>
+<rect x="197.00" y="356.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.484"/>
+<text x="253.00" y="376.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.484</text>
+<rect x="314.00" y="356.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.259"/>
+<text x="370.00" y="376.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.259</text>
+<rect x="431.00" y="356.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.294"/>
+<text x="487.00" y="376.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.294</text>
+<text x="19.00" y="407.00" font-family="JetBrains Mono" text-anchor="start" fill="#0E1B2A" font-size="17" font-weight="400">JPN</text>
+<rect x="80.00" y="387.00" width="112.00" height="28.00" fill="#E7E2D6" fill-opacity="1.000"/>
+<text x="136.00" y="407.00" font-family="Inter" text-anchor="middle" fill="#4A5868" font-size="17" font-weight="400">-</text>
+<rect x="197.00" y="387.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.160"/>
+<text x="253.00" y="407.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.160</text>
+<rect x="314.00" y="387.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.288"/>
+<text x="370.00" y="407.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.288</text>
+<rect x="431.00" y="387.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.226"/>
+<text x="487.00" y="407.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.226</text>
+<text x="19.00" y="438.00" font-family="JetBrains Mono" text-anchor="start" fill="#0E1B2A" font-size="17" font-weight="400">NLD</text>
+<rect x="80.00" y="418.00" width="112.00" height="28.00" fill="#E7E2D6" fill-opacity="1.000"/>
+<text x="136.00" y="438.00" font-family="Inter" text-anchor="middle" fill="#4A5868" font-size="17" font-weight="400">-</text>
+<rect x="197.00" y="418.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.343"/>
+<text x="253.00" y="438.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.343</text>
+<rect x="314.00" y="418.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.208"/>
+<text x="370.00" y="438.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.208</text>
+<rect x="431.00" y="418.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.263"/>
+<text x="487.00" y="438.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.263</text>
+<text x="19.00" y="469.00" font-family="JetBrains Mono" text-anchor="start" fill="#0E1B2A" font-size="17" font-weight="400">NOR</text>
+<rect x="80.00" y="449.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.359"/>
+<text x="136.00" y="469.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.359</text>
+<rect x="197.00" y="449.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.350"/>
+<text x="253.00" y="469.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.350</text>
+<rect x="314.00" y="449.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.278"/>
+<text x="370.00" y="469.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.278</text>
+<rect x="431.00" y="449.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.294"/>
+<text x="487.00" y="469.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.294</text>
+<text x="19.00" y="500.00" font-family="JetBrains Mono" text-anchor="start" fill="#0E1B2A" font-size="17" font-weight="400">PRT</text>
+<rect x="80.00" y="480.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.462"/>
+<text x="136.00" y="500.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.462</text>
+<rect x="197.00" y="480.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.455"/>
+<text x="253.00" y="500.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.455</text>
+<rect x="314.00" y="480.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.231"/>
+<text x="370.00" y="500.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.231</text>
+<rect x="431.00" y="480.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.299"/>
+<text x="487.00" y="500.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.299</text>
+<text x="19.00" y="531.00" font-family="JetBrains Mono" text-anchor="start" fill="#0E1B2A" font-size="17" font-weight="400">SWE</text>
+<rect x="80.00" y="511.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.586"/>
+<text x="136.00" y="531.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.586</text>
+<rect x="197.00" y="511.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.384"/>
+<text x="253.00" y="531.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.384</text>
+<rect x="314.00" y="511.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.159"/>
+<text x="370.00" y="531.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.159</text>
+<rect x="431.00" y="511.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.149"/>
+<text x="487.00" y="531.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.149</text>
+<text x="19.00" y="562.00" font-family="JetBrains Mono" text-anchor="start" fill="#0E1B2A" font-size="17" font-weight="400">USA</text>
+<rect x="80.00" y="542.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.219"/>
+<text x="136.00" y="562.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.219</text>
+<rect x="197.00" y="542.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.162"/>
+<text x="253.00" y="562.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.162</text>
+<rect x="314.00" y="542.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.144"/>
+<text x="370.00" y="562.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.144</text>
+<rect x="431.00" y="542.00" width="112.00" height="28.00" fill="#FB923C" fill-opacity="0.136"/>
+<text x="487.00" y="562.00" font-family="JetBrains Mono" text-anchor="middle" fill="#0E1B2A" font-size="17" font-weight="400">0.136</text>
+<!-- results 94c5fc3e123e852b7a2d2432305a3874994db997aaac4ef1610b1eecf61917d3 -->
+</svg>

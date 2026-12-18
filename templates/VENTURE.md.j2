@@ -1,0 +1,57 @@
+{% macro ref(id, name) %}{% set r=refs|selectattr(0,"eq",id)|first %}[{{ name }}]({{ r[5] }}){% endmacro %}
+# Hindcast · Venture brief
+
+## 1 / 2 · The decision behind the number
+
+A person looking at a retirement plan sees nine chances in ten. A calculator builder faces a harder question. When this procedure gave those odds before, how often did a comparable plan work? An independent benchmark could help the builder explain the evidence and notice when it runs out.
+
+### Evidence of need
+
+**Households.** In its May 2026 report, the {{ ref("SHED","US Federal Reserve") }} found that 35% of non-retirees thought their retirement saving was on track in 2025. This measures perceived progress. It cannot tell us how many people want a calculator.
+
+**Planning conversations.** A {{ ref("EM","2024 eMoney case study, page 4") }} describes one firm using probabilities with clients. {{ ref("TF","Tharp and Fitzpatrick (2023)") }} evaluated retirement models by scoring earlier predictions. A single vendor example cannot establish how widely a practice is used.
+
+**Public feature requests.** One {{ ref("PL24","2024 suggestion on ProjectionLab’s public board") }} raised the risk of treating overlapping simulations as separate evidence. A {{ ref("PL25","2025 suggestion") }} asked to examine different starting conditions. These public posts identify concrete questions to test. Neither post evaluates Hindcast.
+
+### What is already available?
+
+{{ ref("FIRE","FIRECalc") }} replays spending across historical starts. {{ ref("Pfau","Pfau") }} and {{ ref("ACOS","Anarkulova and colleagues") }} examined international withdrawal outcomes. Our proposed contribution is a reusable record of prior probability forecasts, with the matching rule, misses, calendar variation and a visible refusal to report thin evidence.
+
+### The initial customer hypothesis
+
+An independent planning-tool developer or financial educator could test the receipt without changing a client's portfolio or collecting a household profile. The immediate value to measure is whether readers can distinguish simulated odds from observed frequency. Interest in a problem is weaker evidence than a request to integrate or pay. We have no direct evidence of either for Hindcast.
+
+{% set own=detail.bands|selectattr("h","eq",high.h)|selectattr("method","eq","HINDCAST")|selectattr("band","eq",9)|first %}
+{% if own.supported %}
+> **What a reader would see.** For {{ "{:,}".format(own.n) }} historical {{ own.h }}-year Hindcast forecasts above or equal to 90%, the average quote was {{ "%.1f%%"|format(own.forecast*100) }}. Plans worked {{ "%.1f%%"|format(own.observed*100) }} of the time. Only {{ own.q }} groups qualified, spanning {{ own.periods|map(attribute="first")|min }}–{{ own.periods|map(attribute="last")|max }} starts. A builder can show that age and scarcity beside the estimate. [See the full record]({{ c.site }}#/evidence).
+{% endif %}
+
+All external links were checked {{ c.pre.source.consulted }} UTC. [Source notes](../paper/references_checked.md) record authors, publication details and scope.
+
+<!-- pagebreak -->
+
+## 2 / 2 · A path to adoption
+
+### Start with a free benchmark
+
+The [calculator]({{ c.site }}) and [reproducible tests]({{ c.repo }}) are available now. A builder can inspect how a fixed model scored before considering integration. The current learned layer illustrates why this matters. {% if not c.latest.spend.gate and not c.latest.save.gate %}It failed the activation rule for both plan types at the {{ a.last }} cutoff.{% else %}It needs a separate record for each type of plan.{% endif %} A useful audit must be able to deliver an unfavorable answer.
+
+### Test the receipt before building a service
+
+**Comprehension test.** In a proposed opt-in study, randomly show a simulated plan alone or with the receipt. Ask readers to identify the simulation, the observed rate and a reason the future may differ. Predefine the main outcome as answering all three correctly. Track mistaken certainty separately. Use fictional plans. Redesign if comprehension stalls or misplaced confidence rises.
+
+**Embedding pilot.** Offer an offline component and a versioned API contract to willing non-commercial testers. A request would contain a method identifier, assumptions, term, rule and probability band. Return the sample definition, frequencies, period counts, history limits, data vintage and a hash. An unknown method gets no borrowed record. Measure successful independent reproductions and repeat use before hosting anything.
+
+**Vendor audit.** Only with suitable data rights, ask vendors to freeze model versions and supply dated, de-identified forecasts. Score at maturity using a published test plan. Keep improvements separate from prior evaluations. A [resolution registry](../registry/) can make later changes visible. Its current {{ c.forward|length }} scenarios were reconstructed after {{ a.last }} and are unscored. A future prospective record would require publication before outcomes begin.
+
+### Conditions for stopping
+
+**Rights and regulation.** [JST terms](../data/LICENSE-DATA.md) restrict data and adaptations to non-commercial use. Obtain separately licensed histories and rerun the benchmark before commercial work. {{ ref("FINRA","FINRA Rule 2214") }} addresses member tools and disclosures. An {{ ref("SEC26","October 2026 SEC order") }} approved a conditional amendment concerning projections under Rule 2210. Neither establishes permission or compliance here. Obtain independent review before offering a service.
+
+**Evidence.** Many overlapping windows can represent only a few eras. Withhold unsupported bands. Decline any integration that removes limitations or presents simulations as individual recommendations.
+
+> **First decision.** Keep the tool free while testing whether readers understand it. Before investing in a hosted service, seek independent reproduction by a builder, repeat use of the prototype and written clearance for the data. Publish negative results as well.
+
+Sources checked {{ c.pre.source.consulted }} UTC. Educational tool. Not advice, not a recommendation, not a promise.
+
+<!-- results {{ c.hash }} -->

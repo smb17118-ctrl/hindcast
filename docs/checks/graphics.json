@@ -1,0 +1,52 @@
+{
+  "results": "94c5fc3e123e852b7a2d2432305a3874994db997aaac4ef1610b1eecf61917d3",
+  "inputs": {
+    "brand/hindcast-icon.svg": "ed06fcfc9088311886ec1dc7c24fc5abc0dd33f1c49366c20a38f050c605a380",
+    "brand/hindcast-mark-small.svg": "6362f0f102dee3fc2d561b412f5d45609a3ffb953eadb4f4c834d8e50a5259e5",
+    "brand/hindcast-mark.svg": "d967c86bc349c5ecdbd4bb56018c22fa5eb799092eca3bd4233c8ca4e11029b1",
+    "brand/lockup.svg": "c5df4bdbe09a2d1c8373092f6b7727ffe3a54ec7e90ab7ecc347178d8302cc5e",
+    "results/claims.json": "60ad7341e74895b0dc9511ac6d5fd96192674d8cf1cf03f40dca5d14dbee4c0b",
+    "web/checks/graphics.mjs": "cdecefd5836120718b3c75f51ac48a17de6b0a35c01976f58e166fe9f62b3d45",
+    "web/index.html": "89a17da191299a52ef0a006a874de0e740c357ca9220ee351ca1eac5fdd594fe",
+    "web/package-lock.json": "4cf420a5e87b93e3fc399ec28089910751f4d09f32cfe5b4ea47e37c89998fb9",
+    "web/public/data/bands.json": "760504af07345422a4b74a5ac483f167ca6d0fa4dbb53770c710a51610ec1d9e",
+    "web/public/data/returns.json": "9007b430c13ccbf838e59589d174b2e04815d10b4b3f52ef24272a419ac7782c",
+    "web/src/Calculator.tsx": "afcd87607b1880ed66bd36ab7c85457fc4f5dadbcb118439389aa4dfd6034086",
+    "web/src/Charts.tsx": "da4d21a9c70deab29471a33aefa6abc8ff2749bdb5dec38e1d163f47867c14f5",
+    "web/src/Evidence.tsx": "7d00afac1d348517392793c1056f007e497344342fe09387e02994d8688d1a33",
+    "web/src/Method.tsx": "2825198cfd57cb83beb34343fa46125dcb448a557d58989ffa053c93d95a3cbe",
+    "web/src/Pages.tsx": "46c6b9bf44677d7999d77cec267ab09517bc6841acbfd6d7cb917e6fa2316354",
+    "web/src/Tables.tsx": "28a1588334aada45234a6630ddf0a0c0c4a074c0ed4952bfba15f5cb9bebc074",
+    "web/src/Wall.tsx": "8f39b3fd0d1009f0c9b4a9a3d4af9eb565ffe45a4b19d3245c9e5d6c179fafe0",
+    "web/src/audit.ts": "0b79bd0d78f7df78a300e96a376004e9f07084a00ceae449210417376767c974",
+    "web/src/common.tsx": "f840594512627377f5e5cbb504431e71f4d8b6b4daed8c8f441d99ae1d72bcb5",
+    "web/src/engine.ts": "304b480b00713a779ed293a84b2a5ede808fda04dca6257a753f69beb99a1316",
+    "web/src/generated/study.json": "97eef43ae0609719bb41f7827ce1d890f8e7a4297b4ff64c91df071324424624",
+    "web/src/main.tsx": "5e403fa09488be4def4f92141ebd5d818b5ca23aba6317cf1d4c9c3f60d261cf",
+    "web/src/model.ts": "ef15b07d749a895c0515b2cafe4ce49fee5768d2ca28295dd77b3d056d97b74b",
+    "web/src/research.css": "1b049a95a2305a4e78fc1c58d1a9ab6550e30420cbe4e8360dd6ed6b7156caa4",
+    "web/src/sim.worker.ts": "3791b2cddbb69fd56291823fe81e66be52e5b0a297ad8de7ab687932a18b4a40",
+    "web/src/style.css": "6cdeeaf7065d5bef719a81347ca0846c88d996c10e91cae2ce167705929520c5",
+    "web/vite.config.ts": "d0a92779538d02e2d53af3ce8303c7f3b58a546d96c89b0d702fb47ed1f2da44"
+  },
+  "outputs": {
+    "docs/calculator.png": {
+      "width": 1440,
+      "height": 1020,
+      "bytes": 193310,
+      "sha256": "7c4618d32513b3403f9bd1b18fa8e9f9e6e860dfbe7e93b57cb17eddff49ae99"
+    },
+    "brand/brand-sheet.png": {
+      "width": 1800,
+      "height": 1200,
+      "bytes": 199605,
+      "sha256": "8299f332e4e64e44702798323e3adf5fbd9a9487dece76751622b1c2d4236a3f"
+    },
+    "paper/figures/visual-abstract.png": {
+      "width": 1800,
+      "height": 1200,
+      "bytes": 282836,
+      "sha256": "d464f9c456c192fee38cd221a3a44a14209308b19eb499ac4eb445c4fe8a3de4"
+    }
+  }
+}

@@ -10,6 +10,8 @@
 > 3. Read the [verdict grid](#evaluation-against-the-baselines) and [evidence](https://smb17118-ctrl.github.io/hindcast/#/evidence).  
 > 4. Check [the limits](#limitations-and-risks) before interpreting the numbers.
 
+[Paper (PDF)](paper/hindcast.pdf) · [One-page summary](paper/figures/visual-abstract.png) · [Plain-language method](docs/METHOD.md) · [Frozen protocol](PREREGISTRATION.md)
+
 ## Does 90% really mean 90%?
 
 Among **7,013** domestic Monte Carlo forecasts of at least 90% for 30-year plans, the weighted mean forecast was **95.6%**. The observed frequency was **76.2%**. The gap was -19.4 percentage points. The frequency ranged from 39.3% to 95.2% across 4 groups of starting years. Plans share histories. The count overstates how much independent evidence we have.
@@ -28,9 +30,13 @@ Among **7,013** domestic Monte Carlo forecasts of at least 90% for 30-year plans
 
 </details>
 
-**What happened to the learned correction?** We could not establish a consistent advantage between world bootstrap and Hindcast. At the 2020 endpoint, both gates were closed. The deployed rule therefore uses the world bootstrap. All forecasts come from reconstructed methods. We did not collect historical quotations from commercial products.
+**Did Hindcast escape the problem?** Its own 30-year forecasts of 90% or more averaged **97.5%**. Plans worked **49.6%** of the time across 2,740 questions. Only 2 groups qualified, spanning 1891–1930 starts. The observed rates ranged from 42.4% to 52.9%. The two methods put different questions in the top band. We compare methods on identical questions in the [grid](#evaluation-against-the-baselines).
+
+**What happened to the learned correction?** The gated rule had higher estimated error than the world bootstrap at every tested horizon. We could not establish a consistent advantage between world bootstrap and Hindcast. At the 2020 endpoint, both gates were closed. The deployed rule therefore uses the world bootstrap. All forecasts come from reconstructed methods. We did not collect historical quotations from commercial products.
 
 **Educational tool. Not advice, not a recommendation, not a promise.**
+
+[![The calculator shows a spending plan, simulated frequency, historical rate and variation by era](docs/calculator.png)](https://smb17118-ctrl.github.io/hindcast/)
 
 ## Quickstart
 
@@ -54,6 +60,8 @@ cd web && npm ci && npm run dev
 ## What it is for
 
 A saver can ask how much of a quoted probability is backed by history. A teacher can compare different years of retirement. A planning-tool builder can benchmark a model against simple alternatives. The exercise covers two fixed rules, drawing on savings or contributing toward a target in today’s purchasing power.
+
+The [venture brief](docs/VENTURE.md) and [two-page print edition](docs/VENTURE.pdf) separate public signs of demand from a proposed comprehension test. The current dataset permits non-commercial use only.
 
 The calculator runs locally in the browser. Its links use a ratio by default. A receipt compares the same method, plan type, horizon and ten-point probability band across many plan settings. It withholds a rate when fewer than 100 usable forecasts or fewer than two origin groups remain. The top band additionally requires 30 forecasts per retained group. There is no transfer to untested horizons. The historical wall separately replays the precise rule on every complete window, including years too early for model fitting.
 
@@ -108,10 +116,17 @@ We used synthetic outcomes, then [independent dummy labels](results/blinded/READ
 
 |Review question|Evidence|
 |---|---|
-|How does the pipeline work?|[Simulation](src/hindcast/forecasters.py), [learning](src/hindcast/learn.py), [inference](src/hindcast/inference.py)|
-|Can the evidence be checked?|[Synthetic results](results/design_study/summary.json), [tests](tests/), [claims](results/claims.json)|
-|What could go wrong?|[Stress tests](results/confirmatory/robustness.json), [historical limits](#limitations-and-risks)|
-|Can I run it?|[Quickstart](#quickstart), [automated checks](https://github.com/smb17118-ctrl/hindcast/actions)|
+|Technical depth · How does it work?|[Simulation](src/hindcast/forecasters.py), [learning](src/hindcast/learn.py), [inference](src/hindcast/inference.py)|
+|Rigor and reproducibility · Can I verify it?|[Synthetic results](results/design_study/summary.json), [tests](tests/), [claims](results/claims.json), [full replay](docs/checks/ci-full.txt)|
+|Financial relevance and honesty · What could go wrong?|[Stress tests](results/confirmatory/robustness.json), [historical limits](#limitations-and-risks), [responsible use](https://smb17118-ctrl.github.io/hindcast/#/limits)|
+|Project quality · Can I use it?|[Quickstart](#quickstart), [automated checks](https://github.com/smb17118-ctrl/hindcast/actions), [browser tests](web/checks/), [visual identity](brand/)|
+
+<details>
+<summary>Read the visual abstract</summary>
+
+![Question, methods, differences in observed frequencies, primary finding, adverse results and scope](paper/figures/visual-abstract.png)
+
+</details>
 
 ## Repository map
 
@@ -120,11 +135,27 @@ We used synthetic outcomes, then [independent dummy labels](results/blinded/READ
 - `templates/`, `paper/` and `brand/` contain the source text, checked references, figures and visual identity.
 - `web/` contains the calculator, seed-controlled simulation worker, static assets and browser checks. `docs/` holds rerun evidence.
 
+### Check or rebuild the published material
+
+Run `uv run hindcast report --check` from the project root to compare the study, source text, tables, graphics and publication hashes. For a full verification install the web dependencies in `web/` with `npm ci` and install Chromium using `npx playwright install chromium`. Then run `uv sync --locked --group publish` and `uv run hindcast verify` back at the root. This includes a production build and real browser checks. Testing the live site and remote registration needs network access. Research replays run offline with installed packages.
+
+To regenerate, install the dependencies above, then run these commands from the root. The first command renders the text and chart sources. The next compiles the article and venture brief. The browser renders the images last.
+
+```sh
+uv run hindcast report
+uv run --group publish python tools/publish.py
+cd web && npm run build && node checks/preview.mjs graphics
+```
+
 ## Attribution, licenses and citation
 
 Jordà, Schularick and Taylor (2017), *Macrofinancial History and the New Business Cycle Facts*. Jordà, Knoll, Kuvshinov, Schularick and Taylor (2019), *The Rate of Return on Everything, 1870–2015*. See [full attribution](data/LICENSE-DATA.md) and [sources checked](paper/references_checked.md). Credit earlier withdrawal research and Tharp and Fitzpatrick’s Brier-score study of planning probabilities.
 
-Original code [MIT](LICENSE). Data and derivatives CC BY-NC-SA 4.0. Original writing and figures CC BY 4.0 subject to data rights. Logo reserved. Cite via [CITATION.cff](CITATION.cff), including the [registration commit](https://github.com/smb17118-ctrl/hindcast/commit/9839bf39a915c2a82b996b595034791fadb97b41) and dataset release.
+Original code [MIT](LICENSE). Data and derivatives CC BY-NC-SA 4.0. Original writing and figures CC BY 4.0 subject to data rights. Logo reserved. See [third-party notices](THIRD_PARTY_NOTICES.md).
+
+### How to cite
+
+Use [CITATION.cff](CITATION.cff), including the [registration commit](https://github.com/smb17118-ctrl/hindcast/commit/9839bf39a915c2a82b996b595034791fadb97b41) and dataset release. The publication record identifies the input and output of the [PDF build](paper/build.json).
 
 **AI assistance.** Supplied design materials were AI-assisted. OpenAI Codex implemented the study, tests, product and drafts with substantial AI assistance. No language model generates the estimates. The project does not claim independent human replication.
 

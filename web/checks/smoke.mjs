@@ -28,6 +28,17 @@ try {
     assert((await page.locator('footer').innerText()).includes('Educational tool.'))
     assert.equal(await page.evaluate(() => localStorage.length + sessionStorage.length), 0)
     assert.deepEqual(await page.context().cookies(), [])
+    if (route === '/about') {
+      const pdf = await page
+        .getByRole('link', { name: 'Research paper (PDF)' })
+        .getAttribute('href')
+      const url = new URL(pdf, root)
+      assert.equal(url.origin, new URL(root).origin)
+      const article = await page.request.get(url.href)
+      assert.equal(article.status(), 200)
+      assert.deepEqual(await article.body(), readFileSync('../paper/hindcast.pdf'))
+      console.log('PASS published PDF matches the paper')
+    }
     if (route === '/') {
       const plan = await page.locator('.freq-caption').textContent()
       assert(plan.includes('withdrawal'))

@@ -9,7 +9,11 @@ def main():
     sub.add_parser("doctor")
     sub.add_parser("demo")
     sub.add_parser("site-data")
-    sub.add_parser("report").add_argument("--check", action="store_true")
+    report = sub.add_parser("report")
+    report.add_argument("--check", action="store_true")
+    report.add_argument(
+        "--private", action="store_true", help="Include the local publishing extension"
+    )
     study = sub.add_parser("design-study")
     study.add_argument("--quick", action="store_true")
     study.add_argument("--workers", type=int)
@@ -27,7 +31,7 @@ def main():
     if args.cmd in ("report", "site-data"):
         from .report import render
 
-        return int(not render(getattr(args, "check", False)))
+        return int(not render(getattr(args, "check", False), getattr(args, "private", False)))
     if args.cmd == "data":
         from .data import audit, fetch
 

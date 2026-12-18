@@ -157,7 +157,43 @@ def verify_project(milestone, private=False):
             subprocess.run([shutil.which("npm") or "npm", "run", "quality"], cwd="web").returncode
             == 0
         )
-    if milestone > 6:
+    if milestone >= 7:
+        from .publication import research_tables
+
+        checks["R7 diagnostics and sensitivity runs"] = research_tables(load("results/claims.json"))
+        checks["Print reproduction"] = (
+            subprocess.run(
+                [
+                    shutil.which("uv") or "uv",
+                    "run",
+                    "--locked",
+                    "--group",
+                    "publish",
+                    "python",
+                    "tools/publish.py",
+                    "--check",
+                ]
+            ).returncode
+            == 0
+        )
+        checks["Methods and identity"] = all(
+            Path(p).is_file()
+            for p in (
+                "docs/METHOD.md",
+                "docs/VENTURE.md",
+                "docs/VENTURE.pdf",
+                "brand/README.md",
+                "brand/brand-sheet.png",
+                "paper/figures/visual-abstract.png",
+                "paper/references_checked.md",
+            )
+        )
+        checks["Served PDF matches paper"] = (
+            Path("web/dist/hindcast.pdf").read_bytes() == Path("paper/hindcast.pdf").read_bytes()
+        )
+        if private:
+            checks["Local editions"] = render(check=True, private=True)
+    if milestone > 7:
         checks["milestone implemented"] = False
     for name, ok in checks.items():
         print("PASS" if ok else "FAIL", name)

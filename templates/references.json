@@ -39,7 +39,7 @@
     "Trinity",
     "P. L. Cooley, C. M. Hubbard & D. T. Walz",
     "1998",
-    "Retirement Savings. Choosing a Withdrawal Rate That Is Sustainable",
+    "Retirement Savings: Choosing a Withdrawal Rate That Is Sustainable",
     "AAII Journal, February",
     "https://www.researchgate.net/profile/Carl-Hubbard/publication/265279441_Retirement_Savings_Choosing_a_Withdrawal_Rate_That_Is_Sustainable/links/5493660c0cf22d7925da3016/Retirement-Savings-Choosing-a-Withdrawal-Rate-That-Is-Sustainable.pdf",
     "Historical success frequencies for fixed withdrawals. The PDF confirms all three authors."
@@ -48,7 +48,7 @@
     "Pfau",
     "W. D. Pfau",
     "2010",
-    "An International Perspective on “Safe Withdrawal Rates”. The Demise of the 4 Percent Rule?",
+    "An International Perspective on “Safe Withdrawal Rates”: The Demise of the 4 Percent Rule?",
     "Journal of Financial Planning, December",
     "https://www.financialplanningassociation.org/sites/default/files/2021-10/DEC10%20JFP%20Pfau%20PDF.pdf",
     "Outcomes depend on national history. US experience can give a favorable impression."
@@ -66,7 +66,7 @@
     "ACOS",
     "A. Anarkulova, S. Cederburg, M. S. O’Doherty & R. Sias",
     "2025",
-    "The “safe withdrawal rate”. Evidence from a broad sample of developed markets",
+    "The “safe withdrawal rate”: Evidence from a broad sample of developed markets",
     "Journal of Pension Economics & Finance 24(3), 464–500",
     "https://www.cambridge.org/core/journals/journal-of-pension-economics-and-finance/article/safe-withdrawal-rate-evidence-from-a-broad-sample-of-developed-markets/5D6C1EBBAFE135FC27D236C9F46E677F",
     "International retirement withdrawal analysis. Their design and spending rules differ from this audit."
@@ -75,7 +75,7 @@
     "TF",
     "D. Tharp & J. Fitzpatrick",
     "2023",
-    "How Different Monte Carlo Models Perform In The Real World. Assessing Quality Of Predictiveness In Retirement Income Forecasting Models",
+    "How Different Monte Carlo Models Perform In The Real World: Assessing Quality Of Predictiveness In Retirement Income Forecasting Models",
     "Kitces.com, April 12",
     "https://www.kitces.com/blog/monte-carlo-models-simulation-forecast-error-brier-score-retirement-planning/",
     "Planning-model comparison using historical outcomes and Brier loss, including regime-based simulation. Evidence of an existing professional question."
@@ -159,7 +159,7 @@
     "Report on the Economic Well-Being of U.S. Households in 2025",
     "Executive summary, May",
     "https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-executive-summary.htm",
-    "The survey asks non-retired adults how they perceive progress on retirement savings. It cannot establish willingness to buy."
+    "The executive summary reports the share of non-retirees who considered their retirement savings on track. That perception does not establish demand for a product."
   ],
   [
     "FINRA",
@@ -169,5 +169,59 @@
     "FINRA Rulebook",
     "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2214",
     "For member use under the rule, see definitions and disclosures in (b)–(c). Cited as context only. No finding of applicability or compliance."
+  ],
+  [
+    "JST21",
+    "Ò. Jordà, B. Richter, M. Schularick & A. M. Taylor",
+    "2021",
+    "Bank capital redux: solvency, liquidity, and crisis",
+    "Review of Economic Studies 88(1), 260–286",
+    "https://www.macrohistory.net/database/",
+    "The source identifies the banking-series attribution. Those series are included in the original workbook and are unused in the study."
+  ],
+  [
+    "FIRE",
+    "FIRECalc",
+    "undated",
+    "Why another retirement calculator?",
+    "FIRECalc introduction",
+    "https://firecalc.com/intro.php",
+    "A freely readable example of replaying withdrawals across available start years. No inference about how many people used it."
+  ],
+  [
+    "EM",
+    "eMoney Advisor",
+    "2024",
+    "Beratung Advisors: A Time-tested Process for Scaling Financial Planning with eMoney",
+    "Vendor case study, p. 4",
+    "https://emoneyadvisor.com/wp-content/uploads/2024/07/eMoney-CaseStudy_Beratung-Advisors.pdf",
+    "One firm reports using Monte Carlo probabilities in planning conversations. Vendor-published illustration, with no claim of representativeness."
+  ],
+  [
+    "SEC26",
+    "U.S. Securities and Exchange Commission",
+    "2026",
+    "Order Approving a Proposed Rule Change, as Modified by Partial Amendment No. 1, to Amend FINRA Rule 2210 (Communications with the Public)",
+    "Release 34-106675, SR-FINRA-2026-004, October 15",
+    "https://www.sec.gov/files/rules/sro/finra/2026/34-106675.pdf",
+    "The order concerns a conditional exception related to projections. It does not imply an exemption, effective date or endorsement for this project."
+  ],
+  [
+    "PL24",
+    "M. Miller",
+    "2024",
+    "Change default historical MC sim to \"random years, non-chronological\"",
+    "ProjectionLab public suggestions on Changemap, July 13",
+    "https://changemap.co/projectifi/projectifi/task/9244-change-default-historical-mc-sim/",
+    "A contributor raised the dependence of overlapping historical simulations and the risk that it can mislead readers. A single public suggestion is not a sample of users."
+  ],
+  [
+    "PL25",
+    "T. Magnusen",
+    "2025",
+    "Filter historical chance of success simulations by starting conditions",
+    "ProjectionLab public suggestions on Changemap, August 16",
+    "https://changemap.co/projectifi/projectifi/task/10620-filter-historical-chance-of-success/",
+    "A contributor asked to filter historical starts by market conditions. This motivates testing whether conditions help. It is not evidence that the adjustment works."
   ]
 ]

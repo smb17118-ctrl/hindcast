@@ -125,7 +125,11 @@ export default function Evidence() {
           </button>
         ))}
       </div>
-      <High />
+      <High
+        other={data?.detail.bands.find(
+          (row) => row.h === high.h && row.band === high.band && row.method === 'HINDCAST',
+        )}
+      />
       <section id="grid" tabIndex={-1}>
         <div className="eyebrow">Registered comparisons</div>
         <h2>Which differences held up?</h2>

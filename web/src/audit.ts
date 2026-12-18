@@ -102,6 +102,15 @@ export type Variant = {
   effects?: Record<string, number>
   brier: Partial<Record<Model, number>>
 }
+export type Decision = {
+  gate: boolean
+  year: number
+  kind: string
+  fitted: boolean
+  eligible: number
+  gamma: number[]
+  delta: number | null
+}
 export type Audit = {
   detail: {
     bands: Band[]
@@ -109,7 +118,7 @@ export type Audit = {
     plans: Record<string, Record<Model, FitScore>>
     ranges: Record<string, Ranges>
     errors: LocalScore[]
-    coefficients: { gate: boolean; year: number; kind: string; fitted: boolean }[]
+    coefficients: Decision[]
   }
   grid: Record<string, Result>
   robust: Record<string, Variant>

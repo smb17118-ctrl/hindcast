@@ -1,0 +1,313 @@
+{% macro number(x) %}{{ "{:,}".format(x) }}{% endmacro %}
+{% macro pc(x) %}{{ "{:.1%}".format(x) }}{% endmacro %}
+{% macro dec(x) %}{{ "{:.4f}".format(x) }}{% endmacro %}
+{% macro signal(x) %}{{ "{:+.4f}".format(x).replace("-", "−") }}{% endmacro %}
+{% macro bounds(x) %}{{ signal(x[0]) }} / {{ signal(x[1]) }}{% endmacro %}
+{% set focus = c.focal %}
+{% set h = high.h %}
+{% set yrs = a.eligible[h|string] %}
+{% set scores = detail.scores %}
+{% set special = d.S1.GLOBAL["gap-"~h] %}
+{% set work = c.repo ~ "/blob/main/" %}
+{% set cite = work ~ "paper/references_checked.md" %}
+#let ink = rgb("#0E1B2A")
+#let toned = rgb("#4A5868")
+#let blue = rgb("#1D4ED8")
+#let tint = rgb("#EBF1FE")
+#let warm = rgb("#F7F5F0")
+#let orange = rgb("#B93C0A")
+#let rule = rgb("#D9D4C7")
+#let mono = "JetBrains Mono"
+#let serif = "Fraunces"
+#let mark = image("../brand/lockup.svg", width: 81pt, alt: "Hindcast")
+#let repo = "{{ c.repo }}"
+#let site = "{{ c.site }}"
+#let src = "{{ work }}"
+#let tag = repo + "/tree/{{ c.run.tag }}"
+#let out(url, body) = text(fill: blue, weight: 600, link(url, body))
+#let num(body, size: 9pt) = text(font: mono, size: size, body)
+#let small(body) = text(size: 9.3pt, fill: toned, body)
+#let eyebrow(s) = text(font: mono, size: 8.8pt, weight: 600, fill: blue, tracking: .08em, s)
+#let title(s) = heading(level:1, s)
+#let sub(s) = heading(level:2, s)
+#show heading.where(level:1): it => block(above: 11pt, below: 15pt)[#text(font: serif, weight: 600, size: 24pt, it.body)]
+#show heading.where(level:2): it => block(above: 17pt, below: 8pt)[#text(font: serif, weight: 600, size: 15pt, it.body)]
+#let strip(body) = block(width: 100%, fill: warm, inset: (x: 12pt, y: 10pt), radius: 5pt, above: 10pt, below: 10pt, body)
+#let ref(id) = link("{{ cite }}#" + lower(id), text(size: 8.6pt, fill: blue, weight: 600, id))
+#let tab(col, headers, rows, pad: 5pt, size: 9pt, emphasis: -1, names: 1) = {
+  set text(size: size, font: mono)
+  set par(leading: 2pt)
+  table(
+    columns: col,
+    align: (x, y) => (if x < names { left } else { right }) + horizon,
+    inset: (x: 4pt, y: pad),
+    stroke: none,
+    fill: (x, y) => if y == 0 { ink } else if y == emphasis { tint } else if calc.odd(y) { warm },
+    table.header(..headers.map(v => text(font: "Inter", size: size, weight: 600, fill: white, v))),
+    ..rows,
+  )
+}
+#set document(title: "Hindcast — How much can {{ a.last-a.first }} years tell us about a {{ h }}-year money plan?", author: "smb17118-ctrl", date: none)
+#set page(paper: "a4", margin: (x: 48pt, top: 58pt, bottom: 55pt), header: [
+  #grid(columns: (1fr, auto), align: (left + horizon, right + horizon), mark, eyebrow[RESEARCH NOTE  /  {{ c.run.finished[:10] }}])
+  #v(2pt)
+  #line(length: 100%, stroke: .65pt + rule)
+], footer: [
+  #line(length: 100%, stroke: .65pt + rule)
+  #v(2pt)
+  #text(size: 8.2pt, fill: toned)[Educational use. No advice, recommendation or promise.]
+  #h(1fr) #num[{{ c.hash[:12] }}  /  #context counter(page).display("1 / 1", both: true)]
+])
+#set text(font: "Inter", size: 11.2pt, fill: ink, lang: "en", hyphenate: false)
+#set par(leading: 6pt, spacing: 10pt, justify: false)
+#show strong: set text(weight: 600)
+#show link: set text(fill: blue)
+
+#eyebrow[PLANNING PROBABILITIES  /  INTERNATIONAL EVIDENCE]
+#[
+  #show heading.where(level:1): it => block(above: 11pt, below: 9pt)[
+    #set par(leading: 8pt)
+    #text(font: serif, size: 33pt, weight: 600, it.body)
+  ]
+  #title[How much can {{ a.last-a.first }} years tell us \ about a {{ h }}-year money plan?]
+]
+#text(size: 13pt, fill: toned)[A blind, walk-forward audit across {{ a.source_countries }} economies, with usable returns in {{ yrs.countries }}.]
+#sub[Abstract]
+A calculator reports a high chance of success. Would plans with similar forecasts have worked that often? We reconstruct forecasts using each year's prior history, withhold unfinished outcomes from learning, then score {{ number(a.questions) }} overlapping questions. In the {{ h }}-year domestic Monte Carlo band of 90% and above, plans worked about *{{ (100*high.observed)|round|int }} times in 100*. The mean forecast was {{ pc(high.forecast) }}. Across {{ high.q }} groups of start dates the observed rate ranged from {{ pc(high.range[0]) }} to {{ pc(high.range[1]) }}.
+
+#image("figures/track-record.svg", width: 100%, alt: "Observed success by group for {{ number(high.n) }} high domestic forecasts over {{ h }} years. {% for row in high.periods|reverse %}{{ row.first }}–{{ row.last }}, {{ pc(row.observed) }}. {% endfor %}")
+#small[Figure 1. The {{ number(high.n) }} questions span {{ number(high.pairs) }} country–origin pairs. Each pair gets equal weight within a sample. Mixes of countries and plans change across rows. Neighboring groups share outcome years.]
+
+#sub[What earned a place in the calculator?]
+In the focal {{ focus.horizon }}-year test, the {{ focus.sentence }} The mean difference in squared probability error (Brier loss) was #num[{{ signal(focus.mean) }}], with descriptive limits #num[{{ signal(focus.interval[0]) }}] to #num[{{ signal(focus.interval[1]) }}]. {% if grid["C3-10"].mean < 0 and grid["C3-20"].mean < 0 and grid["C3-30"].mean < 0 %}The gated correction increased estimated error at every horizon. All three comparisons were inconclusive.{% else %}The table on the results page reports every gated comparison.{% endif %} {% if not c.latest.save.gate and not c.latest.spend.gate %}Both gates closed at the {{ a.last }} cutoff. The calculator uses the world bootstrap for both plans.{% endif %}
+
+#v(1fr)
+#strip[*Scope.* These are historical comparisons of methods. They cannot pin down the chance of success for one person today. The full test table is on page 5.]
+#out(site)[Open the calculator] #h(15pt) #out(tag)[Read the frozen protocol] #h(15pt) #out(repo)[Inspect the code and data]
+#pagebreak()
+
+#eyebrow[01  /  QUESTION, PRIOR WORK AND DATA]
+#title[Which histories get a vote?]
+Two questions can sound alike. In what fraction of recorded windows did a spending rule work? And when a forecasting method assigned a given probability, what happened next? The first question fixes the plan and replays history. The second fixes the information available to the method before each window. A replay fraction cannot answer both.
+
+#sub[What prior work established]
+Historical spending studies tested fixed withdrawal rules on past return sequences (#ref("Bengen"), #ref("Trinity")). International evidence challenges reliance on the US experience alone (#ref("Pfau"), #ref("ACO"), #ref("ACOS")). Tharp and Fitzpatrick already used Brier scores to compare US retirement simulations (#ref("TF")). We extend the question across countries, include saving and spending, and put a predeclared test of a learned correction beside a calculator's answer. We evaluate algorithms reconstructed here. We have no archive of commercial forecasts.
+
+#sub[The information set]
+We use the Jordà–Schularick–Taylor Macrohistory Database, release {{ c.protocol.panel }} (#ref("JST17"), #ref("JST19"), #ref("R6")). Its {{ number(a.observations) }} country-years cover {{ a.first }}–{{ a.last }}. Annual domestic stock and government bond total returns are in local currency. Multiply each nominal gross return by last year's price index divided by this year's. Require both assets and consecutive positive price levels. This leaves {{ number(a.investable) }} investable rows. {{ a.excluded_countries|join(" and ") }} lack paired returns. We keep extreme losses and the provider's {{ a.flags.eq_tr_interp }} flagged equity return estimates in the main test.
+
+#tab((auto,auto,1fr,1fr,auto,auto), ([Years],[Countries],[Forecast dates],[Outcome years],[Pairs],[Questions]), (
+{% for term,row in a.eligible.items() %}
+  [{{ term }}],[{{ row.countries }}],[{{ row.first }}–{{ row.last }}],[{{ row.first_outcome }}–{{ row.last_outcome }}],[{{ number(row.pairs) }}],[{{ number(row.questions) }}],
+{% endfor %}
+))
+#small[Table 1. A pair is one country at one forecast date within a horizon. A question also specifies a plan. Different horizons can use the same pair. The underlying history ends in {{ a.last }}.]
+
+#sub[One decision date at a time]
+At the close of year #emph[t], require at least 20 investable years each for the country and the US, and 200 pooled country-years. We issue a forecast before checking the future. We score it only after every year in its full term is observed, even for a plan that ran out earlier. A missing year can remove many windows around wars or other disruptions.
+
+#strip[*Information boundary.* At the end of {{ yrs.first }}, a {{ h }}-year forecast covers {{ yrs.first_outcome }}–{{ yrs.first+h }}. Its label first becomes available at the close of {{ yrs.first+h }}. The {{ yrs.first+1 }} forecast shares {{ h-1 }} outcome years with it. The forecast for {{ yrs.first+1 }} cannot learn from that unfinished plan.]
+#v(5pt)
+#let yearsRow(first, second) = grid(columns:(78pt,1fr,91pt), align:(left+horizon,left+horizon,right+horizon),
+  num[Start #first], grid(columns: (1fr,) * {{ h+1 }}, gutter:1pt, ..range({{ h+1 }}).map(i =>
+    rect(width:100%,height:9pt,fill: if i==second { white } else if i == 0 or i=={{ h }} { toned } else { blue }))),
+  num[Ends #(first + {{ h }})])
+#yearsRow({{ yrs.first }}, {{ h }})
+#v(3pt)
+#yearsRow({{ yrs.first+1 }}, 0)
+#small[One square per year. The central {{ h-1 }} blue years enter both tests. Only one year changes at each end.]
+
+#v(1fr)
+#small[Source files were cross-checked in spreadsheet and Stata formats for support. These are revised series. Their earlier values can reflect information assembled later. We cannot reconstruct historical publication delays.]
+#pagebreak()
+
+#eyebrow[02  /  METHOD]
+#title[Fit today. Wait for the outcome.]
+#sub[Plans and cash flows]
+We test {{ a.eligible.values()|sum(attribute="families") }} rules. A spend-down plan starts with one unit and withdraws 3, 4, 5 or 6 percent of that initial amount at the start of each year for 20 or 30 years. Success means funding every withdrawal, allowing exact final depletion. A saver pays in one unit at each year's start for 10, 20 or 30 years. The goal equals the sum of those deposits compounded at a benchmark real rate of 0, 2 or 4 percent for their remaining terms. We charge no second fee on that goal.
+
+Each year we rebalance after the cash flow to 30, 60 or 90 percent in stocks, with the rest in domestic bonds. Multiply the balance by the weighted gross real return and by 0.998. That is one annual fee of 0.2 percent. We omit taxes and trading frictions.
+
+#sub[Comparators]
+#tab((68pt,1fr), ([Key],[Rule at the forecast date]), (
+  [CLIM], [#text(font:"Inter")[For the same rule, add one to prior successes and two to the resolved count. Divide.]],
+  [TMC], [#text(font:"Inter")[Draw independent pairs of log returns from a fitted domestic Gaussian law.]],
+  [USMC], [#text(font:"Inter")[Fit that Gaussian on US returns and apply it to every country.]],
+  [POOL], [#text(font:"Inter")[Fit the same Gaussian on pooled returns to help separate the changes in C1.]],
+  [WB], [#text(font:"Inter")[Start at a uniform investable country-year. Continue in-country with probability 0.8 when possible. Otherwise restart. Gaps and sample ends shorten blocks.]],
+  [HMM], [#text(font:"Inter")[Fit two pooled Gaussian regimes every fifth year. Filter the country's state to the origin, reset at gaps and transition before forecasting.]],
+), names: 2, size: 9.4pt, pad: 5.5pt)
+#small[Table 2. Each historical simulator shares {{ number(c.protocol.paths) }} paired asset paths across plans at an origin. Divide hits plus 0.5 by paths plus one. WB adapts block resampling (#ref("PR")). HMM allows changing regimes (#ref("Hamilton")).]
+
+#sub[Learning with a label embargo]
+Only earlier questions that have fully resolved enter training. Reweight within every sample so each country–origin pair counts once. Fit by plan type after 300 questions with both outcomes. Keep the original WB forecasts and feature values. Until then use WB.
+
+*RECAL* refits an intercept and slope on WB log odds. *TILT* keeps those log odds as an offset and adds four slopes. Features are log dividend yield, log gross long yield less trailing log inflation, that inflation and trailing real stock log returns. We average over five years for inflation and ten for stocks. Standardize through each date, clip at three standard deviations and replace missing scores with zero. Ridge strength is {{ d.k }} times the fitted count for TILT.
+
+*HINDCAST* admits TILT only if it beat WB on at least 300 resolved forecasts made with a fitted TILT. Ties close the gate. *GBM* fits boosted trees every fifth year using the same features plus plan terms and WB log odds, with no early stopping. The #out(tag)[registration] fixes all tuning choices.
+
+#strip[*What a slope changes.* If WB gives probability p and z is the vector of standardized features, TILT sets log odds to #num[log(p / (1 − p)) + z′γ]. There is no free intercept. Setting each feature to zero leaves the WB probability unchanged, even with an open gate.]
+#pagebreak()
+
+#eyebrow[03  /  DESIGN STUDY]
+#title[How hard is the test to pass?]
+We tested the design on artificial histories before scoring real plans. Each world has {{ a.source_countries }} countries and the same calendar length as the release. IID draws independent years and countries. GLOBAL shares half the innovation variance across countries. REGIME adds persistent local and global disasters. In PRED a persistent state predicts returns. The other worlds supply a noise predictor.
+
+#sub[S1. Coverage with a simulated oracle]
+In {{ special.worlds }} histories each for IID and GLOBAL we checked a calibration gap and a Brier difference between probabilities shifted by ±0.5 on the log-odds scale. The oracle used 200,000 paths. An independent two-million-path reference approximated each true probability. The gap target is truth less the oracle. The shifted target is the difference of squared distances from truth. Neither target has to vanish.
+
+#tab((1.45fr,.75fr,1fr,1fr,1.12fr,1.12fr), ([Outcome],[Years],[IID group],[IID naive],[Global group],[Global naive]), (
+{% for stat,label in [("gap","Calibration"),("shift","Shifted Brier")] %}
+{% for key in a.eligible %}
+{% set iid=d.S1.IID[stat~"-"~key] %}{% set shared=d.S1.GLOBAL[stat~"-"~key] %}
+  [{{ label }}],[{{ key }}],[{{ pc(iid.t95) }}],[{{ pc(iid.naive95) }}],[{{ pc(shared.t95) }}],[{{ pc(shared.naive95) }}],
+{% endfor %}
+{% endfor %}
+),emphasis: 3)
+#small[Table 3. Share of intervals containing the target at a nominal 95%. For the highlighted shared-shock gap the Monte Carlo standard errors were {{ "%.1f"|format(special.t95_se*100) }} and {{ "%.1f"|format(special.naive95_se*100) }} percentage points. Reference probabilities also have simulation error. The lowest GLOBAL group result was {{ pc(d.S1.GLOBAL.values()|map(attribute="t95")|min) }}. The rule to use 99% limits below 88% coverage {% if d.level == 0.99 %}fired{% else %}did not fire{% endif %}.]
+
+#sub[S2 and S3. Does the correction learn a real signal?]
+#tab((1.3fr,1fr,1fr,1fr,1fr,1fr), ([World],[WB loss],[RECAL Δ],[TILT Δ],[Gated Δ],[SD of Δ]), (
+{% for w in ["IID","GLOBAL","REGIME","PRED"] %}
+{% set sim=d.S2_S3[w] %}
+  [{{ w }}],[{{ dec(sim.WB.brier) }}],[{{ signal(sim.RECAL.change) }}],[{{ signal(sim.TILT.change) }}],[{{ "%+.5f"|format(sim.HINDCAST.change) }}],[{{ "%.5f"|format(sim.HINDCAST.change_sd) }}],
+{% endfor %}
+),emphasis: 4)
+#small[Table 4. Each row averages {{ d.worlds_per_type }} independently generated worlds with the whole fitting and gating procedure. Here Δ is pooled loss minus WB. Negative favors the adjustment. SD describes the gated difference across worlds.]
+
+Using only synthetic results, we kept the registered penalty of {{ d.k }} under a harm threshold of 0.001 in IID or REGIME. Under PRED, the average gated change was #num[{{ signal(d.S2_S3.PRED.HINDCAST.change) }}]. Even in this favorable setting C3 at {{ focus.horizon }} years met the full directional rule in only {{ (d.diagnostics.PRED["C3-20"].supported*d.worlds_per_type)|round|int }} of {{ d.worlds_per_type }} worlds.
+
+#strip[*Why a simple bootstrap can mislead.* The naive {{ h }}-year calibration interval captured the target in {{ pc(d.S1.IID["gap-30"].naive95) }} of IID worlds and {{ pc(special.naive95) }} of GLOBAL worlds. A common shock leaves less information than a count of countries suggests.]
+#v(1fr)
+#small[The #out(src+"results/design_study/summary.json")[simulation tables] also report sign stability, dispersion and inclusion of a leave-one-world-out mean. These are noisy diagnostics. Oracle coverage cannot validate the learned contrasts.]
+#pagebreak()
+
+#eyebrow[04  /  PRE-REGISTRATION AND RESULTS]
+#title[All planned comparisons]
+An independent dummy target let the pipeline run without revealing real outcomes. We locked code, inputs, tests, seeds and decision language under #out(tag)[{{ c.run.tag }}] before the first historical scoring run. This protects the sequence of decisions. Familiarity with economic history and revised records prevents absolute blindness.
+
+#sub[How to read the verdict grid]
+Brier loss is the squared difference between probability and outcome (#ref("Brier"), #ref("GR")). We subtract the second loss from the first on identical questions. *Positive favors the second method.* C1 compares domestic simulation with world blocks. C2 tests the US fit abroad. C3 and C4 start only once TILT was fitted at issuance and include periods with a closed gate.
+
+#tab((auto,1.4fr,auto,auto,1fr,1.9fr,auto), ([Test],[First − second],[N],[q],[Mean],[Group limits],[Verdict]), (
+{% for key,row in grid.items() %}
+  [{{ key }}],[{{ row.first }} − {{ row.second }}],[{{ number(row.n) }}],[{{ row.q }}],[{{ signal(row.mean) }}],[{{ bounds(row.interval) }}],[#text(font:"Inter", weight: {% if row.verdict=="Supported" %}700{% else %}400{% endif %})[{{ row.verdict }}]],
+{% endfor %}
+),pad: 5pt, size: 8.8pt, names: 2, emphasis: 2)
+#small[Table 5. N counts questions, q counts calendar groups. The suffix gives years. The shaded {{ focus.horizon }}-year C1 was focal. The other {{ grid|length-1 }} comparisons were secondary. We make no adjustment for multiple comparisons and no claim of general superiority.]
+
+#sub[Why so few groups?]
+Group forecast dates backward in horizon-length blocks. Merge a first fragment shorter than one third of a horizon. Give each group mean equal weight. We show a {{ "%.0f%%"|format(100*d.level) }} t reference interval using q − 1 degrees of freedom. Overlap at boundaries, shared shocks and common training histories can violate independence (#ref("IM")). We use this interval descriptively.
+
+A supported direction requires at least three groups, a strictly positive interval and positive means at every offset when starts are spaced one horizon apart. A strictly negative mirror result is contradicted. Otherwise the result is inconclusive, or untestable with too few groups. Even spaced starts share fitted histories.
+
+#strip[*Focal check.* The {{ focus.q }} group means ranged from #num[{{ signal(focus.groups|min) }}] to #num[{{ signal(focus.groups|max) }}]. The {{ focus.phases|length }} spaced-start means ranged from #num[{{ signal(focus.phases|min) }}] to #num[{{ signal(focus.phases|max) }}]. A naive resampling of countries and ten-year blocks returned #num[{{ bounds(focus.naive) }}]. It ignores boundary dependence and need not always be narrower.]
+#pagebreak()
+
+#eyebrow[05  /  DESCRIPTIVE RESULTS]
+#title[Where forecasts miss]
+For a calibrated forecast, plans assigned the same probability work at about that frequency. At {{ h }} years, variation between groups of start dates makes a pooled average easy to overread.
+
+#image("figures/reliability.svg", width:100%, alt:"Calibration diagrams for {{ h }}-year plans with group ranges. Mean forecasts run horizontally and observed successes vertically. Points below the diagonal indicate overprediction.")
+#small[Figure 2. Each dot compares a band's mean forecast (horizontal) with observed success (vertical). Whiskers span group frequencies. The diagonal marks agreement. We require 100 questions and two groups per band. For 90% and above each retained group needs 30 forecasts. Both plan types enter here. The receipt separates them.]
+{% set selftest=detail.bands|selectattr("h","eq",h)|selectattr("method","eq","HINDCAST")|selectattr("band","eq",9)|first %}
+{% if selftest.supported %}
+
+*Hindcast's own high band.* For {{ number(selftest.n) }} questions the mean quote was {{ pc(selftest.forecast) }} and the observed rate was {{ pc(selftest.observed) }}. The {{ selftest.q }} qualifying groups span {{ selftest.periods|map(attribute="first")|min }}–{{ selftest.periods|map(attribute="last")|max }} starts ({{ pc(selftest.range[0]) }} to {{ pc(selftest.range[1]) }}). This is a different sample from Figure 1 and cannot be used to rank the methods.
+{% endif %}
+
+#sub[The ranking depends on what is averaged]
+#tab((1.45fr,1fr,1fr,1fr,1fr,1fr,1fr),([Method],[Brier],[Skill %],[Log loss],[US],[Non-US],[Fitted]), (
+{% for key in ["CLIM","TMC","USMC","POOL","WB","HMM","RECAL","TILT","HINDCAST","GBM"] %}
+{% set v=scores.all[key] %}
+[{{ key }}],[{{ "%.5f"|format(v.brier) }}],[{{ "%+.3f"|format(v.skill*100) }}],[{{ dec(v.log_loss) }}],[{{ dec(scores.US[key].brier) }}],[{{ dec(scores.abroad[key].brier) }}],[{{ dec(scores.post[key].brier) }}],
+{% endfor %}
+),size:8.6pt,pad:3.8pt,emphasis:5)
+#small[Table 6. Pooled pair weights, all horizons. Skill is one minus loss relative to CLIM. Log loss clips probabilities to 0.005–0.995. Last columns give Brier loss at home in the US ({{ number(scores.US.WB.n) }} questions), abroad ({{ number(scores.abroad.WB.n) }}) and after TILT becomes available ({{ number(scores.post.WB.n) }}). Table 5 instead averages calendar groups within horizons.]
+
+At {{ h }} years, WB's pooled loss was {{ dec(detail.plans["save-"~h].WB.brier) }} for saving and {{ dec(detail.plans["spend-"~h].WB.brier) }} for spending. CLIM scored {{ dec(detail.plans["save-"~h].CLIM.brier) }} and {{ dec(detail.plans["spend-"~h].CLIM.brier) }} respectively. {% if (scores.all.WB.skill|abs) < 0.001 %}Across all questions, WB and base rates nearly tied. {% endif %}Pooling, the distribution and persistence all change in C1. POOL helps isolate one change, but the test cannot identify which change mattered.
+
+{% set wb=scores.all.WB %}
+#strip[*Brier components.* With ten bands, WB has reliability loss {{ dec(wb.reliability) }} minus resolution {{ dec(wb.resolution) }} plus uncertainty {{ dec(wb.uncertainty) }} (#ref("Murphy")). This gives {{ dec(wb.binned) }} after binning. The continuous score adds a residual of {{ signal(wb.residual) }} because forecasts vary within bands.]
+#pagebreak()
+
+#eyebrow[06  /  DIAGNOSTICS]
+#title[Countries, timing and the gate]
+#grid(columns:(1fr,1fr), gutter:10pt,
+  image("figures/geography.svg", width:100%, alt:"Domestic {{ h }}-year Brier loss by country and group. Dashes denote missing histories. A full text table is available in the Evidence page."),
+  image("figures/coefficients.svg",width:100%,alt:"Four coefficient paths per plan type, with activation bars. {% for kind in ['spend','save'] %}{{ kind }}, {{ detail.coefficients|selectattr('kind','eq',kind)|selectattr('gate')|list|length }} open years. {% endfor %}"),
+)
+#small[Figure 3. Left, {{ h }}-year TMC. Darker cells mean larger error. Coverage and case mix vary. Right, fitted slopes run left to right over {{ yrs.first }}–{{ a.last }} with zero centered. Blue strips mark years admitted by the gate. See #out(site+"#/evidence")[Evidence] for counts and the #out(src+"results/confirmatory/detail.json")[annual series] for exact paths.]
+
+By {{ a.last }}, the gate had {{ number(c.latest.save.eligible) }} earlier resolved fitted savings predictions and {{ number(c.latest.spend.eligible) }} for spending. TILT minus WB loss was #num[{{ signal(c.latest.save.delta) }}] and #num[{{ signal(c.latest.spend.delta) }}] respectively. {% if not c.latest.spend.gate and not c.latest.save.gate %}Both were positive, so neither correction entered the current release.{% endif %} A gate can admit a correction just as its advantage fades.
+
+#sub[Savings ranges cost width]
+We start with WB's 10th and 90th percentiles of log final wealth relative to deposits. After 100 earlier resolutions per horizon, expand both ends by a nonnegative order statistic of prior misses. Count each asset mix once per country, date and horizon, irrespective of goal. The idea draws on quantile calibration (#ref("RPC"), #ref("BCRT")). Dependence precludes a coverage guarantee.
+
+#tab((auto,1fr,1fr,1fr,1.8fr,1.6fr),([Years],[Paths],[Raw],[Adjusted],[Group span],[Log widths]),(
+{% for term,v in detail.ranges.items() %}
+  [{{ term }}],[{{ number(v.adjusted.n) }}],[{{ pc(v.raw.coverage) }}],[{{ pc(v.adjusted.coverage) }}],[{{ pc(v.adjusted.coverage_range[0]) }}–{{ pc(v.adjusted.coverage_range[1]) }}],[{{ "%.2f"|format(v.raw.width) }} to {{ "%.2f"|format(v.adjusted.width) }}],
+{% endfor %}
+),size:8.8pt,pad:4pt)
+#small[Table 7. Empirical coverage of an 80% range on identical windows. The span uses adjusted rates. Log widths are means. The adjusted {{ a.eligible["10"].h }}-year average masks a group as low as {{ pc(detail.ranges["10"].adjusted.coverage_range[0]) }}.]
+
+#strip[*How a range widens.* Record the larger of lower minus actual and actual minus upper, on a log scale. Among n earlier observations take the value at rank #num[ceil(0.8 × (n + 1))]. If that value is negative, use zero. For an untested horizon the calculator shows a raw range without transferring this adjustment.]
+#pagebreak()
+
+#eyebrow[07  /  SENSITIVITY AND RESPONSIBLE USE]
+#title[What could change the answer?]
+#sub[Robustness]
+We changed one assumption at a time and reran the relevant procedures. The table compares {{ focus.horizon }}-year Brier differences on the same terms as the main grid. Each run forms its own eligible sample. None changed the registered procedure.
+
+#tab((1.95fr,1.1fr,1fr,1fr,1fr,1fr),([Change],[All N],[C1],[C2],[C3],[C4]),(
+{% set keys=["C1-20","C2-20","C3-20","C4-20"] %}
+[Primary],[{{ number(a.questions) }}],{% for key in keys %}[{{ signal(grid[key].mean) }}],{% endfor %}
+
+{% for name,label in [("fee0","No fee"),("fee1","1% fee"),("block3","3-year blocks"),("block10","10-year blocks"),("paths2000","2,000 paths"),("paths8000","8,000 paths"),("unflagged","Remove flags"),("fill_zero","Zero fill"),("fill_tail","Tail fill")] %}
+{% set v=c.robustness[name] %}
+[{{ label }}],[{{ number(v.n) }}],{% for key in keys %}[{{ signal(v.effects[key]) }}],{% endfor %}
+
+{% endfor %}
+),size:8.8pt,pad:4pt,emphasis:1)
+#small[Table 8. All N counts questions across horizons before comparison restrictions. Blocks have nominal mean lengths. Flag removal masks flagged equity returns and yields. Fills apply only to interior gaps. Tail fill uses a pooled, asset-specific fifth percentile from earlier years. See #out(src+"results/confirmatory/robustness.json")[all horizons].]
+
+C1 ranged from #num[{{ signal(c.sensitivity.min) }}] to #num[{{ signal(c.sensitivity.max) }}] in these {{ c.sensitivity.n }} variants. In a separate check, a three-state regime model scored {{ dec(c.robustness.states3.brier.HMM) }} over {{ number(c.robustness.states3.n) }} questions. The two-state model scored {{ dec(scores.all.HMM.brier) }} and domestic Monte Carlo scored {{ dec(scores.all.TMC.brier) }}. These are descriptive comparisons on related histories.
+
+#sub[Limitations]
+The {{ a.source_countries }} economies are rich today, a survivor sample. Missing histories can coincide with catastrophes. Filling gaps cannot restore vanished markets. We use annual domestic stocks and bonds, with no international diversification, other assets or taxes. One fee and fixed rules replace costs and responses that vary across households. The data end in {{ a.last }} and permit non-commercial use only.
+
+The longest C1 has {{ grid["C1-30"].q }} overlapping origin groups. Calibration changes across eras. Some synthetic intervals covered less often than their nominal level. A household cannot infer a precise future probability from this record. Custom plans can fall outside the tested grid.
+
+#sub[Who could be harmed?]
+A person might overspend after seeing high odds. The receipt shows the range across eras and withholds thin estimates. A low number might discourage saving. The wall shows contrasting histories and lets users inspect assumptions. A seller might present a result as advice. Notices and costs travel with the receipt. These measures cannot prevent selective quotation.
+
+#v(1fr)
+#small[See #out(site+"#/limits")[Limits] for examples. A browser scenario holds the recorded market information fixed at {{ a.last }}. Changing the inputs cannot turn that date into a reading of current conditions.]
+#pagebreak()
+
+#eyebrow[08  /  REPRODUCIBILITY AND SOURCES]
+#title[How to check this work]
+#sub[Reproducibility statement]
+Clone the #out(repo)[repository], run #num[uv sync], then #num("uv run hindcast reproduce --quick"). Omit the flag to rerun the entire design study. Each replay uses the bundled input and compares against the preserved results. The #out(src+"results/run_manifest.json")[manifest] records {{ c.run.unblindings }} initial scoring run. The #out(src+"registry/README.md")[registry] holds {{ c.forward|length }} unscored scenarios reconstructed at {{ a.last }} and published in {{ c.run.finished[:4] }}. Their first years had already elapsed at publication. Later revisions to history can affect future evaluation.
+
+#strip[
+  #set par(leading: 4pt, spacing: 5pt)
+  #num[Python {{ c.pre.versions.Python }}  /  seed {{ c.pre.seed }}  /  {{ c.run.tag }}  /  {{ c.run.freeze_commit[:12] }}] \
+  #num(size: 8.4pt)[Input    {{ c.run.data_sha256 }}] \
+  #num(size: 8.4pt)[Results  {{ c.hash }}]
+]
+#sub[AI assistance]
+The supplied design materials were AI-assisted. OpenAI Codex implemented and tested the study and site, and drafted the text with substantial AI assistance. No language model supplies probability estimates. This process gives no independent certification of the analysis.
+
+#sub[References]
+#small[Select a title for its source. The #out("{{ cite }}")[verification log] lists publication details, uses and access dates. Data and adaptations are CC BY-NC-SA 4.0. Original text and figures are CC BY 4.0 subject to those data rights.]
+#v(6pt)
+#block[
+  #set text(size: 9.05pt)
+  #set par(leading: 3.25pt, spacing: 5pt)
+{% for id,authors,year,article,venue,url,use in refs[:17] %}
+  #grid(columns: (49pt,1fr), align:left, num(size:8pt)[{{ id }}], [{{ authors }} ({{ year }}). #link("{{ url }}")[{{ article }}]{% if article[-1] not in ".?!" %}.{% endif %}])
+  #v(4.5pt)
+{% endfor %}
+]
+// results {{ c.hash }}

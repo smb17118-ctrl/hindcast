@@ -1,7 +1,121 @@
 import { useState } from 'react'
+import { line } from 'd3-shape'
+import { scaleLinear } from 'd3-scale'
 import { study, count, pct, sign } from './model'
 import { DataTable } from './Charts'
-import { models, names, decimals, range, type Design, type Audit } from './audit'
+import { models, names, decimals, range, type Design, type Audit, type Decision } from './audit'
+
+function Learning({ records }: { records: Decision[] }) {
+  const [kind, pick] = useState('spend')
+  const [show, expand] = useState(false)
+  const entries = records.filter((row) => row.kind === kind)
+  const fit = entries.filter((r) => r.fitted)
+  const features = ['Dividend yield', 'Real yield', 'Inflation', 'Past stock returns']
+  const first = entries[0].year
+  const end = entries.at(-1)!.year
+  const x = scaleLinear([first, end], [37, 286])
+  const y = scaleLinear([-1, 1], [104, 12])
+  return (
+    <details className="values training" onToggle={(e) => expand(e.currentTarget.open)}>
+      <summary>Inspect annual adjustments and decisions</summary>
+      {show && (
+        <>
+          <h3>The fitted effects changed with the history.</h3>
+          <p>
+            A positive weight raises the probability when that input is above its historical mean,
+            holding the others fixed. The lines show fitted log-odds weights from {fit[0].year}{' '}
+            onward. Gaps before fitting are blank. Only years marked open in the table used the
+            adjustment.
+          </p>
+          <div className="choice-row" role="group" aria-label="Fit history by plan">
+            <button
+              className="secondary"
+              aria-pressed={kind === 'spend'}
+              onClick={() => pick('spend')}
+            >
+              Spending
+            </button>
+            <button
+              className="secondary"
+              aria-pressed={kind === 'save'}
+              onClick={() => pick('save')}
+            >
+              Saving
+            </button>
+          </div>
+          <div className="slope-plots">
+            {features.map((name, i) => {
+              const values = fit.map((r) => r.gamma[i])
+              return (
+                <figure key={name}>
+                  <figcaption>{name}</figcaption>
+                  <svg
+                    viewBox="0 0 314 133"
+                    role="img"
+                    aria-label={
+                      name +
+                      ' · weights from ' +
+                      sign(Math.min(...values), 3) +
+                      ' to ' +
+                      sign(Math.max(...values), 3)
+                    }
+                  >
+                    {[-1, 0, 1].map((v) => (
+                      <g key={v}>
+                        <line
+                          x1="37"
+                          x2="286"
+                          y1={y(v)}
+                          y2={y(v)}
+                          stroke={v === 0 ? 'var(--muted)' : 'var(--line)'}
+                        />
+                        <text x="27" y={y(v) + 5} textAnchor="end">
+                          {v}
+                        </text>
+                      </g>
+                    ))}
+                    <path
+                      d={line<Decision>()
+                        .x((r) => x(r.year))
+                        .y((r) => y(r.gamma[i]))(fit)!}
+                      fill="none"
+                      stroke="var(--blue)"
+                      strokeWidth="2.4"
+                    />
+                    <text x="37" y="125" textAnchor="middle">
+                      {first}
+                    </text>
+                    <text x="286" y="125" textAnchor="middle">
+                      {end}
+                    </text>
+                  </svg>
+                </figure>
+              )
+            })}
+          </div>
+          <p className="fine">
+            Loss difference means fitted tilt minus world bootstrap on resolved earlier predictions.
+            A negative value alone is insufficient until the gate has enough observations.
+          </p>
+          <DataTable
+            open
+            title={(kind === 'save' ? 'Saving' : 'Spending') + ' · estimates and decisions'}
+            labels={['Year', 'Gate', 'Resolved', 'Loss difference', ...features]}
+            rows={[...entries]
+              .reverse()
+              .map((r) => [
+                r.year,
+                r.gate ? 'Open' : r.fitted ? 'Closed' : 'No fit',
+                count(r.eligible),
+                r.delta === null ? '—' : sign(r.delta, 5),
+                ...r.gamma.map((b) => (r.fitted ? sign(b, 4) : '—')),
+              ])}
+          />
+        </>
+      )}
+    </details>
+  )
+}
 
 const scopes: Record<string, string> = {
   all: 'All questions',
@@ -97,6 +211,7 @@ export function Scores({ data }: { data: Audit }) {
           ]
         })}
       />
+      <Learning records={coefficients} />
       <h3>How often did savings land inside the range?</h3>
       <p>
         For the middle 80% range, the {study.high.h}-year adjusted coverage was{' '}

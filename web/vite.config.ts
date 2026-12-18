@@ -35,6 +35,23 @@ function openings() {
   )
 }
 const base = '/hindcast/'
+const article: Plugin = {
+  name: 'local-article',
+  generateBundle() {
+    this.emitFile({
+      type: 'asset',
+      fileName: 'hindcast.pdf',
+      source: readFileSync('../paper/hindcast.pdf'),
+    })
+  },
+  configureServer(server) {
+    server.middlewares.use((req, res, next) => {
+      if (req.url?.split('?')[0] !== base + 'hindcast.pdf') return next()
+      res.setHeader('Content-Type', 'application/pdf')
+      res.end(readFileSync('../paper/hindcast.pdf'))
+    })
+  },
+}
 const earlyType: Plugin = {
   name: 'preload-local-type',
   apply: 'build',
@@ -59,6 +76,7 @@ export default defineConfig(({ command }) => ({
   define: { __OPENINGS__: JSON.stringify(openings()) },
   plugins: [
     react(),
+    article,
     earlyType,
     ...(command === 'serve'
       ? [

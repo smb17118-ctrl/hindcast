@@ -271,6 +271,13 @@ function Track({ row, compact = false }: { row?: Band; compact?: boolean }) {
       <p className={compact ? 'fine' : ''}>
         {pct(row.range[0])} to {pct(row.range[1])} across {row.q} groups of starting years ·{' '}
         {count(row.n)} questions.
+        {(!compact || row.band === 9) && (
+          <>
+            {' '}
+            Qualifying groups span {Math.min(...row.periods.map((v) => v.first))}–
+            {Math.max(...row.periods.map((v) => v.last))}.
+          </>
+        )}
       </p>
     </div>
   )

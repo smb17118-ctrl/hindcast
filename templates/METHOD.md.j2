@@ -1,0 +1,112 @@
+{% set long=a.eligible["30"] %}
+{% set f=c.focal %}
+{% set own=detail.bands|selectattr("h","eq",high.h)|selectattr("method","eq","HINDCAST")|selectattr("band","eq",9)|first %}
+# How to read a Hindcast receipt
+
+When a calculator gives a plan nine chances in ten, where did that number come from? Does it describe what usually happened to plans with similar forecasts? Hindcast separates three questions that are easy to confuse.
+
+|What you see|Question it answers|What it leaves out|
+|---|---|---|
+|Estimate|How frequently did this rule work in simulated histories?|Future returns, taxes and household choices.|
+|Track record|When this forecasting rule gave a probability in that band for the same kind of plan and term, how often did those plans work?|The mix of countries, costs and targets can differ from yours.|
+|History wall|How often did these exact settings work on recorded paths?|Windows can overlap and countries can share shocks.|
+
+The wall includes all complete windows, even before a method had enough history to train. The track record includes only forecasts made with enough earlier information. Neither gives the true probability for an individual household.
+
+## Follow one forecast
+
+Imagine it is the end of {{ long.first }}. A {{ high.h }}-year plan will spend a fixed fraction of its initial savings each year. Here is the order of operations.
+
+1. **Close the file at {{ long.first }}.** Only use information through that year. Require 20 usable annual observations each for the target country and the US and 200 in the pooled record. No future return or outcome is needed to issue the forecast.
+2. **Make the forecast.** Estimate the return model or base rate. A learned method can use only older plans whose entire terms are over. Keep the input values, model predictions and scale used at each original date.
+3. **Start in {{ long.first_outcome }}.** Withdraw at the start of each year, rebalance, then apply that year's real return and one 0.2% fee. Funding the last withdrawal exactly counts. The saving rule contributes at each year's start instead and checks the final balance against its goal.
+4. **Wait until {{ long.first+high.h }}.** Even if the account emptied earlier, no learner sees this outcome before then. The main score also requires every return along the path. A missing year removes the window, including early failures.
+5. **Compare the quote with reality.** Record 1 if the rule worked and 0 otherwise. Square the difference between this value and the probability. This is Brier loss. A confident miss costs much more than a slight one. Every comparison uses the same questions for both methods.
+
+The next forecast would start only a year later. It would share **{{ high.h-1 }} of {{ high.h }}** return years with this one. It cannot learn from this unfinished plan. The [time machine]({{ c.site }}#/method) lets you choose a real country and forecast date before revealing what followed.
+
+## Where the histories come from
+
+The [Jordà–Schularick–Taylor panel](../data/LICENSE-DATA.md) covers {{ a.source_countries }} economies in {{ a.first }}–{{ a.last }}. Only {{ long.countries }} supply usable returns. Canada and Ireland have no paired series. We use domestic stocks and government bonds in local currency. Each year's nominal growth factor is divided by the change in the price index. This preserves extreme losses. We retain {{ a.flags.eq_tr_interp }} flagged equity values in the primary test and remove flagged estimates in a separate run.
+
+|Term|Eligible forecast dates|Country and year pairs|Plan settings|Questions|
+|---|---|---:|---:|---:|
+{% for term,r in a.eligible.items() %}
+|{{ term }} years|{{ r.first }}–{{ r.last }}|{{ "{:,}".format(r.pairs) }}|{{ r.families }}|{{ "{:,}".format(r.questions) }}|
+{% endfor %}
+
+The {{ "{:,}".format(a.questions) }} questions cover {{ a.eligible.values()|sum(attribute="families") }} settings. Spending uses 3%, 4%, 5% or 6% of the initial amount for 20 or 30 years. Saving uses a target built by compounding fixed contributions at a benchmark of 0%, 2% or 4% for 10, 20 or 30 years. Both use 30%, 60% or 90% domestic stocks. We omit taxes and trading frictions. The target grows only for the years each deposit is present. It has no second fee.
+
+## How the methods differ
+
+- **CLIM** counts successes for the same rule across all earlier resolved histories. It starts with one hypothetical success and one failure.
+- **TMC** fits a bell curve to each country's paired stock and bond log returns. Each year is independent of the last. **USMC** uses the US fit everywhere, including as the calculator's textbook comparison. **POOL** fits one bell curve to all countries.
+- **WB** draws a country and year uniformly from usable rows. It continues to the next year of that same country four times in five when possible. Otherwise it jumps to another usable row. It cannot jump forward across a missing year in a continuing block. Blocks can preserve some bad sequences, but a restart can also interrupt one.
+- **HMM** learns two hidden market regimes. It estimates the current state using earlier observations, resets after a gap, then transitions to the first simulated year.
+- **RECAL** lets the data change the level and spread of WB log odds. **TILT** adds four starting conditions to those odds. **GBM** learns nonlinear relationships with boosted trees. These methods wait for resolved outcomes. [All inputs and settings](../PREREGISTRATION.md) were fixed before historical scoring.
+
+The historical simulators draw {{ "{:,}".format(c.protocol.paths) }} paths per method and country-date. The interactive calculator draws 10,000 paths per simulation with a fixed seed. The exact same link repeats the estimate. A difference between simulations can reflect numerical sampling as well as a different method.
+
+## The learned adjustment has to earn its place
+
+TILT uses dividend yield, the long yield after recent inflation, recent inflation itself and past real stock returns. We standardize each input with data then available. Extreme scores stop at three standard deviations from the mean. Missing features contribute zero. A zero vector leaves the world estimate unchanged.
+
+Fit separately for saving and spending after 300 resolved questions with both outcomes. The **gate** compares WB with earlier TILT forecasts that were actually fitted when issued. It needs at least 300 such resolved forecasts and strictly less average Brier loss for TILT. Each country and date receives equal total weight within that sample. A tie keeps the adjustment off. A past advantage can disappear after the gate opens.
+
+|At the end of {{ a.last }}|Resolved fitted predictions|TILT loss minus WB|Gate|
+|---|---:|---:|---|
+{% for kind,r in c.latest.items() %}
+|{{ "Saving" if kind=="save" else "Spending" }}|{{ "{:,}".format(r.eligible) }}|{{ "%+.5f"|format(r.delta) }}|{{ "Open" if r.gate else "Closed" }}|
+{% endfor %}
+
+The receipt follows this changing historical policy. {% if not c.latest.save.gate and not c.latest.spend.gate %}The deployed version uses WB for both rules. The gate closed after training through {{ a.last }}.{% endif %} The inputs are scenarios. We do not know today's market conditions from this release.
+
+## What the comparisons can establish
+
+C1 compares domestic simulation with world blocks. C2 compares US simulation with world blocks outside the US. C3 compares WB with the gated rule after TILT became available. C4 substitutes the base rate for WB. We publish [all {{ grid|length }} comparisons](../README.md#evaluation-against-the-baselines). C1 at {{ f.horizon }} years was the main question because it includes both types of plan and has more groups than the longest term.
+
+Every country and date together get one vote within a comparison. We average the scores within groups of start dates, then average those groups equally. Groups run backward from the last start in horizon-length chunks. A first fragment shorter than one third of the term joins its neighbor. The main {{ f.horizon }}-year test has {{ f.q }} groups. The longest term has only {{ grid["C1-30"].q }} in C1 and {{ grid["C3-30"].q }} in C3.
+
+We report a {{ "%.0f%%"|format(d.level*100) }} t interval as a description of variation across groups. We also repeat the calculation using only starts spaced one whole horizon apart, once for each possible starting offset. **Supported** means a positive interval and a positive difference at every offset. **Contradicted** reverses both signs. Otherwise the result is **Inconclusive**, with fewer than three groups marked **Not testable**. These judgments describe this sample. Shared shocks, training histories, overlapping outcomes and multiple comparisons prevent a general superiority claim.
+
+For the focal test the mean loss difference was {{ "%+.5f"|format(f.mean) }}, with descriptive limits {{ "%+.5f"|format(f.interval[0]) }} and {{ "%+.5f"|format(f.interval[1]) }}. Positive favors WB. {{ f.sentence[0]|upper }}{{ f.sentence[1:] }} C1 also changes the return distribution and serial dependence, so it cannot isolate the effect of pooling. The pooled Gaussian is a separate check.
+
+## A warning about high odds
+
+In {{ "{:,}".format(high.n) }} domestic Monte Carlo forecasts of at least 90% at {{ high.h }} years, the average quote was {{ "%.1f%%"|format(high.forecast*100) }}. The observed rate was {{ "%.1f%%"|format(high.observed*100) }}. It varied from {{ "%.1f%%"|format(high.range[0]*100) }} to {{ "%.1f%%"|format(high.range[1]*100) }} across {{ high.q }} groups.
+
+{% if own.supported %}
+Hindcast's own high forecasts had a mean of {{ "%.1f%%"|format(100*own.forecast) }} with observed success of {{ "%.1f%%"|format(100*own.observed) }} across {{ "{:,}".format(own.n) }} questions. Only {{ own.q }} groups qualified, spanning {{ own.periods|map(attribute="first")|min }}–{{ own.periods|map(attribute="last")|max }} starts. Their rates ranged from {{ "%.1f%%"|format(100*own.range[0]) }} to {{ "%.1f%%"|format(100*own.range[1]) }}. The methods selected different histories for this band. Ranking them by those frequencies alone would be misleading.
+{% endif %}
+
+For a receipt, the plan type and exact term must match. A ten-point band includes its lower edge. At least 100 usable forecasts and two groups must remain. In the highest band each group needs 30 forecasts. We recompute weights within the band. These records combine many targets and stock mixes even when the exact plan is outside the grid. An unsupported horizon gets no historical adjustment or borrowed evidence.
+
+## Why the saving range widens
+
+The raw range uses the middle 80% of simulated log final balances relative to contributions. For earlier resolved paths of the same length, measure how far the outcome lies beyond either end. Use a negative miss inside the range. Sort these misses, take the value at rank 0.8 times one more than the sample size, rounded up, and replace negative values with zero. Expand both endpoints by that amount on the log scale. We require 100 earlier paths and count each stock mix once regardless of goal.
+
+|Years|Common paths|Inside raw|Inside adjusted|Adjusted across groups|
+|---|---:|---:|---:|---:|
+{% for term,r in detail.ranges.items() %}
+|{{ term }}|{{ "{:,}".format(r.adjusted.n) }}|{{ "%.1f%%"|format(r.raw.coverage*100) }}|{{ "%.1f%%"|format(r.adjusted.coverage*100) }}|{{ "%.1f%%"|format(r.adjusted.coverage_range[0]*100) }}–{{ "%.1f%%"|format(r.adjusted.coverage_range[1]*100) }}|
+{% endfor %}
+
+A wider range can catch more outcomes and still give less useful information. Neighboring returns and earlier forecast errors are related. Future coverage is unknown.
+
+## What was checked before and after scoring
+
+We simulated separate worlds with independent returns, shared shocks, disasters and a predictive state. Under shared shocks, the naive {{ high.h }}-year calibration interval covered its target in {{ "%.1f%%"|format(100*d.S1.GLOBAL["gap-30"].naive95) }} of {{ d.S1.GLOBAL["gap-30"].worlds }} histories. The group interval covered {{ "%.1f%%"|format(100*d.S1.GLOBAL["gap-30"].t95) }}. This oracle experiment does not validate intervals for learned methods. In the predictive world, the {{ f.horizon }}-year gated comparison met the directional rule in {{ (d.diagnostics.PRED["C3-20"].supported*d.worlds_per_type)|round|int }} of {{ d.worlds_per_type }} histories. A weak test can miss real signal.
+
+After the [design study](../results/design_study/summary.json), independent dummy answers exercised the historical pipeline. The [annotated tag]({{ c.repo }}/tree/{{ c.run.tag }}) fixes the procedure before historical scoring. The [first-run record](../results/run_manifest.json) and [deviations](../DEVIATIONS.md) preserve the sequence. The blind is procedural. The supplied design was AI-assisted, and OpenAI Codex substantially assisted implementation, tests and writing. AI systems already have general knowledge of financial history. Reconstructed data can contain later revisions.
+
+Different fees, block lengths, simulation sizes and gap treatments are [sensitivity checks](../results/confirmatory/robustness.json). They did not select a new model. The [registry](../registry/) preserves {{ c.forward|length }} forecasts reconstructed for {{ a.last }} after those windows had begun. No live track record is implied.
+
+## Risks and further reading
+
+A high number could encourage overspending, a low one could discourage saving, and a seller could omit the context. We place the history and its limits next to the estimate, expose individual paths and include a notice in the receipt. No interface can remove these risks. The sample comprises economies rich today. It omits some catastrophic periods, other assets, international diversification, variable costs and real responses to changing circumstances.
+
+[Research paper](../paper/hindcast.pdf) · [Checked sources](../paper/references_checked.md) · [Detailed results]({{ c.site }}#/evidence) · [Limits]({{ c.site }}#/limits)
+
+Educational tool. Not advice, not a recommendation, not a promise. Data and derivatives under CC BY-NC-SA 4.0 for non-commercial use.
+
+<!-- results {{ c.hash }} -->

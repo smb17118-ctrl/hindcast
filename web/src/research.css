@@ -793,3 +793,42 @@ button:disabled {
     padding-left: 4px;
   }
 }
+.counterexample {
+  margin-top: 26px;
+  padding: 22px 24px 14px;
+  background: var(--paper);
+  border-left: 4px solid var(--orange);
+  border-radius: 0 10px 10px 0;
+}
+.counterexample h3:first-child {
+  margin-top: 0;
+}
+.slope-plots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 16px;
+}
+.slope-plots figure {
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.slope-plots svg {
+  width: 100%;
+  font: 15px var(--mono);
+  fill: var(--muted);
+}
+.slope-plots figure figcaption {
+  padding: 6px 12px;
+  color: var(--ink);
+  font:
+    600 16px Inter,
+    sans-serif;
+}
+.training button[aria-pressed='true'] {
+  color: var(--white);
+  background: var(--blue);
+}
+.training .scroll {
+  max-height: 400px;
+}

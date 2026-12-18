@@ -65,7 +65,7 @@ export function DataTable({
   )
 }
 
-export function High() {
+export function High({ other }: { other?: Band }) {
   const band = study.high
   const groups = [...band.periods].reverse()
   return (
@@ -146,6 +146,37 @@ export function High() {
           sign(r.gap_pp),
         ])}
       />
+      {other?.supported && (
+        <aside className="counterexample">
+          <h3>What about Hindcast’s own high forecasts?</h3>
+          <p>
+            In the same {other.h}-year band, Hindcast quoted an average of{' '}
+            <b>{pct(other.forecast)}</b> across {count(other.n)} questions. Plans actually worked{' '}
+            <b>{pct(other.observed)}</b> of the time ({sign(other.gap_pp)} points).
+          </p>
+          <p>
+            Only {other.q} groups qualified, covering{' '}
+            {Math.min(...other.periods.map((r) => r.first))}–
+            {Math.max(...other.periods.map((r) => r.last))} starts. Their rates ranged from{' '}
+            {pct(other.range[0])} to {pct(other.range[1])}. Each method puts different plans in this
+            band. Comparing these rates directly would mix changes in the sample with changes in the
+            method.
+          </p>
+          <DataTable
+            title="Read Hindcast’s high-odds data"
+            labels={['Forecast years', 'Questions', 'Mean quote', 'Observed', 'Gap in points']}
+            rows={[...other.periods]
+              .reverse()
+              .map((r) => [
+                r.first + '–' + r.last,
+                count(r.n),
+                pct(r.forecast),
+                pct(r.observed),
+                sign(r.gap_pp),
+              ])}
+          />
+        </aside>
+      )}
     </section>
   )
 }

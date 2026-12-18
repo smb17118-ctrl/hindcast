@@ -1,10 +1,14 @@
 """Immutable experiment → claims ledger → public copy and machine-readable views."""
 
 import hashlib
+import subprocess
+import sys
 from pathlib import Path
 
+from .figures import figures
 from .files import encode, load
 from .guard import RESULT, replay_check
+from .publication import freshness
 from .register import CLAIMS, LANGUAGE, registration_ok, template
 
 REPO = "https://github.com/smb17118-ctrl/hindcast"
@@ -110,6 +114,7 @@ def high_chart(c):
 def public_files(c):
     yield CLAIMS, encode(c, compact=True)
     yield Path("paper/figures/track-record.svg"), high_chart(c)
+    yield from figures(c)
     yield (
         Path("registry/2020-origin.json"),
         encode({"hash": c["hash"], "license": "CC BY-NC-SA 4.0", "forecasts": c["forward"]}),
@@ -151,7 +156,7 @@ def public_files(c):
     yield Path("paper/references_checked.md"), "\n".join(body).encode()
 
 
-def render(check=False):
+def render(check=False, private=False):
     c = ledger()
     items = list(public_files(c))
     if Path("src/hindcast/site.py").is_file():
@@ -165,7 +170,16 @@ def render(check=False):
             if not check:
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(data)
-    print(f"Claims {c['hash']} · {len(items)} outputs")
+    if check:
+        changed.extend(freshness(c))
+    if private:
+        extension = Path(".agent/kit.py")
+        if not extension.is_file():
+            raise FileNotFoundError("No local publishing extension")
+        subprocess.run(
+            [sys.executable, str(extension), *(["--check"] if check else [])], check=True
+        )
+    print(f"Claims {c['hash']} · {len(items)} generated sources and data files")
     if changed:
         print("STALE" if check else "Rendered", *changed)
     return not (check and changed)

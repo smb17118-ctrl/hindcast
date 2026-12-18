@@ -75,6 +75,12 @@ export default function Pages({ limits }: { limits: boolean }) {
           <a href={study.repo}>Source code and instructions</a>
         </li>
         <li>
+          <a href={base + 'hindcast.pdf'}>Research paper (PDF)</a>
+        </li>
+        <li>
+          <a href={study.repo + '/blob/main/docs/METHOD.md'}>Plain-language method note</a>
+        </li>
+        <li>
           <a href={study.repo + '/tree/' + study.run.tag}>Frozen method and annotated release</a>
         </li>
         <li>
