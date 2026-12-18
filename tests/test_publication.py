@@ -32,3 +32,16 @@ def test_stale_receipt_image(tmp_path, monkeypatch):
     save(bad, record)
     monkeypatch.setattr(publication, "GRAPHICS", bad)
     assert "docs/calculator.png" in publication.freshness(load(CLAIMS))
+
+
+def test_identify_changed_source_bytes(tmp_path, monkeypatch):
+    bad = tmp_path / "figures.json"
+    record = load(publication.GRAPHICS)
+    source = tmp_path / "copied.svg"
+    raw = Path("brand/hindcast-icon.svg").read_bytes()
+    assert b"\r" not in raw
+    source.write_bytes(raw.replace(b"\n", b"\r\n"))
+    record["inputs"][str(source)] = record["inputs"]["brand/hindcast-icon.svg"]
+    save(bad, record)
+    monkeypatch.setattr(publication, "GRAPHICS", bad)
+    assert publication.freshness(load(CLAIMS)) == [f"{bad}: input changed: {source}"]

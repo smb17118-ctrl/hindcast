@@ -1,9 +1,9 @@
 {
   "results": "94c5fc3e123e852b7a2d2432305a3874994db997aaac4ef1610b1eecf61917d3",
   "inputs": {
-    "brand/hindcast-icon.svg": "ed06fcfc9088311886ec1dc7c24fc5abc0dd33f1c49366c20a38f050c605a380",
-    "brand/hindcast-mark-small.svg": "6362f0f102dee3fc2d561b412f5d45609a3ffb953eadb4f4c834d8e50a5259e5",
-    "brand/hindcast-mark.svg": "d967c86bc349c5ecdbd4bb56018c22fa5eb799092eca3bd4233c8ca4e11029b1",
+    "brand/hindcast-icon.svg": "11b54f6be3d2bbbc0b1342ab434030f75011b8317506dca3b42f5f0e8ed55c72",
+    "brand/hindcast-mark-small.svg": "825fec832436b6b048d6f4a1a7964f706f4f8de2ae89f8c552a63627e57459e0",
+    "brand/hindcast-mark.svg": "d39820f4671313785bf74b1613a02b3ea2c7a31dd018377744f965a9a2789b1f",
     "brand/lockup.svg": "c5df4bdbe09a2d1c8373092f6b7727ffe3a54ec7e90ab7ecc347178d8302cc5e",
     "results/claims.json": "60ad7341e74895b0dc9511ac6d5fd96192674d8cf1cf03f40dca5d14dbee4c0b",
     "web/checks/graphics.mjs": "cdecefd5836120718b3c75f51ac48a17de6b0a35c01976f58e166fe9f62b3d45",

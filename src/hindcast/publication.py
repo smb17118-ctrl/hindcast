@@ -19,12 +19,13 @@ def same(path, digest):
     return Path(path).is_file() and sha(path) == digest
 
 
-def matches(doc):
-    return all(
-        same(path, digest)
+def changed_inputs(doc):
+    return [
+        path
         for path, digest in doc["inputs"].items()
         if not (path.startswith("web/node_modules/") and not Path(path).exists())
-    )
+        and not same(path, digest)
+    ]
 
 
 def freshness(c):
@@ -35,8 +36,9 @@ def freshness(c):
             errors.append(str(path))
             continue
         record = load(path)
-        if record["results"] != c["hash"] or not matches(record):
-            errors.append(f"{path}: input changed")
+        if record["results"] != c["hash"]:
+            errors.append(f"{path}: results changed")
+        errors.extend(f"{path}: input changed: {name}" for name in changed_inputs(record))
         if path == PAPER:
             expected = {
                 "paper/hindcast.typ",
