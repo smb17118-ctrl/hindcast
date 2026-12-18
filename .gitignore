@@ -1,8 +1,7 @@
 # Local workspace
 .agent/
-HINDCAST_MASTER_PROMPT*.md
-HINDCAST_Review_KO*.md
-HINDCAST_Starter*.zip
+HINDCAST_*.md
+HINDCAST_*.zip
 
 # Local settings and credentials
 .env
