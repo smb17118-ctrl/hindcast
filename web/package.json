@@ -11,9 +11,11 @@
     "build": "tsc --noEmit && vite build && node checks/size.mjs",
     "test": "vitest run",
     "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
-    "e2e": "playwright test",
-    "lighthouse": "node checks/lighthouse.mjs",
-    "smoke": "node checks/smoke.mjs"
+    "e2e": "node checks/preview.mjs e2e",
+    "accessibility": "node checks/preview.mjs axe",
+    "lighthouse": "node checks/preview.mjs lighthouse",
+    "smoke": "node checks/preview.mjs smoke",
+    "quality": "node checks/preview.mjs quality"
   },
   "dependencies": {
     "react": "^19.2.3",

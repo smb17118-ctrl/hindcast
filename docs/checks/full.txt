@@ -1,0 +1,192 @@
+Frozen commit 9839bf39a915c2a82b996b595034791fadb97b41 | absolute tolerance 1e-06 | exact verdicts
+states3 complete (41.7 s)
+fee1 complete (53.6 s)
+fee0 complete (53.8 s)
+paths2000 complete (27.3 s)
+paths8000 complete (98.9 s)
+block3 complete (56.0 s)
+block10 complete (48.0 s)
+primary complete (116.3 s)
+fill_zero complete (47.3 s)
+fill_tail complete (46.4 s)
+unflagged complete (46.5 s)
+PASS comparisons.json
+PASS detail.json
+PASS forward.json
+PASS history.json
+PASS hmm.json
+PASS protocol.json
+PASS robustness.json
+Oracle ready, 5 workers. Synthetic outcomes only.
+S1 100 worlds
+S1 200 worlds
+S1 300 worlds
+S1 400 worlds
+S1 500 worlds
+S1 600 worlds
+S2/S3 1  IID-00  88.2 s
+S2/S3 2  IID-01  88.5 s
+S2/S3 3  PRED-00  88.9 s
+S2/S3 4  GLOBAL-00  89.5 s
+S2/S3 5  REGIME-00  89.8 s
+S2/S3 6  GLOBAL-01  157.0 s
+S2/S3 7  IID-02  157.8 s
+S2/S3 8  PRED-01  158.2 s
+S2/S3 9  GLOBAL-02  158.3 s
+S2/S3 10  REGIME-01  159.2 s
+S2/S3 11  PRED-02  225.5 s
+S2/S3 12  IID-03  226.2 s
+S2/S3 13  REGIME-02  226.5 s
+S2/S3 14  GLOBAL-03  227.7 s
+S2/S3 15  REGIME-03  228.4 s
+S2/S3 16  IID-04  288.1 s
+S2/S3 17  PRED-03  288.7 s
+S2/S3 18  REGIME-04  290.4 s
+S2/S3 19  PRED-04  290.6 s
+S2/S3 20  GLOBAL-04  291.0 s
+S2/S3 21  IID-05  349.8 s
+S2/S3 22  REGIME-05  351.1 s
+S2/S3 23  IID-06  351.4 s
+S2/S3 24  GLOBAL-05  351.8 s
+S2/S3 25  PRED-05  352.1 s
+S2/S3 26  GLOBAL-06  2257.6 s
+S2/S3 27  IID-07  2258.0 s
+S2/S3 28  GLOBAL-07  2258.0 s
+S2/S3 29  PRED-06  2258.1 s
+S2/S3 30  REGIME-06  2258.3 s
+S2/S3 31  PRED-07  2456.3 s
+S2/S3 32  IID-08  2456.3 s
+S2/S3 33  REGIME-08  2456.6 s
+S2/S3 34  REGIME-07  2457.1 s
+S2/S3 35  GLOBAL-08  2457.2 s
+S2/S3 36  PRED-08  2701.5 s
+S2/S3 37  IID-09  2701.8 s
+S2/S3 38  REGIME-09  2703.2 s
+S2/S3 39  PRED-09  2703.3 s
+S2/S3 40  GLOBAL-09  2703.7 s
+S2/S3 41  IID-10  2785.0 s
+S2/S3 42  GLOBAL-10  2785.4 s
+S2/S3 43  PRED-10  2787.5 s
+S2/S3 44  IID-11  2787.7 s
+S2/S3 45  REGIME-10  2788.5 s
+S2/S3 46  GLOBAL-11  2854.7 s
+S2/S3 47  REGIME-11  2855.0 s
+S2/S3 48  IID-12  2856.1 s
+S2/S3 49  PRED-11  2856.2 s
+S2/S3 50  GLOBAL-12  2856.6 s
+S2/S3 51  PRED-12  3026.3 s
+S2/S3 52  IID-13  3029.4 s
+S2/S3 53  REGIME-12  3030.1 s
+S2/S3 54  REGIME-13  3038.0 s
+S2/S3 55  GLOBAL-13  3039.9 s
+S2/S3 56  PRED-13  3276.7 s
+S2/S3 57  IID-14  3277.6 s
+S2/S3 58  GLOBAL-14  3279.3 s
+S2/S3 59  REGIME-14  3279.4 s
+S2/S3 60  PRED-14  3280.0 s
+S2/S3 61  IID-15  3457.2 s
+S2/S3 62  GLOBAL-15  3459.2 s
+S2/S3 63  IID-16  3461.1 s
+S2/S3 64  PRED-15  3461.6 s
+S2/S3 65  REGIME-15  3464.1 s
+S2/S3 66  GLOBAL-16  3603.8 s
+S2/S3 67  REGIME-16  3605.2 s
+S2/S3 68  PRED-16  3606.5 s
+S2/S3 69  IID-17  3607.1 s
+S2/S3 70  GLOBAL-17  3612.7 s
+S2/S3 71  REGIME-17  3762.0 s
+S2/S3 72  IID-18  3763.5 s
+S2/S3 73  PRED-17  3764.0 s
+S2/S3 74  GLOBAL-18  3764.5 s
+S2/S3 75  REGIME-18  3768.0 s
+S2/S3 76  PRED-18  3969.8 s
+S2/S3 77  IID-19  3972.6 s
+S2/S3 78  GLOBAL-19  3974.0 s
+S2/S3 79  REGIME-19  3975.9 s
+S2/S3 80  PRED-19  3986.0 s
+Selected k=0.2, diagnostic level=0.95
+Study finished in 3988.3 s
+PASS coverage.json
+PASS oracle.json
+PASS seeds\GLOBAL-00.json
+PASS seeds\GLOBAL-01.json
+PASS seeds\GLOBAL-02.json
+PASS seeds\GLOBAL-03.json
+PASS seeds\GLOBAL-04.json
+PASS seeds\GLOBAL-05.json
+PASS seeds\GLOBAL-06.json
+PASS seeds\GLOBAL-07.json
+PASS seeds\GLOBAL-08.json
+PASS seeds\GLOBAL-09.json
+PASS seeds\GLOBAL-10.json
+PASS seeds\GLOBAL-11.json
+PASS seeds\GLOBAL-12.json
+PASS seeds\GLOBAL-13.json
+PASS seeds\GLOBAL-14.json
+PASS seeds\GLOBAL-15.json
+PASS seeds\GLOBAL-16.json
+PASS seeds\GLOBAL-17.json
+PASS seeds\GLOBAL-18.json
+PASS seeds\GLOBAL-19.json
+PASS seeds\IID-00.json
+PASS seeds\IID-01.json
+PASS seeds\IID-02.json
+PASS seeds\IID-03.json
+PASS seeds\IID-04.json
+PASS seeds\IID-05.json
+PASS seeds\IID-06.json
+PASS seeds\IID-07.json
+PASS seeds\IID-08.json
+PASS seeds\IID-09.json
+PASS seeds\IID-10.json
+PASS seeds\IID-11.json
+PASS seeds\IID-12.json
+PASS seeds\IID-13.json
+PASS seeds\IID-14.json
+PASS seeds\IID-15.json
+PASS seeds\IID-16.json
+PASS seeds\IID-17.json
+PASS seeds\IID-18.json
+PASS seeds\IID-19.json
+PASS seeds\PRED-00.json
+PASS seeds\PRED-01.json
+PASS seeds\PRED-02.json
+PASS seeds\PRED-03.json
+PASS seeds\PRED-04.json
+PASS seeds\PRED-05.json
+PASS seeds\PRED-06.json
+PASS seeds\PRED-07.json
+PASS seeds\PRED-08.json
+PASS seeds\PRED-09.json
+PASS seeds\PRED-10.json
+PASS seeds\PRED-11.json
+PASS seeds\PRED-12.json
+PASS seeds\PRED-13.json
+PASS seeds\PRED-14.json
+PASS seeds\PRED-15.json
+PASS seeds\PRED-16.json
+PASS seeds\PRED-17.json
+PASS seeds\PRED-18.json
+PASS seeds\PRED-19.json
+PASS seeds\REGIME-00.json
+PASS seeds\REGIME-01.json
+PASS seeds\REGIME-02.json
+PASS seeds\REGIME-03.json
+PASS seeds\REGIME-04.json
+PASS seeds\REGIME-05.json
+PASS seeds\REGIME-06.json
+PASS seeds\REGIME-07.json
+PASS seeds\REGIME-08.json
+PASS seeds\REGIME-09.json
+PASS seeds\REGIME-10.json
+PASS seeds\REGIME-11.json
+PASS seeds\REGIME-12.json
+PASS seeds\REGIME-13.json
+PASS seeds\REGIME-14.json
+PASS seeds\REGIME-15.json
+PASS seeds\REGIME-16.json
+PASS seeds\REGIME-17.json
+PASS seeds\REGIME-18.json
+PASS seeds\REGIME-19.json
+PASS summary.json
+PASS full reproduction | 4149.6 s

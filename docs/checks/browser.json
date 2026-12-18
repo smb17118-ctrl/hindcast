@@ -1,0 +1,175 @@
+{
+  "records": {
+    "smoke": true,
+    "e2e": true,
+    "contrast": true,
+    "axe": true,
+    "lighthouse": true
+  },
+  "hash": "94c5fc3e123e852b7a2d2432305a3874994db997aaac4ef1610b1eecf61917d3",
+  "index": "472d3efa1b5945e565a07c9fc7384eb976cbb231e61fd634160996dedd1c4124",
+  "contrast": {
+    "pairs": 40,
+    "text_min": 5.190147551447166,
+    "graphic_min": 3.6228815805301884
+  },
+  "axe": [
+    {
+      "theme": "light",
+      "route": "/",
+      "engine": "4.14.1",
+      "rules": 55,
+      "manual": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "route": "/evidence",
+      "engine": "4.14.1",
+      "rules": 52,
+      "manual": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "route": "/method",
+      "engine": "4.14.1",
+      "rules": 52,
+      "manual": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "route": "/limits",
+      "engine": "4.14.1",
+      "rules": 37,
+      "manual": [],
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "route": "/about",
+      "engine": "4.14.1",
+      "rules": 37,
+      "manual": [],
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "route": "/",
+      "engine": "4.14.1",
+      "rules": 56,
+      "manual": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "route": "/evidence",
+      "engine": "4.14.1",
+      "rules": 53,
+      "manual": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "route": "/method",
+      "engine": "4.14.1",
+      "rules": 52,
+      "manual": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "route": "/limits",
+      "engine": "4.14.1",
+      "rules": 38,
+      "manual": [],
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "route": "/about",
+      "engine": "4.14.1",
+      "rules": 38,
+      "manual": [],
+      "violations": []
+    }
+  ],
+  "e2e": {
+    "checks": [
+      "Keyboard-only skip link, visible focus, plan switch and input edits",
+      "Ratio-only and explicit links restore forecasts, navigation retains local amounts",
+      "Horizon mismatch, validation, currency and both modes",
+      "Wall, missing cells, table equivalence, annual path and complete receipt",
+      "Theme switch, time machine, outcome reveal, evidence filters and accessible tables",
+      "360 CSS px @1x · five routes, expanded data, no clipping or small controls",
+      "768 CSS px @1x · five routes, expanded data, no clipping or small controls",
+      "1440 CSS px @1x · five routes, expanded data, no clipping or small controls",
+      "640 CSS px @2x · five routes, expanded data, no clipping or small controls",
+      "360 CSS px @2x · five routes, expanded data, no clipping or small controls",
+      "320 CSS px @2x · five routes, expanded data, no clipping or small controls",
+      "Network requests are same-origin GETs without input parameters, no client storage or page errors"
+    ],
+    "requests": [
+      "/hindcast/",
+      "/hindcast/assets/Evidence-DMcP4AH9.js",
+      "/hindcast/assets/Method-CIBaMbMw.js",
+      "/hindcast/assets/Pages-HrLxZMue.js",
+      "/hindcast/assets/Wall-Cnr8Dzui.js",
+      "/hindcast/assets/d3-scale-Cy6nYWmL.js",
+      "/hindcast/assets/fraunces-latin-wght-normal-rT_7SC_4.woff2",
+      "/hindcast/assets/index-BIDmE1gO.css",
+      "/hindcast/assets/index-Jsgl1jnz.js",
+      "/hindcast/assets/inter-latin-wght-normal-B-_oQOMI.woff2",
+      "/hindcast/assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2",
+      "/hindcast/assets/research-CoMKtVFr.css",
+      "/hindcast/assets/sim.worker-CCQi3hrJ.js",
+      "/hindcast/data/bands.json",
+      "/hindcast/data/evidence.json",
+      "/hindcast/data/origins.json",
+      "/hindcast/data/returns.json",
+      "/hindcast/hindcast-icon.svg",
+      "/hindcast/lockup.svg"
+    ],
+    "hash": "94c5fc3e123e852b7a2d2432305a3874994db997aaac4ef1610b1eecf61917d3"
+  },
+  "lighthouse": {
+    "url": "http://127.0.0.1:4187/hindcast/",
+    "version": "13.9.0",
+    "fetchTime": "2026-12-18T04:59:50.320Z",
+    "formFactor": "mobile",
+    "throttlingMethod": "simulate",
+    "scores": {
+      "performance": 90,
+      "accessibility": 100,
+      "best-practices": 100
+    },
+    "required": {
+      "performance": 90,
+      "accessibility": 95,
+      "best-practices": 95
+    },
+    "metrics": {
+      "first-contentful-paint": "0.8 s",
+      "largest-contentful-paint": "0.8 s",
+      "cumulative-layout-shift": "0",
+      "total-blocking-time": "420 ms",
+      "speed-index": "0.9 s",
+      "interactive": "2.5 s"
+    },
+    "notes": []
+  },
+  "details": "Full HTML and JSON reports are produced by npm run quality in web/test-results/. The workflow uploads the same files as web-quality."
+}

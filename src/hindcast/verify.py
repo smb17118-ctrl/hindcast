@@ -149,7 +149,15 @@ def verify_project(milestone, private=False):
             subprocess.run([shutil.which("npm") or "npm", "run", "build"], cwd="web").returncode
             == 0
         )
-    if milestone > 5:
+    if milestone >= 6:
+        checks["Q3 dependency notices"] = (
+            subprocess.run([sys.executable, "tools/notices.py", "--check"]).returncode == 0
+        )
+        checks["Browser QA"] = (
+            subprocess.run([shutil.which("npm") or "npm", "run", "quality"], cwd="web").returncode
+            == 0
+        )
+    if milestone > 6:
         checks["milestone implemented"] = False
     for name, ok in checks.items():
         print("PASS" if ok else "FAIL", name)

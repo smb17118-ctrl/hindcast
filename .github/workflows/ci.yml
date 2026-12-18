@@ -18,11 +18,15 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - run: npm ci
         working-directory: web
-      - run: uv run hindcast verify --milestone 5
       - run: npx playwright install --with-deps chromium
         working-directory: web
-      - run: node checks/preview.mjs smoke
-        working-directory: web
+      - run: uv run hindcast verify --milestone 6
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: web-quality
+          path: web/test-results/
+          retention-days: 14
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         with:
@@ -52,3 +56,18 @@ jobs:
       - name: Deploy the tested site
         id: deploy
         uses: actions/deploy-pages@v4
+  live:
+    needs: pages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci && npx playwright install --with-deps chromium
+        working-directory: web
+      - name: Check deployed routes
+        run: node checks/smoke.mjs --live
+        working-directory: web

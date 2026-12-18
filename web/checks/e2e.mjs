@@ -1,0 +1,306 @@
+import assert from 'node:assert/strict'
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { launch, local, routes, settle } from './browser.mjs'
+const study = JSON.parse(readFileSync('src/generated/study.json', 'utf8'))
+const browser = await launch()
+const failures = [],
+  requests = [],
+  checks = []
+const pass = (name) => {
+  console.log('PASS', name)
+  checks.push(name)
+}
+const clean = async (page) => {
+  assert.equal(
+    await page.evaluate(
+      async () =>
+        localStorage.length +
+        sessionStorage.length +
+        (await caches.keys()).length +
+        (await indexedDB.databases()).length,
+    ),
+    0,
+  )
+  assert.deepEqual(await page.context().cookies(), [])
+  assert.equal(await page.locator('meta[http-equiv="Content-Security-Policy"]').count(), 1)
+}
+async function visit(width, height, theme = 'light', scale = 1) {
+  const ctx = await browser.newContext({
+    colorScheme: theme,
+    viewport: { width, height },
+    deviceScaleFactor: scale,
+    reducedMotion: 'reduce',
+  })
+  ctx.on('request', (req) => {
+    const url = new URL(req.url())
+    if (url.origin !== new URL(local).origin || url.search || req.method() !== 'GET')
+      failures.push(req.url())
+    requests.push(url.pathname)
+  })
+  ctx.on('response', (res) => {
+    if (res.status() >= 400) failures.push([res.url(), res.status()])
+  })
+  const page = await ctx.newPage()
+  page.on('pageerror', (err) => failures.push(err.message))
+  page.on('console', (m) => {
+    if (m.type() === 'error') failures.push(m.text())
+  })
+  // Keep the test off the developer's system clipboard.
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      value: {
+        writeText: async (text) => {
+          window.copied = text
+        },
+      },
+    })
+  })
+  await page.goto(local + '#/', { waitUntil: 'networkidle' })
+  await settle(page, '/')
+  return page
+}
+const role = (page, kind, name) => page.getByRole(kind, { name, exact: true })
+const btn = (page, name) => role(page, 'button', name)
+const done = async (page) => {
+  await page.locator('.answer[aria-busy=false]').waitFor()
+  await page.locator('.receipt').waitFor()
+}
+const noOverflow = async (page, id) => {
+  const sizes = await page.evaluate(() => [innerWidth, document.documentElement.scrollWidth])
+  assert.equal(sizes[0], sizes[1], id + ' root overflow ' + sizes)
+}
+const accessible = async (page, name) => {
+  const lens = await page
+    .locator('button, input:not([type=checkbox]), select, summary, .mast a, .check, .footerlinks a')
+    .evaluateAll((els) =>
+      els
+        .map((el) => {
+          const box = el.getBoundingClientRect()
+          return [
+            el.getAttribute('aria-label') || el.innerText.trim().slice(0, 40) || el.id,
+            box.width,
+            box.height,
+          ]
+        })
+        .filter(([, w, h]) => w > 0 && h > 0 && (w < 43.9 || h < 43.9)),
+    )
+  assert.deepEqual(lens, [], name + ' undersized targets ' + JSON.stringify(lens))
+}
+async function keyboard(page) {
+  const press = (key) => page.keyboard.press(key)
+  await press('Tab')
+  assert(await page.locator('.skip').evaluate((el) => el === document.activeElement))
+  await press('Enter')
+  assert(await page.locator('main').evaluate((el) => el === document.activeElement))
+  let path = []
+  for (let i = 0; i < 16; i++) {
+    await press('Tab')
+    const focus = await page.evaluate(() => {
+      const node = document.activeElement
+      const s = getComputedStyle(node)
+      return [
+        node.id || node.textContent.slice(0, 40),
+        node.matches(':focus-visible') &&
+          s.outlineStyle !== 'none' &&
+          parseFloat(s.outlineWidth) >= 2,
+      ]
+    })
+    assert(focus[1], 'Focus indicator missing on ' + focus[0])
+    path.push(focus[0])
+    if (focus[0] === 'Saving toward a goal') {
+      await press('Space')
+      await page.locator('.saving').waitFor()
+    }
+    if (focus[0] === 'plan-amount') {
+      await press('ControlOrMeta+a')
+      await page.keyboard.type('6421')
+      break
+    }
+  }
+  assert(path.includes('Saving toward a goal') && path.includes('plan-amount'), path.join(','))
+  await press('Tab')
+  await press('ControlOrMeta+a')
+  await page.keyboard.type('271089')
+  await press('Tab')
+  await done(page)
+  assert.equal(await page.locator('#plan-target').inputValue(), '271,089')
+  assert((await page.locator('.receipt').innerText()).includes('271,089'))
+  assert((await page.locator('.receipt').innerText()).includes('6,421'))
+  for (let i = 0; i < 10; i++) {
+    await press('Tab')
+    if (await btn(page, 'View receipt').evaluate((b) => document.activeElement === b)) break
+  }
+  assert(await btn(page, 'View receipt').evaluate((b) => document.activeElement === b))
+  await press('Enter')
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'receipt')
+  pass('Keyboard-only skip link, visible focus, plan switch and input edits')
+}
+try {
+  const page = await visit(1440, 990)
+  await keyboard(page)
+  assert((await page.locator('.saving').innerText()).includes('Covered'))
+  assert((await page.locator('.track-panel').innerText()).includes('outside the test grid'))
+  assert(!page.url().includes('6421') && !page.url().includes('271089'))
+  const read = async (sel) => page.locator(sel).first().innerText()
+  const before = await read('.frequency .big')
+  await btn(page, 'Copy link').click()
+  const ratio = await page.evaluate(() => window.copied)
+  assert(ratio.includes('ratio=') && !ratio.includes('amount=') && !ratio.includes('target='))
+  await page.getByLabel('Include exact amounts').check()
+  await btn(page, 'Copy link').click()
+  const exact = await page.evaluate(() => window.copied)
+  assert(exact.includes('amount=6421') && exact.includes('target=271089'))
+  await page.goto(ratio)
+  await page.reload()
+  await done(page)
+  assert.equal(await read('.frequency .big'), before)
+  assert((await read('.scaled')).includes('ratio'))
+  await page.goto(exact)
+  await page.reload()
+  await done(page)
+  assert.equal(await read('.frequency .big'), before)
+  assert.equal(await page.locator('#plan-amount').inputValue(), '6,421')
+  assert.equal(await page.locator('#plan-target').inputValue(), '271,089')
+  await role(page, 'link', 'Evidence').click()
+  await settle(page, '/evidence')
+  await role(page, 'link', 'Check a plan').click()
+  await done(page)
+  assert.equal(await page.locator('#plan-amount').inputValue(), '6,421')
+  assert(!page.url().includes('amount='))
+  pass('Ratio-only and explicit links restore forecasts, navigation retains local amounts')
+  await page.locator('#plan-term').fill('25')
+  await page
+    .locator('.track-panel')
+    .getByText(/no direct test/)
+    .waitFor()
+  assert((await read('.saving')).includes('Unadjusted'))
+  await page.locator('#plan-term').fill('999')
+  assert.equal(await page.locator('#plan-term').getAttribute('aria-invalid'), 'true')
+  assert((await read('[role=alert]')).includes('last valid'))
+  await page.locator('#plan-term').fill('30')
+  await page.locator('#currency').selectOption('€')
+  await page
+    .locator('.receipt')
+    .getByText(/€6,421/)
+    .first()
+    .waitFor()
+  await page.locator('#plan-amount').fill('3,0')
+  assert.equal(await page.locator('#plan-amount').getAttribute('aria-invalid'), 'true')
+  await btn(page, 'Reset').click()
+  await done(page)
+  await btn(page, 'Living off savings').click()
+  await page.locator('.saving').waitFor({ state: 'detached' })
+  await done(page)
+  pass('Horizon mismatch, validation, currency and both modes')
+  const receipt = await read('.receipt')
+  for (const value of [
+    study.run.tag,
+    'Historical comparisons',
+    'Three ways',
+    'questions',
+    'Hindcast',
+    'Textbook',
+    'Educational tool.',
+  ])
+    assert(receipt.includes(value), value)
+  await page.locator('.hashes summary').click()
+  for (const v of [study.run.freeze_commit, study.run.data_sha256, study.hash])
+    assert((await read('.receipt')).includes(v))
+  assert.equal(await page.locator('.verdict td').count(), Object.keys(study.grid).length)
+  await btn(page, 'Explore history').click()
+  await btn(page, 'Table').click()
+  const select = page.locator('.pickers select')
+  const missing = await select.first().getByRole('option', { name: 'Canada' }).getAttribute('value')
+  await select.first().selectOption(missing)
+  assert((await read('.window')).includes('Not enough data'))
+  await select.first().selectOption({ label: 'USA' })
+  await select.last().selectOption({ label: '1929' })
+  assert((await read('.window')).includes('1929'))
+  await page.locator('.table-scroll button').filter({ hasText: '1930' }).click()
+  assert((await read('.window')).includes('1930'))
+  await page.locator('.path-chart summary').click()
+  assert.equal(
+    await page.locator('.path-chart tbody tr').count(),
+    1 + Number(await page.locator('#plan-term').inputValue()),
+  )
+  await btn(page, 'Wall').click()
+  const previous = await read('.window h3')
+  await page.locator('.wall-canvas').click({ position: { x: 140, y: 15 } })
+  assert.notEqual(await read('.window h3'), previous)
+  pass('Wall, missing cells, table equivalence, annual path and complete receipt')
+  await btn(page, 'Use dark theme').click()
+  assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark')
+  await role(page, 'link', 'Method').click()
+  await settle(page, '/method')
+  const year = await page.locator('.choose select').last().inputValue()
+  await btn(page, 'Later tested year').click()
+  assert(+(await page.locator('.choose select').last().inputValue()) > +year)
+  await page.locator('.reveal-results summary').click()
+  assert.equal(await page.locator('.resolved').count(), 2)
+  await page.locator('.choose select').first().selectOption('JPN')
+  assert(!(await page.locator('.reveal-results').evaluate((el) => el.open)))
+  assert.equal(await page.locator('.then tbody tr').count(), Object.keys(study.names).length)
+  await role(page, 'link', 'Evidence').click()
+  await settle(page, '/evidence')
+  await btn(page, 'Show all methods').click()
+  assert.equal(await page.locator('.plot').count(), Object.keys(study.names).length)
+  await page.locator('#reliability').getByRole('button', { name: '10 yr' }).click()
+  assert((await read('#reliability')).includes('Only savings'))
+  await page.locator('#countries select').selectOption('WB')
+  await page.locator('#scores select').selectOption('save-20')
+  assert((await read('#scores')).includes('Saving · 20 years'))
+  await page.locator('#design summary').first().click()
+  assert((await read('#design')).includes('Shared shocks'))
+  await clean(page)
+  pass('Theme switch, time machine, outcome reveal, evidence filters and accessible tables')
+  await page.context().close()
+  for (const [width, height, scale] of [
+    [360, 800, 1],
+    [768, 1000, 1],
+    [1440, 960, 1],
+    [640, 480, 2],
+    [360, 500, 2],
+    [320, 550, 2],
+  ]) {
+    const p = await visit(width, height, 'dark', scale)
+    for (const route of routes) {
+      if (route !== '/') await p.goto(local + '#' + route, { waitUntil: 'networkidle' })
+      await settle(p, route)
+      const tag = route + ' ' + width + 'px @' + scale
+      await noOverflow(p, tag)
+      await accessible(p, tag)
+      if (route === '/') {
+        if (width <= 800) {
+          await btn(p, 'Edit plan').click()
+          assert.equal(await p.evaluate(() => document.activeElement.id), 'inputs')
+          await btn(p, 'Saving toward a goal').click()
+          await p.locator('.saving').waitFor()
+          await btn(p, 'See updated estimate ↑').click()
+          assert.equal(await p.evaluate(() => document.activeElement.id), 'answer')
+          await noOverflow(p, tag + ' saving')
+        }
+      }
+      if (route === '/evidence' || route === '/method') {
+        await p.locator('details').evaluateAll((els) => els.forEach((el) => (el.open = true)))
+        await noOverflow(p, tag + ' expanded')
+      }
+      await clean(p)
+    }
+    pass(
+      width + ' CSS px @' + scale + 'x · five routes, expanded data, no clipping or small controls',
+    )
+    await p.context().close()
+  }
+  assert.deepEqual(failures, [])
+  pass(
+    'Network requests are same-origin GETs without input parameters, no client storage or page errors',
+  )
+  mkdirSync('test-results', { recursive: true })
+  writeFileSync(
+    'test-results/e2e.json',
+    JSON.stringify({ checks, requests: [...new Set(requests)].sort(), hash: study.hash }, null, 2) +
+      '\n',
+  )
+} finally {
+  await browser.close()
+}
