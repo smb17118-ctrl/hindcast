@@ -129,7 +129,27 @@ def verify_project(milestone, private=False):
 
         checks["R3 first-run record"] = replay_check()["unblindings"] == 1
         checks["R6 report freshness"] = render(check=True)
-    if milestone > 4:
+    if milestone >= 5:
+        checks["Site assets"] = all(
+            Path(path).is_file()
+            for path in (
+                "web/package-lock.json",
+                "web/src/main.tsx",
+                "web/src/Calculator.tsx",
+                "web/public/data/bands.json",
+                "web/src/Evidence.tsx",
+                "web/src/Pages.tsx",
+                "web/public/data/returns.json",
+            )
+        )
+        checks["Web tests"] = (
+            subprocess.run([shutil.which("npm") or "npm", "test"], cwd="web").returncode == 0
+        )
+        checks["Production build"] = (
+            subprocess.run([shutil.which("npm") or "npm", "run", "build"], cwd="web").returncode
+            == 0
+        )
+    if milestone > 5:
         checks["milestone implemented"] = False
     for name, ok in checks.items():
         print("PASS" if ok else "FAIL", name)

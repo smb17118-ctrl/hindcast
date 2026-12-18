@@ -8,6 +8,7 @@ def main():
     sub = parser.add_subparsers(dest="cmd", required=True)
     sub.add_parser("doctor")
     sub.add_parser("demo")
+    sub.add_parser("site-data")
     sub.add_parser("report").add_argument("--check", action="store_true")
     study = sub.add_parser("design-study")
     study.add_argument("--quick", action="store_true")
@@ -23,10 +24,10 @@ def main():
     verify.add_argument("--milestone", type=int, choices=range(10), default=9)
     verify.add_argument("--private", action="store_true")
     args = parser.parse_args()
-    if args.cmd == "report":
+    if args.cmd in ("report", "site-data"):
         from .report import render
 
-        return int(not render(args.check))
+        return int(not render(getattr(args, "check", False)))
     if args.cmd == "data":
         from .data import audit, fetch
 
