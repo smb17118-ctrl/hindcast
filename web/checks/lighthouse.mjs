@@ -1,31 +1,46 @@
 import lighthouse from 'lighthouse'
 import { launch } from 'chrome-launcher'
 import { chromium } from 'playwright'
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, writeFileSync } from 'node:fs'
+import { createServer } from 'node:net'
 import { executablePath, local, live } from './browser.mjs'
 const production = process.argv.includes('--live')
 const target = production ? live : local
 const dir = 'test-results/' + (production ? 'live-' : '') + 'lighthouse'
 mkdirSync(dir, { recursive: true })
-// Prefer the distribution's sandbox-enabled installation on Linux runners.
-const systemChrome = ['/usr/bin/google-chrome', '/usr/bin/google-chrome-stable'].find((path) =>
-  existsSync(path),
-)
-const chrome = await launch({
-  chromePath: executablePath || systemChrome || chromium.executablePath(),
-  chromeFlags: [
-    '--headless=new',
-    '--no-first-run',
-    '--disable-dev-shm-usage',
-    '--disable-background-networking',
-    '--disable-extensions',
-    '--disable-sync',
-    '--disable-default-apps',
-    '--disable-background-timer-throttling',
-    '--disable-renderer-backgrounding',
-    '--disable-backgrounding-occluded-windows',
-  ],
-})
+// Use the same installed browser as the interaction tests. Playwright's
+// headless shell avoids starting unrelated desktop services inside Linux CI.
+async function headlessShell() {
+  const server = createServer()
+  await new Promise((resolve, reject) => {
+    server.once('error', reject)
+    server.listen(0, '127.0.0.1', resolve)
+  })
+  const { port } = server.address()
+  await new Promise((resolve) => server.close(resolve))
+  const browser = await chromium.launch({
+    headless: true,
+    args: ['--remote-debugging-address=127.0.0.1', '--remote-debugging-port=' + port],
+  })
+  return { port, kill: () => browser.close() }
+}
+const chrome = !executablePath
+  ? await headlessShell()
+  : await launch({
+      chromePath: executablePath,
+      chromeFlags: [
+        '--headless=new',
+        '--no-first-run',
+        '--disable-dev-shm-usage',
+        '--disable-background-networking',
+        '--disable-extensions',
+        '--disable-sync',
+        '--disable-default-apps',
+        '--disable-background-timer-throttling',
+        '--disable-renderer-backgrounding',
+        '--disable-backgrounding-occluded-windows',
+      ],
+    })
 const required = { performance: 90, accessibility: 95, 'best-practices': 95 }
 try {
   // Measure a cold navigation after the browser itself has started, without
@@ -50,6 +65,8 @@ try {
   const summary = {
     url: lhr.finalDisplayedUrl,
     version: lhr.lighthouseVersion,
+    browser: lhr.environment.hostUserAgent,
+    benchmark: lhr.environment.benchmarkIndex,
     fetchTime: lhr.fetchTime,
     formFactor: lhr.configSettings.formFactor,
     throttlingMethod: lhr.configSettings.throttlingMethod,
