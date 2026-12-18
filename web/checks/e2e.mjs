@@ -196,6 +196,17 @@ try {
   await done(page)
   assert.equal(await read('.frequency .big'), before)
   assert((await read('.scaled')).includes('ratio'))
+  const shown = Number((await page.locator('#plan-target').inputValue()).replaceAll(',', ''))
+  await page.locator('#plan-term').fill('26')
+  await page.locator('#currency').selectOption('£')
+  await done(page)
+  assert(await page.locator('.scaled').isVisible())
+  assert.equal(new URLSearchParams(page.url().split('?')[1]).get('ratio'), String(271089 / 6421))
+  await page.locator('#plan-amount').fill('7000')
+  await done(page)
+  assert.equal(await page.locator('.scaled').count(), 0)
+  assert.equal(Number(new URLSearchParams(page.url().split('?')[1]).get('ratio')), shown / 7000)
+  pass('Ratio scaling is disclosed until a monetary edit commits the visible amounts')
   await page.goto(exact)
   await page.reload()
   await done(page)
@@ -231,6 +242,13 @@ try {
   await done(page)
   await btn(page, 'Living off savings').click()
   await page.locator('.saving').waitFor({ state: 'detached' })
+  await page.locator('#plan-target').fill('1000000')
+  await done(page)
+  assert((await read('.answer')).includes('no money remains'))
+  assert.equal(await read('.frequency .big'), '0')
+  assert((await read('.receipt')).includes('<0.1%'))
+  await btn(page, 'Reset').click()
+  await done(page)
   await done(page)
   pass('Horizon mismatch, validation, currency and both modes')
   const receipt = await read('.receipt')
@@ -314,6 +332,10 @@ try {
       if (route !== '/') await p.goto(local + '#' + route, { waitUntil: 'networkidle' })
       await settle(p, route)
       const tag = route + ' ' + width + 'px @' + scale
+      const agreement = await p.locator('footer').innerText()
+      assert(
+        agreement.includes('Educational tool.') && agreement.includes('Non-commercial use only.'),
+      )
       await noOverflow(p, tag)
       await accessible(p, tag)
       if (route === '/') {
@@ -321,9 +343,58 @@ try {
         assert.equal(await p.evaluate(() => document.activeElement.id), 'receipt')
         await p.locator('.receipt .verdict td').first().waitFor()
         assert((await p.locator('.receipt').innerText()).includes(study.run.tag))
+        for (const region of ['.receipt', '.track-panel']) {
+          assert((await p.locator(region).innerText()).includes('subtract before rounding'))
+        }
         await noOverflow(p, tag + ' receipt')
         await accessible(p, tag + ' receipt')
         if (width <= 800) {
+          await p.locator('.wall-canvas').waitFor()
+          const chooseYear = p.locator('.pickers select').last()
+          const chart = p.locator('.path-chart svg')
+          await chart.waitFor()
+          await p.waitForFunction(() => {
+            const s = document.querySelector('.path-chart svg')
+            return s && Math.abs(s.viewBox.baseVal.width - s.getBoundingClientRect().width) < 2
+          })
+          const tick = await chart.locator('text').first().boundingBox()
+          assert(tick && tick.height >= 12, tag + ' unreadable path axis')
+          const verifyCell = async () => {
+            const ticks = await p.locator('.wall .axis div span').evaluateAll((nodes) => {
+              const visible = nodes.filter((n) => getComputedStyle(n).visibility === 'visible')
+              const from = document.querySelector('.country-list').getBoundingClientRect().right
+              const to = document.querySelector('.wall .scroll').getBoundingClientRect().right
+              return (
+                visible.length > 0 &&
+                visible.every((n) => {
+                  const t = n.getBoundingClientRect()
+                  return t.left >= from - 1 && t.right <= to + 1
+                })
+              )
+            })
+            assert(ticks, tag + ' incomplete wall tick')
+            assert(
+              await chooseYear.evaluate((el) => {
+                const canvas = document.querySelector('.wall-canvas').getBoundingClientRect()
+                const box = document.querySelector('.wall .scroll').getBoundingClientRect()
+                const labels = document.querySelector('.country-list').getBoundingClientRect()
+                const x =
+                  canvas.left + ((Number(el.value) + 0.5) * canvas.width) / el.options.length
+                return x >= labels.right && x <= box.right
+              }),
+              tag + ' selected cell hidden',
+            )
+          }
+          await verifyCell()
+          await chooseYear.selectOption({ label: '1991' })
+          await verifyCell()
+          await chooseYear.selectOption({ label: '1870' })
+          await verifyCell()
+          await btn(p, 'Show later years').focus()
+          await p.keyboard.press('Enter')
+          assert(await p.locator('.wall .scroll').evaluate((el) => el.scrollLeft > 0))
+          await chooseYear.selectOption({ label: '1929' })
+          await verifyCell()
           await btn(p, 'Edit plan').click()
           assert.equal(await p.evaluate(() => document.activeElement.id), 'inputs')
           await btn(p, 'Saving toward a goal').click()
@@ -336,7 +407,59 @@ try {
       if (route === '/evidence' || route === '/method') {
         await p.locator('details').evaluateAll((els) => els.forEach((el) => (el.open = true)))
         await noOverflow(p, tag + ' expanded')
+        if (route === '/evidence' && width <= 360) {
+          const map = p.locator('.wide').filter({ has: p.locator('.error-map') })
+          const right = btn(map, 'Show columns to the right')
+          const left = btn(map, 'Show columns to the left')
+          await right.waitFor()
+          assert(
+            await map.locator('.scroll').evaluate((el) => {
+              const second = el.querySelectorAll('thead th')[2].getBoundingClientRect()
+              return second.right <= el.getBoundingClientRect().right + 1
+            }),
+            tag + ' second era is clipped',
+          )
+          for (let i = 0; i < 10 && (await right.isEnabled()); i++) {
+            const previousX = await map.locator('.scroll').evaluate((el) => el.scrollLeft)
+            await right.click()
+            assert((await map.locator('.scroll').evaluate((el) => el.scrollLeft)) > previousX)
+          }
+          assert(await right.isDisabled())
+          assert(
+            await map
+              .locator('.scroll')
+              .evaluate(
+                (el) =>
+                  el.scrollWidth > el.clientWidth &&
+                  el.scrollWidth - el.clientWidth - el.scrollLeft <= 1,
+              ),
+          )
+          assert(
+            await map
+              .locator('.scroll')
+              .evaluate(
+                (el) =>
+                  Math.abs(
+                    el.querySelector('th').getBoundingClientRect().left -
+                      el.getBoundingClientRect().left,
+                  ) < 2,
+              ),
+          )
+          assert(await left.isEnabled())
+          await left.click()
+          await accessible(p, tag + ' navigation')
+        }
       }
+      const credits = p.locator('.footerlinks a').first()
+      await credits.focus()
+      await p.waitForFunction(() => {
+        const focused = document.activeElement
+        if (!focused?.matches('.footerlinks a')) return false
+        const rect = focused.getBoundingClientRect()
+        return rect.top >= 0 && rect.bottom <= innerHeight && rect.width >= 44 && rect.height >= 44
+      })
+      await accessible(p, tag + ' footer')
+      await noOverflow(p, tag + ' footer')
       await clean(p)
     }
     pass(

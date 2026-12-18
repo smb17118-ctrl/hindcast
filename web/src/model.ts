@@ -40,6 +40,7 @@ export type RangeStats = {
 export type Ranges = { latest: number; adjusted: RangeStats; raw: RangeStats; available: number }
 export type Lookup = { receipts: Band[]; ranges: Record<string, Ranges> }
 export const pct = (n: number, d = 1) => (100 * n).toFixed(d) + '%'
+export const forecastPct = (p: number) => (p > 0.999 ? '>99.9%' : p < 0.001 ? '<0.1%' : pct(p))
 export const sign = (n: number, d = 1) => (n > 0 ? '+' : '') + n.toFixed(d).replace(/^-/, '−')
 const precise = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 })
 const whole = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 })
@@ -112,7 +113,9 @@ export function decodeHash(hash: string) {
   } else if (params.has('ratio')) {
     const ratio = read('ratio', 1e-15, 1e15, p.target / p.amount)
     p.amount = Math.max(0.01, Math.min(1e13, 1e13 / ratio, Math.max(p.amount, 0.01 / ratio)))
-    p.target = ratio * p.amount
+    // Multiplication after division can put a demonstration amount one
+    // floating-point step outside the limits of an explicit-amount link.
+    p.target = Math.min(1e13, Math.max(0.01, ratio * p.amount))
   }
-  return { route, plan: p, exact, scaled: params.has('ratio') }
+  return { route, plan: p, exact, scaled: !exact && params.has('ratio') }
 }

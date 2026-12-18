@@ -160,8 +160,12 @@ function TimeMachine({ rows }: { rows: RecordRow[] }) {
           <thead>
             <tr>
               <th scope="col">Method</th>
-              <th scope="col">Withdrawals · 30 years</th>
-              <th scope="col">Savings · 20 years</th>
+              <th scope="col">
+                Spend <span className="duration">30 years</span>
+              </th>
+              <th scope="col">
+                Save <span className="duration">20 years</span>
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -188,9 +192,8 @@ function TimeMachine({ rows }: { rows: RecordRow[] }) {
         </table>
       </div>
       <p className="fine">
-        The bars repeat the table values. Probabilities include model and sampling error. A single
-        outcome cannot establish calibration. During warm-up a learning model can return the
-        unadjusted forecast.
+        These forecasts include model and sampling error. A single outcome cannot establish
+        calibration. During warm-up a learning model can return the unadjusted forecast.
       </p>
       <details className="reveal-results" key={country + year}>
         <summary>Reveal what happened in {study.countries[country]}</summary>

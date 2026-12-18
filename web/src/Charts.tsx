@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react'
+import { Wide } from './Wide'
 import { scaleLinear } from 'd3-scale'
 import { pct, sign, count, study, type Band } from './model'
 import {
@@ -25,34 +26,37 @@ export function DataTable({
   open?: boolean
 }) {
   const table = (
-    <div className="scroll" tabIndex={0} role="region" aria-label={title}>
-      <table>
-        <caption>{title}</caption>
-        <thead>
-          <tr>
-            {labels.map((v, i) => (
-              <th scope="col" key={i}>
-                {v}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row, i) => (
-            <tr key={i}>
-              {row.map((v, j) =>
-                j === 0 ? (
-                  <th scope="row" key={j}>
-                    {v}
-                  </th>
-                ) : (
-                  <td key={j}>{v}</td>
-                ),
-              )}
+    <div className="table-block">
+      <p className="chart-note">{title}</p>
+      <Wide title={title}>
+        <table>
+          <caption className="sr">{title}</caption>
+          <thead>
+            <tr>
+              {labels.map((v, i) => (
+                <th scope="col" key={i}>
+                  {v}
+                </th>
+              ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {rows.map((row, i) => (
+              <tr key={i}>
+                {row.map((v, j) =>
+                  j === 0 ? (
+                    <th scope="row" key={j}>
+                      {v}
+                    </th>
+                  ) : (
+                    <td key={j}>{v}</td>
+                  ),
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </Wide>
     </div>
   )
   return open ? (
@@ -464,9 +468,12 @@ export function Countries({ rows, grid }: { rows: LocalScore[]; grid: Audit['gri
         {study.countries[worst.country]}, {worst.first}–{worst.last} ({count(worst.n)} questions).
         Small cells can be unstable.
       </p>
-      <div className="scroll" tabIndex={0} role="region" aria-label="Country error map">
+      <p className="chart-note table-block">
+        {names[method]} · {term} years · A dash indicates no complete questions
+      </p>
+      <Wide title="Country error map">
         <table className="error-map">
-          <caption>
+          <caption className="sr">
             {names[method]} · {term} years · A dash indicates no complete questions
           </caption>
           <thead>
@@ -499,7 +506,7 @@ export function Countries({ rows, grid }: { rows: LocalScore[]; grid: Audit['gri
             ))}
           </tbody>
         </table>
-      </div>
+      </Wide>
     </section>
   )
 }

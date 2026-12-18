@@ -30,8 +30,8 @@ export default function Pages({ limits }: { limits: boolean }) {
       <h2>A forecast is conditional</h2>
       <p>
         Calibration varies across eras. Long windows overlap. Several interval methods missed their
-        nominal coverage in synthetic worlds. The adjusted savings range uses earlier errors and
-        cannot rely on exchangeability. Market changes may overwhelm a large number of simulations.
+        nominal coverage in synthetic worlds. We use past errors to widen the savings range. Future
+        errors could follow a different pattern, even with many simulations.
       </p>
       <h2>Who could be harmed?</h2>
       <ul>
@@ -127,8 +127,9 @@ export default function Pages({ limits }: { limits: boolean }) {
       <h2>What stays on this device?</h2>
       <p>
         The calculator runs in your browser. The page makes no third-party requests and sets no
-        cookies. A link can disclose the ratio between your inputs. Exact amounts appear only on a
-        link you choose to share with amounts. Browser history can retain links.
+        cookies. A link can disclose the ratio between your inputs. Anyone who knows one amount can
+        infer the other. The link includes both amounts only if you select that option. Browser
+        history can retain links.
       </p>
       <Notice />
     </article>

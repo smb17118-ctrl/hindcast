@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Wide } from './Wide'
 import { scaleLinear } from 'd3-scale'
 import { area, line } from 'd3-shape'
 import { money, pct, study, count } from './model'
@@ -106,11 +107,25 @@ function Matrix({
 }
 
 function PathChart({ values, year, p }: { values: number[]; year: number; p: Plan }) {
+  const container = useRef<HTMLDivElement>(null)
+  const [width, resize] = useState(580)
+  useLayoutEffect(() => {
+    const node = container.current!
+    const size = () => resize(Math.max(196, node.clientWidth))
+    const observer = new ResizeObserver(size)
+    observer.observe(node)
+    size()
+    return () => observer.disconnect()
+  }, [])
   const last = values.length - 1
-  const x = scaleLinear().domain([0, last]).range([62, 562])
+  const right = width - 20
+  const x = scaleLinear().domain([0, last]).range([62, right])
   const peak = Math.max(...values, p.mode === 'save' ? p.target : 0, 1)
   const y = scaleLinear().domain([0, peak]).nice().range([176, 16])
-  const fmt = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 })
+  const fmt = new Intl.NumberFormat('en', {
+    notation: peak < 1e15 ? 'compact' : 'scientific',
+    maximumFractionDigits: 1,
+  })
   const path = line<number>()
     .x((_d, i) => x(i))
     .y((d) => y(d))
@@ -119,7 +134,7 @@ function PathChart({ values, year, p }: { values: number[]; year: number; p: Pla
     .y0(176)
     .y1((d) => y(d))
   return (
-    <div className="path-chart">
+    <div className="path-chart" ref={container}>
       <svg
         role="img"
         aria-label={
@@ -128,11 +143,11 @@ function PathChart({ values, year, p }: { values: number[]; year: number; p: Pla
           ' to ' +
           money(values[last], p.currency)
         }
-        viewBox="0 0 580 214"
+        viewBox={'0 0 ' + width + ' 214'}
       >
         {y.ticks(4).map((t) => (
           <g key={t}>
-            <path d={'M62 ' + y(t) + 'H562'} stroke="var(--line)" />
+            <path d={'M62 ' + y(t) + 'H' + right} stroke="var(--line)" />
             <text textAnchor="end" x={54} y={y(t) + 4}>
               {fmt.format(t)}
             </text>
@@ -141,7 +156,7 @@ function PathChart({ values, year, p }: { values: number[]; year: number; p: Pla
         <path fill="var(--blue)" opacity=".1" d={shade(values)!} />
         <path stroke="var(--blue)" strokeWidth="3" fill="none" d={path(values)!} />
         {p.mode === 'save' && (
-          <path stroke="var(--ink)" strokeDasharray="5 5" d={'M62 ' + y(p.target) + 'H562'} />
+          <path stroke="var(--ink)" strokeDasharray="5 5" d={'M62 ' + y(p.target) + 'H' + right} />
         )}
         {[0, Math.floor(last / 2), last].map((i) => (
           <text key={i} x={x(i)} y="202" textAnchor="middle">
@@ -181,6 +196,10 @@ export default function Wall({ p, result }: { p: Plan; result: Outcome }) {
     start = Math.min(selected, row.cells.length - 1)
   const cell = row.cells[start],
     year = start + study.start
+  const span = row.cells.length - 1
+  const years = [study.start]
+  for (let i = 15; i <= span - 11; i += 15) years.push(study.start + i)
+  years.push(study.start + span)
   const status = cell ? (cell.ok ? 'Worked' : 'Did not') : 'Not enough data'
   const choose = (i: number, j: number) => {
     setC(i)
@@ -213,21 +232,16 @@ export default function Wall({ p, result }: { p: Plan; result: Outcome }) {
         </div>
       </div>
       {!table && (
-        <div
-          className="scroll"
-          tabIndex={0}
-          role="region"
-          aria-label="History wall. Choose a country and year with the controls below."
+        <Wide
+          calendar={{ first: study.start, selected: start, count: row.cells.length }}
+          title="History wall. Choose a country and year with the controls below."
         >
           <div className="wall-layout">
             <div className="axis">
               <span>First year</span>
               <div>
-                {[study.start, 1900, 1930, 1960, study.origin - p.term + 1].map((yr) => (
-                  <span
-                    key={yr}
-                    style={{ left: (100 * (yr - study.start)) / (row.cells.length - 1) + '%' }}
-                  >
+                {years.map((yr) => (
+                  <span key={yr} style={{ left: (100 * (yr - study.start)) / span + '%' }}>
                     {yr}
                   </span>
                 ))}
@@ -248,7 +262,7 @@ export default function Wall({ p, result }: { p: Plan; result: Outcome }) {
               ))}
             </div>
           </div>
-        </div>
+        </Wide>
       )}
       <div className="pickers">
         <label>
@@ -282,12 +296,7 @@ export default function Wall({ p, result }: { p: Plan; result: Outcome }) {
         </p>
       </div>
       {table && (
-        <div
-          className="table-scroll"
-          role="region"
-          tabIndex={0}
-          aria-label="All starts for selected country"
-        >
+        <Wide className="table-scroll" title="All starts for selected country">
           <table>
             <thead>
               <tr>
@@ -321,7 +330,7 @@ export default function Wall({ p, result }: { p: Plan; result: Outcome }) {
               ))}
             </tbody>
           </table>
-        </div>
+        </Wide>
       )}
       <div className="window" id="path" tabIndex={-1}>
         <div aria-live="polite">

@@ -85,6 +85,15 @@ figure svg {
 .panel .scroll {
   margin: 12px 0;
 }
+.panel .table-block {
+  margin-top: 22px;
+}
+.panel .wide .scroll table {
+  margin-top: 0;
+}
+.then .duration {
+  white-space: nowrap;
+}
 .panel .scroll table {
   font-size: 14px;
 }
@@ -571,6 +580,24 @@ button:disabled {
   background: var(--card);
   z-index: 1;
 }
+@media (max-width: 440px) {
+  #countries .wide {
+    container-type: inline-size;
+  }
+  .panel .scroll table.error-map {
+    min-width: 0;
+  }
+  .panel .scroll .error-map th {
+    min-width: calc((100cqw - 94px) / 2);
+  }
+  .panel .scroll .error-map th:first-child {
+    min-width: 94px;
+  }
+  .error-map tr > th,
+  .error-map tr > td {
+    padding-inline: 4px;
+  }
+}
 .error-map td {
   position: relative;
   padding: 8px 16px;
@@ -715,6 +742,10 @@ button:disabled {
   }
   .method .mini-bar {
     display: none;
+  }
+  .then .duration {
+    display: block;
+    font-size: 13px;
   }
   .method .panel .then {
     min-width: 0;

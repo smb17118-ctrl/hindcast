@@ -51,6 +51,9 @@ try {
     }
     assert.equal(await page.locator('meta[name="referrer"]').getAttribute('content'), 'no-referrer')
     assert((await page.locator('footer').innerText()).includes('Educational tool.'))
+    const credits = await page.locator('footer').innerText()
+    assert(credits.includes('CC BY-NC-SA 4.0') && credits.includes('Non-commercial use only.'))
+    assert(credits.includes('Results ' + study.hash.slice(0, 12)))
     assert.equal(await page.evaluate(() => localStorage.length + sessionStorage.length), 0)
     assert.deepEqual(await page.context().cookies(), [])
     if (route === '/about') {

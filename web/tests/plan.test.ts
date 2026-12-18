@@ -9,7 +9,16 @@ import {
   type Source,
   type Mode,
 } from '../src/engine'
-import { bandNo, decodeHash, encodePlan, matched, numeric, study, type Lookup } from '../src/model'
+import {
+  bandNo,
+  decodeHash,
+  encodePlan,
+  forecastPct,
+  matched,
+  numeric,
+  study,
+  type Lookup,
+} from '../src/model'
 import data from '../public/data/returns.json'
 import bands from '../public/data/bands.json'
 const source = data as unknown as Source
@@ -41,6 +50,28 @@ describe('Private by default', () => {
       expect(simulate(next.plan, source, 'WB')).toEqual(simulate(p, source, 'WB'))
     })
   }
+  it('preserves the ratio when demonstration amounts are re-shared at either input limit', () => {
+    const pairs = [
+      [19462493861.62, 0.01],
+      [0.09, 218951723017.51],
+      [1e13, 0.01],
+      [0.01, 1e13],
+      [156.02, 12567.39],
+    ]
+    for (const base of [defaults.spend, defaults.save]) {
+      for (const [amount, target] of pairs) {
+        const original = { ...base, amount, target }
+        const scaled = decodeHash('#/?' + encodePlan(original, false)).plan
+        for (const value of [scaled.amount, scaled.target]) {
+          expect(value).toBeGreaterThanOrEqual(0.01)
+          expect(value).toBeLessThanOrEqual(1e13)
+        }
+        const again = decodeHash('#/?' + encodePlan(scaled, true)).plan
+        expect(again).toEqual(scaled)
+        expect(again.target / again.amount / (target / amount)).toBeCloseTo(1, 13)
+      }
+    }
+  })
   it('ignores invalid amounts, scenarios, unknown routes and non-finite years', () => {
     expect(
       decodeHash('#/other?m=x&amount=Infinity&target=NaN&y=-1&s=-1&f=12&c=%3Cscript%3E&scenario=4')
@@ -59,6 +90,11 @@ describe('Private by default', () => {
 describe('Lookups remain specific to the question', () => {
   it('uses the lower edge inclusively', () => {
     expect([0, 0.09999, 0.1, 0.899, 0.9, 0.9999, 1].map(bandNo)).toEqual([0, 0, 1, 8, 9, 9, 9])
+  })
+  it('does not display a rounded forecast as absolute certainty', () => {
+    expect(forecastPct(0.5 / 10001)).toBe('<0.1%')
+    expect(forecastPct(10000.5 / 10001)).toBe('>99.9%')
+    expect(forecastPct(0.50351)).toBe('50.4%')
   })
   it('distinguishes an exact plan from a related historical band', () => {
     expect(exactGrid(defaults.spend)).toBe(true)

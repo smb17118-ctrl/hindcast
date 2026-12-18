@@ -27,7 +27,7 @@
 | P5 | PASS | Cross-check cash flows to 10⁻⁹ and probabilities within 0.015 at 20,000 draws using the Python vectors. | [Parity test](../web/tests/engine.test.ts) · [Inputs](../web/tests/parity.json) |
 | P6 | PASS | Verify same-origin requests, no stored entries or cookies and a Content Security Policy in production. | [Page policy](../web/index.html) · [Traffic checks](../web/checks/e2e.mjs) |
 
-The saved [browser snapshot](checks/browser.json) measured 98 for performance, 100 for accessibility and 100 for best practices. Scores vary by machine. Each run writes full HTML and JSON to `web/test-results/lighthouse/`. The workflow also attaches `web-quality` for a limited time. Automated tests cannot certify accessibility for every user.
+The saved [browser snapshot](checks/browser.json) measured 92 for performance, 100 for accessibility and 100 for best practices. Scores vary by machine. Each run writes full HTML and JSON to `web/test-results/lighthouse/`. The workflow also attaches `web-quality` for a limited time. Automated tests cannot certify accessibility for every user.
 
 ## Setup and public records
 

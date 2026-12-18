@@ -5,10 +5,12 @@
 [![Verify](https://github.com/smb17118-ctrl/hindcast/actions/workflows/ci.yml/badge.svg)](https://github.com/smb17118-ctrl/hindcast/actions/workflows/ci.yml) [![Code MIT](https://img.shields.io/badge/code-MIT-0E1B2A)](LICENSE) [![Data CC BY-NC-SA](https://img.shields.io/badge/data-CC_BY--NC--SA_4.0-1D4ED8)](data/LICENSE-DATA.md) [![Live calculator](https://img.shields.io/badge/Open-calculator-1D4ED8)](https://smb17118-ctrl.github.io/hindcast/)
 
 > **For reviewers · five minutes**  
-> 1. [Open the calculator](https://smb17118-ctrl.github.io/hindcast/) and read the receipt.  
-> 2. After setup, run `uv run hindcast demo` and `uv run hindcast reproduce --quick`.  
+> 1. [Open the calculator](https://smb17118-ctrl.github.io/hindcast/) and compare the estimate with the receipt and the history wall.
+> 2. After [setup](#quickstart), run `uv run hindcast demo` and `uv run hindcast reproduce --quick`. The replay can take longer than this tour.
 > 3. Read the [verdict grid](#evaluation-against-the-baselines) and [evidence](https://smb17118-ctrl.github.io/hindcast/#/evidence).  
 > 4. Check [the limits](#limitations-and-risks) before interpreting the numbers.
+
+**Short check after `uv sync`.** Run `uv run python -m pytest -q tests/test_published_results.py` to [check the arithmetic](tests/test_published_results.py) against the workbook and published tables without fitting models. The [timing records](docs/ACCEPTANCE_REPORT.md#reading-the-records) cover the separate replay from raw data.
 
 [Paper (PDF)](paper/hindcast.pdf) · [Visual abstract](paper/figures/visual-abstract.png) · [Plain-language method](docs/METHOD.md) · [Frozen protocol](PREREGISTRATION.md) · [Verification](docs/ACCEPTANCE_REPORT.md)
 

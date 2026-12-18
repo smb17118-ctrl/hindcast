@@ -38,8 +38,8 @@ function App() {
         : nav[paths.indexOf(route)] + ' · Hindcast'
   }, [route])
   const link = (path: Route) => '#' + path + '?' + encodePlan(plan, false)
-  function update(next: Plan) {
-    setState({ ...locationState, plan: next, scaled: false, exact: false })
+  function update(next: Plan, keepScale = false) {
+    setState({ ...locationState, plan: next, scaled: keepScale && scaled, exact: false })
     history.replaceState(null, '', '#/?' + encodePlan(next, false))
   }
   return (

@@ -5,6 +5,7 @@ import {
   count,
   encodePlan,
   entered,
+  forecastPct,
   jump,
   label,
   matched,
@@ -20,7 +21,7 @@ import {
 import { defaults, exactGrid, type Outcome, type Plan, type Source } from './engine'
 const Wall = lazy(() => import('./Wall'))
 
-type Update = (p: Plan) => void
+type Update = (p: Plan, keepScale?: boolean) => void
 declare const __OPENINGS__: Record<Plan['mode'], { r: Outcome; lookup: Lookup }>
 type Field = 'amount' | 'target' | 'term' | 'stocks' | 'fee'
 function Inputs({ p, change, scaled }: { p: Plan; change: Update; scaled: boolean }) {
@@ -63,7 +64,15 @@ function Inputs({ p, change, scaled }: { p: Plan; change: Update; scaled: boolea
             : ''
       setDraft((d) => ({ ...d, [key]: raw }))
       errors((e) => ({ ...e, [key]: error }))
-      if (!error) change({ ...p, [key]: value })
+      if (!error) {
+        // Preserve the original ratio for non-monetary edits. A monetary
+        // edit starts a new plan using exactly the two displayed amounts.
+        const input =
+          scaled && cents
+            ? { ...p, amount: numeric(count(p.amount)), target: numeric(count(p.target)) }
+            : p
+        change({ ...input, [key]: value }, !cents)
+      }
     }
     const id = 'plan-' + key
     return (
@@ -83,7 +92,7 @@ function Inputs({ p, change, scaled }: { p: Plan; change: Update; scaled: boolea
               // change collapses the selection, appending the next entry to the old one.
               if (!bad[key]) {
                 const plain = String(
-                  key === 'amount' || key === 'target' ? Number(p[key].toFixed(2)) : p[key],
+                  key === 'amount' || key === 'target' ? numeric(count(p[key])) : p[key],
                 )
                 flushSync(() => setDraft((drafts) => ({ ...drafts, [key]: plain })))
               }
@@ -206,7 +215,7 @@ function Inputs({ p, change, scaled }: { p: Plan; change: Update; scaled: boolea
           <select
             id="currency"
             value={p.currency}
-            onChange={(e) => change({ ...p, currency: e.target.value })}
+            onChange={(e) => change({ ...p, currency: e.target.value }, true)}
           >
             {symbols.map((s, i) => (
               <option key={s} value={s}>
@@ -223,7 +232,7 @@ function Inputs({ p, change, scaled }: { p: Plan; change: Update; scaled: boolea
           <select
             id="scenario"
             value={p.preset}
-            onChange={(e) => change({ ...p, preset: Number(e.target.value) })}
+            onChange={(e) => change({ ...p, preset: Number(e.target.value) }, true)}
           >
             {['Typical', 'Expensive stocks, low yields', 'Cheap stocks, high yields'].map(
               (s, i) => (
@@ -385,8 +394,15 @@ function Answer({
         </div>
         <FrequencyGrid hits={n} />
       </div>
-      {(n === 100 || n === 0) && (
-        <p className="fine">Rounded to a whole number. Neither outcome is certain.</p>
+      {p.mode === 'spend' && p.target >= p.amount ? (
+        <p className="fine">
+          The first withdrawal takes all the savings or exceeds them. Under this rule no money
+          remains to fund later withdrawals.
+        </p>
+      ) : (
+        (n === 100 || n === 0) && (
+          <p className="fine">Rounded to a whole number. Neither outcome is certain.</p>
+        )
       )}
       <div className="mobile-plan">
         <p>
@@ -410,6 +426,7 @@ function Answer({
             {exactGrid(p)
               ? 'Your rule is in the test grid.'
               : 'Your settings are outside the test grid.'}
+            {record.supported && ' We subtract before rounding.'}
           </p>
         )}
       </div>
@@ -506,7 +523,7 @@ function Receipt({
         <p className="fine">
           {exact
             ? 'Anyone with this link can read your amounts.'
-            : 'Uses example amounts. The ratio, plan type, years, fee, stock share and currency are visible to anyone with the link.'}
+            : 'The link shows a ratio, plan type, years, fee, stock share and currency. Someone who knows one amount can infer the other.'}
         </p>
         <div aria-live="polite" className="blue">
           {copied}
@@ -539,7 +556,7 @@ function Receipt({
           return (
             <div className="receipt-part" key={key}>
               <h4>
-                {i ? 'Textbook · US history' : 'Hindcast'} <b>{pct(value)}</b>
+                {i ? 'Textbook · US history' : 'Hindcast'} <b>{forecastPct(value)}</b>
               </h4>
               <Track row={matched(lookup.receipts, p, key, value)} />
             </div>
@@ -549,8 +566,8 @@ function Receipt({
           Records pool overlapping {p.mode === 'spend' ? 'spending' : 'saving'} forecasts at{' '}
           {p.term} years where tested.{' '}
           {exactGrid(p) ? 'Your rule is on the grid.' : 'Your rule is off the exact grid.'} Bands
-          include their lower edge. Hindcast’s past decisions include both open and closed gates
-          where applicable.
+          include their lower edge. We subtract before rounding. Hindcast includes open and closed
+          gates where applicable.
         </p>
         <div className="receipt-part">
           <h4>Historical comparisons</h4>

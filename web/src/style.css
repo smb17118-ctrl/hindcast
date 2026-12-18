@@ -693,6 +693,18 @@ pre {
     content-visibility: auto;
     contain-intrinsic-block-size: auto 1550px;
   }
+  /* The repeated logo and navigation can wait until they approach the screen.
+     Always lay out the educational disclosure, attribution and result identifier. */
+  .footer:not(:focus-within) .row-between {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 44px;
+  }
+}
+@media screen and (max-width: 800px) {
+  .calculator > :is(.inputs, .answer) {
+    min-width: 0;
+    contain: inline-size;
+  }
 }
 .pending-wall {
   min-height: 1040px;
@@ -733,6 +745,66 @@ pre {
   max-width: 100%;
   scrollbar-color: var(--edge) var(--paper);
   scrollbar-width: thin;
+}
+.wide,
+.path-chart {
+  min-width: 0;
+}
+.path-chart svg {
+  width: 100%;
+}
+.scroll-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--muted);
+}
+.scroll-tools button {
+  flex: 0 0 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--blue);
+  font-size: 22px;
+  border: 1px solid var(--edge);
+  border-radius: 7px;
+}
+.scroll-tools button[aria-disabled='true'] {
+  color: var(--muted);
+  border-color: var(--line);
+  cursor: default;
+}
+.scroll-tools button[aria-disabled='false']:hover {
+  background: var(--tint);
+}
+.scroll-tools + .scroll tr > th:first-child,
+.axis > span:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--card);
+}
+.scroll-tools + .scroll tr > th:first-child {
+  box-shadow: 1px 0 var(--line);
+}
+@media (max-width: 640px) {
+  .wide .scroll tr > th:first-child {
+    max-width: 37vw;
+    overflow-wrap: anywhere;
+  }
+}
+.axis > span:first-child {
+  align-self: stretch;
+}
+.axis > div {
+  overflow: hidden;
+}
+.wall .scroll-tools span {
+  font: 14px/1.5 var(--mono);
 }
 .table-scroll {
   max-height: 360px;
@@ -1204,7 +1276,7 @@ pre {
     width: min(100% - 40px, 690px);
   }
   .calculator {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 20px;
   }
   .inputs,
