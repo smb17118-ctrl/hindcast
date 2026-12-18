@@ -7,7 +7,7 @@
     "axe": true
   },
   "hash": "94c5fc3e123e852b7a2d2432305a3874994db997aaac4ef1610b1eecf61917d3",
-  "index": "092fbe22c6b90ff4b7d081ab0b5bd02809ba3316b350c700a687fc6d626bc25d",
+  "index": "6c18cb369dd2e42634c24da21ad54c1925d56cfbc1a17368f18b328aef2fea01",
   "contrast": {
     "pairs": 40,
     "text_min": 5.190147551447166,
@@ -126,14 +126,14 @@
     ],
     "requests": [
       "/hindcast/",
-      "/hindcast/assets/Evidence-ClLa82qF.js",
-      "/hindcast/assets/Method-BrScU6DU.js",
-      "/hindcast/assets/Pages-wDF0NcQr.js",
-      "/hindcast/assets/Wall-BERqsLJQ.js",
-      "/hindcast/assets/d3-shape-LWSlCvJ1.js",
+      "/hindcast/assets/Evidence-BDjHD2BJ.js",
+      "/hindcast/assets/Method-H0mN5xuj.js",
+      "/hindcast/assets/Pages-Do9Ynlle.js",
+      "/hindcast/assets/Wall-Do3KYP8l.js",
+      "/hindcast/assets/d3-shape-CajS-Nrq.js",
       "/hindcast/assets/fraunces-latin-wght-normal-rT_7SC_4.woff2",
       "/hindcast/assets/index-C49Q6Doc.css",
-      "/hindcast/assets/index-DZlyUlDh.js",
+      "/hindcast/assets/index-CRqL859u.js",
       "/hindcast/assets/inter-latin-wght-normal-B-_oQOMI.woff2",
       "/hindcast/assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2",
       "/hindcast/assets/research-DGqJ97ON.css",
@@ -151,12 +151,12 @@
     "url": "http://127.0.0.1:4198/hindcast/",
     "version": "13.9.0",
     "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
-    "benchmark": 1185.5,
-    "fetchTime": "2026-12-18T18:41:34.160Z",
+    "benchmark": 1580,
+    "fetchTime": "2026-12-18T18:57:56.179Z",
     "formFactor": "mobile",
     "throttlingMethod": "simulate",
     "scores": {
-      "performance": 92,
+      "performance": 100,
       "accessibility": 100,
       "best-practices": 100
     },
@@ -169,9 +169,9 @@
       "first-contentful-paint": "0.8 s",
       "largest-contentful-paint": "0.8 s",
       "cumulative-layout-shift": "0",
-      "total-blocking-time": "360 ms",
-      "speed-index": "1.0 s",
-      "interactive": "2.6 s"
+      "total-blocking-time": "40 ms",
+      "speed-index": "0.8 s",
+      "interactive": "2.4 s"
     },
     "notes": []
   },

@@ -23,6 +23,8 @@ Among **{{ "{:,}".format(high.n) }}** domestic Monte Carlo forecasts of at least
 <details>
 <summary>Read the plotted values</summary>
 
+We subtract the mean forecast from the observed rate before rounding. Subtracting the displayed rates can give a slightly different gap.
+
 |Starts|Questions|Mean forecast|Observed|Gap in points|
 |---|---:|---:|---:|---:|
 {% for p in high.periods | reverse %}
@@ -83,7 +85,9 @@ The [four generated worlds](src/hindcast/worlds.py) cover independent returns, s
 
 ## Method
 
-At the end of a year, fit each algorithm with the data through that year. Draw paths or estimate a rate, issue a probability and wait for the full plan to end before including its outcome in any training or model selection. Test every method on the same eligible windows. Within each analysis set give each country and origin equal total weight.
+At the end of a year, fit each algorithm with the data through that year. Draw paths or estimate a rate, issue a probability and wait for the full plan to end before including its outcome in any training or model selection. Test every method on the same eligible windows.
+
+Give each country–year pair one vote, split equally across its eligible plans in the subset being studied. Descriptive rates pool those votes. For the registered comparisons, average within groups of forecast years, then give each group equal weight.
 
 The domestic simulator fits a bell curve to local log returns. The US version exports US parameters. The world bootstrap replays short sequences across markets. A hidden Markov model learns regimes, a small ridge fit adjusts probabilities using yields, inflation and past returns, and a gate checks that adjustment against earlier results. Gradient boosting, pooled Gaussian draws and recalibration provide additional comparisons. See the [exact protocol](PREREGISTRATION.md).
 

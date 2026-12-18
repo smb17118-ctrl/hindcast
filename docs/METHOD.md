@@ -48,7 +48,7 @@ The historical simulators draw 4,000 paths per method and country-date. The inte
 
 TILT uses dividend yield, the long yield after recent inflation, recent inflation itself and past real stock returns. We standardize each input with data then available. Extreme scores stop at three standard deviations from the mean. Missing features contribute zero. A zero vector leaves the world estimate unchanged.
 
-Fit separately for saving and spending after 300 resolved questions with both outcomes. The **gate** compares WB with earlier TILT forecasts that were actually fitted when issued. It needs at least 300 such resolved forecasts and strictly less average Brier loss for TILT. Each country and date receives equal total weight within that sample. A tie keeps the adjustment off. A past advantage can disappear after the gate opens.
+Fit separately for saving and spending after 300 resolved questions with both outcomes. The **gate** compares WB with earlier TILT forecasts that were actually fitted when issued. It needs at least 300 such resolved forecasts and strictly less average Brier loss for TILT. Each country–year pair has equal total weight within that sample. A tie keeps the adjustment off. A past advantage can disappear after the gate opens.
 
 |At the end of 2020|Resolved fitted predictions|TILT loss minus WB|Gate|
 |---|---:|---:|---|
@@ -61,7 +61,9 @@ The receipt follows this changing historical policy. The deployed version uses W
 
 C1 compares domestic simulation with world blocks. C2 compares US simulation with world blocks outside the US. C3 compares WB with the gated rule after TILT became available. C4 substitutes the base rate for WB. We publish [all 12 comparisons](../README.md#evaluation-against-the-baselines). C1 at 20 years was the main question because it includes both types of plan and has more groups than the longest term.
 
-Every country and date together get one vote within a comparison. We average the scores within groups of start dates, then average those groups equally. Groups run backward from the last start in horizon-length chunks. A first fragment shorter than one third of the term joins its neighbor. The main 20-year test has 6 groups. The longest term has only 4 in C1 and 3 in C3.
+Each country–year pair gets one vote, split equally among its eligible plans. We recalculate those shares after every filter. For example, if only two plans remain for a pair, each gets half a vote. Descriptive scores pool the votes. For the registered comparisons we average within groups of forecast years, then average those groups equally.
+
+Groups run backward from the last start in horizon-length chunks. A first fragment shorter than one third of the term joins its neighbor. The main 20-year test has 6 groups. The longest term has only 4 in C1 and 3 in C3.
 
 We report a 95% t interval as a description of variation across groups. We also repeat the calculation using only starts spaced one whole horizon apart, once for each possible starting offset. **Supported** means a positive interval and a positive difference at every offset. **Contradicted** reverses both signs. Otherwise the result is **Inconclusive**, with fewer than three groups marked **Not testable**. These judgments describe this sample. Shared shocks, training histories, overlapping outcomes and multiple comparisons prevent a general superiority claim.
 

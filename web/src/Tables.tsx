@@ -295,10 +295,10 @@ export function Experiments({ design: d }: { design: Design }) {
           regime changes. Each comparison uses {d.worlds_per_type} replicated histories.
         </li>
         <li>
-          <b>Signal and noise differ.</b> With a real predictor the gated model changed loss by{' '}
-          {sign(pred.change, 5)} versus world history, with a between-world standard deviation of{' '}
-          {decimals(pred.change_sd, 5)}. The noise-world rule selected a penalty of {d.k} times the
-          sample count before historical scoring.
+          <b>Signal and noise differ.</b> In simulations with a predictive signal, the gated model’s
+          mean Brier loss minus the world model’s was {sign(pred.change, 5)}, with a between-world
+          standard deviation of {decimals(pred.change_sd, 5)}. The noise-world rule selected a
+          penalty of {d.k} times the sample count before historical scoring.
         </li>
       </ol>
       <p>
@@ -389,7 +389,7 @@ const variants: Record<string, string> = {
   fee1: '1% yearly fee',
   fill_tail: 'Past fifth percentile in gaps',
   fill_zero: 'Zero real return in gaps',
-  unflagged: 'Remove flagged interpolations',
+  unflagged: 'Omit flagged values',
   paths2000: '2,000 simulated paths',
   paths8000: '8,000 simulated paths',
 }
@@ -419,8 +419,8 @@ export function Sensitivity({ data }: { data: Audit }) {
       />
       <p>
         Filling interior gaps changes the evaluated histories. Entirely absent series stay absent.
-        The lower-tail fill uses only observations before a missing year. The interpolation check
-        also masks flagged yields.
+        The lower-tail fill uses only observations before a missing year. A separate check omits
+        equity returns and yields flagged as interpolated by the data provider.
       </p>
       <p>
         A separate three-state regime model had pooled Brier loss {decimals(three.brier.HMM!, 5)}{' '}

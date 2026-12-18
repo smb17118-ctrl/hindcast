@@ -4,11 +4,49 @@ const path = '../.cache/screens'
 mkdirSync(path, { recursive: true })
 const browser = await launch()
 const quick = process.argv.includes('--quick')
+
+// A fullPage capture from the footer can paint a fixed skip link inside
+// the article and omit content outside the real viewport. Let the browser
+// lay out the entire page from the top before taking a normal screenshot.
+async function captureAtTop(page, file, height) {
+  const initial = page.viewportSize()
+  try {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      await page.setViewportSize({ width: initial.width, height })
+      const bottom = await page.evaluate(async () => {
+        window.scrollTo({ top: 0, behavior: 'instant' })
+        await document.fonts.ready
+        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+        return Math.ceil(document.body.getBoundingClientRect().bottom)
+      })
+      if (bottom === height) break
+      height = bottom
+    }
+    await page.evaluate(() => {
+      if (
+        scrollY ||
+        document.documentElement.scrollHeight !== innerHeight ||
+        Math.ceil(document.body.getBoundingClientRect().bottom) !== innerHeight
+      )
+        throw Error('Whole-page viewport did not settle')
+      if (document.querySelector('.skip').getBoundingClientRect().bottom > 0)
+        throw Error('Unexpected fixed link inside the screenshot')
+      const wall = document.querySelector('.wall-canvas')
+      if (wall && (wall.width <= 300 || !wall.checkVisibility({ contentVisibilityAuto: true })))
+        throw Error('Historical wall did not render')
+    })
+    await page.screenshot({ path: file, animations: 'disabled' })
+  } finally {
+    await page.setViewportSize(initial)
+  }
+}
+
 // Very long single captures can repeat rows after a browser texture limit.
 // Record the actual viewport down to the footer at native CSS resolution.
 async function capture(page, file) {
   const height = await page.evaluate(() => document.documentElement.scrollHeight)
-  if (quick || height < 15000) return page.screenshot({ path: file, fullPage: !quick })
+  if (quick) return page.screenshot({ path: file })
+  if (height < 15000) return captureAtTop(page, file, height)
   const { width, height: step } = page.viewportSize()
   const tiles = []
   for (let top = 0; top < height; top += step) {
