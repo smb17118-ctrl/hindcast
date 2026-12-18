@@ -1,0 +1,13 @@
+{
+  "Supported": "{second} had lower error than {first}. The interval and all spaced starts agreed on the direction.",
+  "Contradicted": "{first} had lower error than {second}. The interval and all spaced starts agreed on the reverse direction.",
+  "Inconclusive": "We could not establish a consistent advantage between {first} and {second}.",
+  "Not testable": "Too few groups survived to compare {first} with {second} using this rule.",
+  "covered": "In this simulation, coverage reached or exceeded the reference level.",
+  "under": "In this simulation, coverage fell below the reference level.",
+  "gate_open": "The earlier record admitted a starting-conditions adjustment.",
+  "gate_closed": "The learned layer did not earn a place. The estimate uses world history.",
+  "no_band": "Not enough tested forecasts at this level.",
+  "no_horizon": "We have no direct test for this plan type and horizon.",
+  "evidence": "We froze the method before scoring a single real outcome. Here is what happened next."
+}

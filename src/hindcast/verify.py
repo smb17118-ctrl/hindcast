@@ -64,6 +64,31 @@ def doctor():
     return all(checks.values())
 
 
+def design_evidence():
+    from .design import N_COVER, N_SEEDS, ROOT, aggregate
+    from .files import encode, load
+    from .worlds import WORLD_NAMES
+
+    runs = [load(p) for p in sorted((ROOT / "seeds").glob("*.json"))]
+    coverage = load(ROOT / "coverage.json")
+    if {(r["world"], r["seed"]) for r in runs} != {
+        (name, j) for name in WORLD_NAMES for j in range(N_SEEDS)
+    }:
+        return False
+    if {(r["world"], r["seed"]) for r in coverage} != {
+        (name, 1000 + j) for name in ("IID", "GLOBAL") for j in range(N_COVER)
+    }:
+        return False
+    summary = aggregate(runs, coverage)
+    return (
+        len(runs) == N_SEEDS * 4
+        and len(coverage) == N_COVER * 2
+        and all(r["paths"] == 4000 for r in runs)
+        and load(ROOT / "oracle.json")["paths"] == 200000
+        and encode(summary) == (ROOT / "summary.json").read_bytes()
+    )
+
+
 def verify_project(milestone, private=False):
     required = [
         "uv.lock",
@@ -81,7 +106,9 @@ def verify_project(milestone, private=False):
     if milestone >= 1:
         check = subprocess.run([sys.executable, "-m", "pytest", "-q"])
         checks["tests"] = check.returncode == 0
-    if milestone > 1:
+    if milestone >= 2:
+        checks["R1 design study"] = design_evidence()
+    if milestone > 2:
         checks["milestone implemented"] = False
     for name, ok in checks.items():
         print("PASS" if ok else "FAIL", name)
